@@ -22,12 +22,12 @@ export const projekt = {
   // Eine Seite, die hier fehlt, lässt das Seiten-Gate nicht durch.
   seiten: [
     { pfad: '/', name: 'Startseite', kurz: 'Wer Luana Keiser ist, wo sie begleitet und wie das Kennenlernen abläuft.', quellen: ['inhalt/start.json', 'inhalt/betrieb.json', 'src/pages/index.astro'] },
-    { pfad: '/ueber-mich/', name: 'Über mich', kurz: 'Luana Keiser als Person und Sozialpädagogin.', quellen: ['inhalt/seiten/ueber-mich.md'] },
-    { pfad: '/angebot/', name: 'Angebot', kurz: 'Kennenlerngespräch, Sitzungen, Treffpunkte, Preise und Fahrkosten.', quellen: ['inhalt/seiten/angebot.md', 'inhalt/betrieb.json'] },
-    { pfad: '/arbeitsweise/', name: 'Arbeitsweise', kurz: 'Rolle, Arbeitsfelder, Zusammenarbeit mit Fachpersonen und Berufskodex.', quellen: ['inhalt/seiten/arbeitsweise.md'] },
-    { pfad: '/raum/', name: 'Raum', kurz: 'Der Raum in der Altstadt von Bremgarten und der Weg dorthin.', quellen: ['inhalt/seiten/raum.md', 'inhalt/betrieb.json'] },
-    { pfad: '/kontakt/', name: 'Kontakt', kurz: 'Telefon, E-Mail, Zeiten und Adresse.', quellen: ['inhalt/seiten/kontakt.md', 'inhalt/betrieb.json'] },
+    { pfad: '/about/', name: 'Über mich', kurz: 'Luana Keiser als Person und Sozialpädagogin.', quellen: ['inhalt/seiten/ueber-mich.md'] },
+    { pfad: '/services/', name: 'Angebot', kurz: 'Kennenlerngespräch, Sitzungen, Treffpunkte, Preise und Fahrkosten.', quellen: ['inhalt/seiten/angebot.md', 'inhalt/betrieb.json'] },
+    { pfad: '/arbeit-und-vorgehensweise/', name: 'Arbeit und Vorgehensweise', kurz: 'Rolle, Arbeitsfelder, Zusammenarbeit mit Fachpersonen und Berufskodex.', quellen: ['inhalt/seiten/arbeitsweise.md'] },
+    { pfad: '/galerie-5/', name: 'Räumlichkeiten', kurz: 'Der Raum in der Altstadt von Bremgarten und der Weg dorthin.', quellen: ['inhalt/seiten/raum.md', 'inhalt/betrieb.json'] },
+    { pfad: '/contact/', name: 'Kontakt', kurz: 'Telefon, E-Mail, Zeiten und Adresse.', quellen: ['inhalt/seiten/kontakt.md', 'inhalt/betrieb.json'] },
     { pfad: '/impressum/', name: 'Impressum', kurz: 'Wer für diese Website verantwortlich ist.', quellen: ['inhalt/seiten/impressum.md', 'inhalt/betrieb.json'] },
-    { pfad: '/datenschutz/', name: 'Datenschutz', kurz: 'Welche Daten beim Besuch der Website anfallen.', quellen: ['inhalt/seiten/datenschutz.md', 'inhalt/betrieb.json'] },
+    { pfad: '/neue-seite/', name: 'Datenschutz', kurz: 'Welche Daten beim Besuch der Website anfallen.', quellen: ['inhalt/seiten/datenschutz.md', 'inhalt/betrieb.json'] },
   ],
 };

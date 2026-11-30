@@ -305,6 +305,23 @@
   .kopf__zeile a {
     text-decoration: none;
   }
+  /* Verweis nach aussen als ruhiger Knopf mit Rand, damit er sich von der Navigation abhebt. */
+  .kopf__zeile ul {
+    align-items: center;
+  }
+  .kopf__zeile .aussen {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .kopf__zeile .aussen::after {
+    content: '\00a0↗';
+  }
   .kopf__zeile a[aria-current='page'] {
     text-decoration: underline;
   }

@@ -6,7 +6,7 @@ import { betrieb, route } from '../inhalt/betrieb.js';
 const toene = ['iris', 'sonne', 'seegruen', 'iris'];
 ---
 
-<Unterseite id="raum" ton="iris" bild="raum-1" bogen="sonne">
+<Unterseite id="raum" adresse="/galerie-5/" ton="iris" bild="raum-1" bogen="sonne">
   <div class="galerie" slot="vor">
     {['raum-2', 'raum-3', 'raum-4'].map((name, i) => (<Bogenbild name={name} ton={toene[i + 1]} sizes="(min-width: 56rem) 24rem, 45vw" />))}
   </div>

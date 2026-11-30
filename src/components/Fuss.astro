@@ -36,10 +36,13 @@ import logo from '../assets/marke/logo-hell.png';
       <nav aria-label="Rechtliches">
         <ul>
           <li><a class="ziel" href={pfad('/impressum/')}>Impressum</a></li>
-          <li><a class="ziel" href={pfad('/datenschutz/')}>Datenschutz</a></li>
+          <li><a class="ziel" href={pfad('/neue-seite/')}>Datenschutz</a></li>
         </ul>
       </nav>
-      {betrieb.instagram && (<a class="ziel" href={betrieb.instagram} rel="noopener">Brückenwerk auf Instagram</a>)}
+      <ul>
+        {betrieb.stimme && (<li><a class="ziel" href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text}</a></li>)}
+        {betrieb.instagram && (<li><a class="ziel" href={betrieb.instagram} rel="noopener">Brückenwerk auf Instagram</a></li>)}
+      </ul>
     </div>
   </div>
 </footer>

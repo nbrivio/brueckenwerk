@@ -6,11 +6,11 @@ import Bogenbild from './Bogenbild.astro';
 import Abschluss from './Abschluss.astro';
 import { seite, datum } from '../inhalt/seiten.js';
 
-const { id, ton = 'muschel', bild, bogen = 'sonne', abschluss = true, daten = [] } = Astro.props;
+const { id, adresse, ton = 'muschel', bild, bogen = 'sonne', abschluss = true, daten = [] } = Astro.props;
 const s = await seite(id);
 ---
 
-<Seite titel={s.seitentitel} beschreibung={s.beschreibung} entwurf={!s.freigegeben} ton={ton} pfad={[[s.titel, `/${id}/`]]} daten={daten}>
+<Seite titel={s.seitentitel} beschreibung={s.beschreibung} entwurf={!s.freigegeben} ton={ton} pfad={[[s.titel, adresse ?? `/${id}/`]]} daten={daten}>
   <div class:list={['unterkopf', `auf-${ton}`]}>
     <div class="innen unterkopf__raster">
       <div class="unterkopf__text">

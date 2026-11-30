@@ -7,7 +7,7 @@ import { bild } from '../inhalt/bilder.js';
 import { betrieb, franken, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
 
-const { auftakt, paare, person, treffen, anfang } = start;
+const { auftakt, paare, haltung, person, treffen, anfang } = start;
 const mitPreis = (text) => text.replace('{kennenlernen}', franken(betrieb.preise.kennenlernen));
 const figur = bild('portraet-boden');
 const raum = bild('raum-1');
@@ -57,6 +57,16 @@ const raum = bild('raum-1');
     }
   </section>
 
+  <section class="haltung" aria-labelledby="haltung-titel">
+    <div class="innen haltung__raster">
+      <h2 id="haltung-titel">{haltung.titel}</h2>
+      <div class="haltung__text">
+        {haltung.text.map((absatz) => (<p class="lead">{absatz}</p>))}
+        {betrieb.stimme && (<p><a class="knopf knopf--aussen" href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text}<span class="verborgen"> (Gemeinschaftswerk, externe Seite)</span></a></p>)}
+      </div>
+    </div>
+  </section>
+
   <section class="person flaeche auf-muschel" aria-labelledby="person-titel">
     <div class="innen person__raster">
       <div class="person__bild"><Bogenbild name="portraet-fenster" ton="iris" sizes="(min-width: 56rem) 26rem, 80vw" /></div>
@@ -66,7 +76,7 @@ const raum = bild('raum-1');
           {person.dinge.map((ding) => (<li>{ding}</li>))}
         </ul>
         <p class="zitat">«{person.zitat}»</p>
-        <p><a class="knopf" href={pfad('/ueber-mich/')}>{person.knopf}</a></p>
+        <p><a class="knopf" href={pfad('/about/')}>{person.knopf}</a></p>
       </div>
     </div>
   </section>
@@ -84,7 +94,7 @@ const raum = bild('raum-1');
               <li class="ort ort--bild">
                 <Image src={raum.quelle} alt={raum.alt} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 24rem, 90vw" loading="lazy" />
                 <p>{ort}</p>
-                <a class="ziel" href={pfad('/raum/')}>{treffen.knopf}</a>
+                <a class="ziel" href={pfad('/galerie-5/')}>{treffen.knopf}</a>
               </li>
             ) : (
               <li class:list={['ort', i % 2 ? 'ort--sonne' : 'ort--muschel']}><p>{ort}</p></li>
@@ -104,7 +114,7 @@ const raum = bild('raum-1');
       <div class="anfang__wege">
         <p class="etikett">{anfang.ruf}</p>
         <p class="wege"><a href={telefonZiel}>{telefonAnzeige}</a></p>
-        <p><a class="knopf" href={pfad('/kontakt/')}>{anfang.knopf}</a></p>
+        <p><a class="knopf" href={pfad('/contact/')}>{anfang.knopf}</a></p>
       </div>
     </div>
   </section>

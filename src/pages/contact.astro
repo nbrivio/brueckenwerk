@@ -3,7 +3,7 @@ import Unterseite from '../components/Unterseite.astro';
 import { betrieb, route, telefonAnzeige, telefonZiel, zeitenZeilen } from '../inhalt/betrieb.js';
 ---
 
-<Unterseite id="kontakt" ton="seegruen" bild="portraet-boden" bogen="sonne" abschluss={false}>
+<Unterseite id="kontakt" adresse="/contact/" ton="seegruen" bild="portraet-boden" bogen="sonne" abschluss={false}>
   <div class="wege" slot="vor">
     <a href={telefonZiel}>{telefonAnzeige}</a>
     <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a>

@@ -10,7 +10,7 @@ const angebot = (name, preis) => ({ '@type': 'Offer', name, price: preis, priceC
 const daten = [
   {
     '@type': 'Service',
-    '@id': `${anfang}angebot/#angebot`,
+    '@id': `${anfang}services/#angebot`,
     name: 'Sozialpädagogische Einzelbegleitung für Kinder und Jugendliche',
     provider: { '@id': `${anfang}#betrieb` },
     areaServed: betrieb.ort,
@@ -19,7 +19,7 @@ const daten = [
 ];
 ---
 
-<Unterseite id="angebot" ton="muschel" bild="raum-4" bogen="sonne" daten={daten}>
+<Unterseite id="angebot" adresse="/services/" ton="muschel" bild="raum-4" bogen="sonne" daten={daten}>
   <section aria-labelledby="preise-titel">
     <h2 id="preise-titel" class="verborgen">Preise</h2>
     <dl class="zeilenliste">

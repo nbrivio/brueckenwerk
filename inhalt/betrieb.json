@@ -14,10 +14,31 @@
   "zeiten": [
     {
       "tage": "Dienstag, Mittwoch und Freitag",
-      "wochentage": ["Tuesday", "Wednesday", "Friday"],
-      "offen": [["09:00", "12:00"], ["13:30", "18:00"]]
+      "wochentage": [
+        "Tuesday",
+        "Wednesday",
+        "Friday"
+      ],
+      "offen": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "13:30",
+          "18:00"
+        ]
+      ]
     },
-    { "tage": "Montag und Donnerstag", "wochentage": ["Monday", "Thursday"], "offen": [], "hinweis": "nach Vereinbarung" }
+    {
+      "tage": "Montag und Donnerstag",
+      "wochentage": [
+        "Monday",
+        "Thursday"
+      ],
+      "offen": [],
+      "hinweis": "nach Vereinbarung"
+    }
   ],
   "preise": {
     "kennenlernen": 70,
@@ -25,5 +46,9 @@
     "sitzungMinuten": 60,
     "fahrtAbKm": 15,
     "fahrtJeKm": 0.7
+  },
+  "stimme": {
+    "text": "Kinder eine Stimme geben",
+    "adresse": "https://www.gemeinschaftswerk.ch/"
   }
 }

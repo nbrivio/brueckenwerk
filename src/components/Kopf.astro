@@ -11,11 +11,11 @@ const { ton = 'muschel', zwei = false } = Astro.props;
 // Auf dunklen Flächen steht das Logo hell, auf hellen dunkel.
 const logo = ['tiefwasser', 'seegruen'].includes(ton) ? logoHell : logoDunkel;
 const seiten = [
-  ['Über mich', '/ueber-mich/'],
-  ['Angebot', '/angebot/'],
-  ['Arbeitsweise', '/arbeitsweise/'],
-  ['Raum', '/raum/'],
-  ['Kontakt', '/kontakt/'],
+  ['Über mich', '/about/'],
+  ['Angebot', '/services/'],
+  ['Arbeitsweise', '/arbeit-und-vorgehensweise/'],
+  ['Raum', '/galerie-5/'],
+  ['Kontakt', '/contact/'],
 ].map(([titel, ziel]) => ({ titel, ziel: pfad(ziel), hier: Astro.url.pathname === pfad(ziel) }));
 ---
 
@@ -28,6 +28,7 @@ const seiten = [
     <nav class="kopf__zeile" aria-label="Hauptnavigation">
       <ul>
         {seiten.map((s) => (<li><a class="ziel" href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
+        {betrieb.stimme && (<li><a class="aussen" href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text}<span class="verborgen"> (externe Seite)</span></a></li>)}
       </ul>
     </nav>
     <details class="menue">
@@ -35,6 +36,8 @@ const seiten = [
       <nav aria-label="Menü">
         <ul>
           {seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
+          {betrieb.stimme && (<li><a href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text} ↗<span class="verborgen"> (externe Seite)</span></a></li>)}
+          {betrieb.instagram && (<li><a href={betrieb.instagram} rel="noopener">Instagram ↗<span class="verborgen"> (externe Seite)</span></a></li>)}
         </ul>
       </nav>
     </details>

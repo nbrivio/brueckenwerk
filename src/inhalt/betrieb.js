@@ -21,6 +21,8 @@ const schema = z.object({
   email: z.email().nullable(),
   telefon: z.string().regex(/^\+41 \d{2} \d{3} \d{2} \d{2}$/, 'Telefon als +41 00 000 00 00').nullable(),
   instagram: z.url().nullable().default(null),
+  // Verweis aus der Navigation der bisherigen Seite: «Kinder eine Stimme geben» führt zum Gemeinschaftswerk.
+  stimme: z.object({ text: z.string().min(5).max(40), adresse: z.url() }).nullable().default(null),
   zeiten: z.array(
     z.object({
       tage: z.string().min(1),

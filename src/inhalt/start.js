@@ -22,6 +22,8 @@ const schema = z.object({
     links: z.string().min(5).max(32),
     rechts: z.string().min(5).max(32),
   }),
+  // Haltung und Ansatz, wie auf der bisherigen Startseite.
+  haltung: z.object({ titel, text: z.array(z.string().min(10).max(200)).min(1).max(3) }),
   person: z.object({ titel, dinge: z.array(z.string().min(10).max(110)).min(3).max(6), zitat: z.string().min(5).max(80), knopf }),
   // Eine Frage, zwei Antworten: links das Kind, rechts die Erwachsenen. Das erste Paar steht im Auftakt.
   paare: z.object({

@@ -104,25 +104,6 @@
     }
   }
 
-  /* Die Bögen steigen beim Laden einmal auf, die Mitte zuerst. */
-  @media (prefers-reduced-motion: no-preference) {
-    .joch {
-      animation: aufstehen 1000ms var(--ruhig) backwards;
-    }
-    .joch--sonne {
-      animation-delay: 180ms;
-    }
-    .joch--wasser {
-      animation-delay: 300ms;
-    }
-    @keyframes aufstehen {
-      from {
-        opacity: 0;
-        transform: translateY(12%);
-      }
-    }
-  }
-
   .stimme {
     display: grid;
     gap: var(--a-1);
@@ -561,6 +542,108 @@
     display: grid;
     gap: var(--a-2);
     max-inline-size: 36rem;
+  }
+
+  /* Haltung: ein Band in Sonne mit geraden Kanten. Darin der Verweis zum Gemeinschaftswerk, wie auf der bisherigen Seite. */
+  .haltung {
+    padding-block: var(--a-5);
+    background: var(--bw-sonne);
+    color: var(--bw-tiefwasser);
+    --fokus: var(--bw-tiefwasser);
+    --knopf-grund: var(--bw-tiefwasser);
+    --knopf-text: var(--bw-muschel);
+  }
+  .haltung__raster {
+    display: grid;
+    gap: var(--a-3) var(--a-4);
+  }
+  .haltung h2 {
+    max-inline-size: 13ch;
+    font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .haltung__text {
+    display: grid;
+    gap: var(--a-3);
+    justify-items: start;
+  }
+  @media (min-width: 56rem) {
+    .haltung__raster {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: end;
+    }
+  }
+  .knopf--aussen::after {
+    content: '\00a0↗';
+  }
+
+  /* Bögen, die sich spannen. Gelernt an Mosaic Rooms, aber leise: Ein Bogen beginnt fast flach und wölbt sich
+     einmal zur vollen Rundung, dann steht er still. Im Auftakt beim Laden, weiter unten beim Hineinscrollen.
+     Die Rundung ist in Prozent gesetzt, damit sie sich gleichmässig verändert: waagrecht die halbe Breite,
+     senkrecht die halbe Breite im Verhältnis zur Höhe (--verh = Breite durch Höhe). Ohne Bewegung ist es derselbe Bogen. */
+  .joch,
+  .ort,
+  .bogenbild:not(.bogenbild--leer) {
+    border-radius: 50% 50% 0 0 / calc(50% * var(--verh, 0.75)) calc(50% * var(--verh, 0.75)) 0 0;
+  }
+  .joch--sonne,
+  .joch--wasser {
+    --verh: 0.882;
+  }
+  .bogenbild {
+    --verh: 0.8;
+  }
+  @media (max-width: 40rem) {
+    .joch--sonne,
+    .joch--wasser {
+      --verh: 0.652;
+    }
+  }
+  @media (max-width: 55.99rem) {
+    .ort--bild {
+      --verh: 0.8;
+    }
+  }
+
+  @keyframes spannen {
+    from {
+      border-radius: 50% 50% 0 0 / 3% 3% 0 0;
+    }
+  }
+  @keyframes spannen-auftakt {
+    from {
+      border-radius: 50% 50% 0 0 / 3% 3% 0 0;
+      opacity: 0;
+      transform: translateY(5%);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Auftakt: die Mitte zuerst, dann die beiden Ufer. */
+    .joch {
+      animation: spannen-auftakt 1400ms var(--ruhig) backwards;
+    }
+    .joch--sonne {
+      animation-delay: 160ms;
+    }
+    .joch--wasser {
+      animation-delay: 260ms;
+    }
+    /* Weiter unten an die Scrollposition gebunden, wo der Browser das kann. Sonst stehen die Bögen einfach da. */
+    @supports (animation-timeline: view()) {
+      .ort,
+      .bogenbild:not(.bogenbild--leer) {
+        animation: spannen var(--ruhig) both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+      .ort:nth-child(2) {
+        animation-range: entry 6% cover 46%;
+      }
+      .ort:nth-child(3) {
+        animation-range: entry 12% cover 52%;
+      }
+    }
   }
 
   /* Reduzierte Bewegung: Wechsel ohne Übergang. Steht zuletzt, damit es jede Regel davor schlägt. */
