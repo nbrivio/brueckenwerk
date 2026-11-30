@@ -3,7 +3,7 @@ seitentitel: Arbeitsweise und Zusammenarbeit
 beschreibung: Wie Luana Keiser als freischaffende Sozialpädagogin arbeitet, wo sie tätig ist und an welchen Berufskodex sie sich hält.
 titel: So arbeite ich
 lead: Für Eltern, Fachpersonen und alle, die genauer wissen möchten, was ich als freischaffende Sozialpädagogin tue.
-freigegeben: false
+freigegeben: true
 ---
 
 ## Selbständig und gut vernetzt

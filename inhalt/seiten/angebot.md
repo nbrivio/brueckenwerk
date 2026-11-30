@@ -3,7 +3,7 @@ seitentitel: Begleitung für Kinder und Jugendliche, Angebot und Preise
 beschreibung: Einzelbegleitung für Kinder und Jugendliche in Bremgarten. Kennenlerngespräch CHF 70, Sitzung von 60 Minuten CHF 125. Im Raum, draussen oder zu Hause.
 titel: Wir alle sind unterschiedlich
 lead: Darum richtet sich meine Begleitung nach dir. Nach deinem Tempo, deinen Fragen und dem Ort, an dem du dich wohlfühlst.
-freigegeben: false
+freigegeben: true
 ---
 
 ## Wo wir uns treffen

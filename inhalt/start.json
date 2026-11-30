@@ -1,5 +1,5 @@
 {
-  "freigegeben": false,
+  "freigegeben": true,
   "seitentitel": "Luana Keiser, Sozialpädagogin in Bremgarten",
   "beschreibung": "Luana Keiser begleitet Kinder und Jugendliche in Bremgarten: im Alltag, in der Schule und in der Familie. Im Raum, draussen oder bei dir zu Hause.",
   "auftakt": {
@@ -48,6 +48,7 @@
     "paare": [
       {
         "id": "reden",
+        "thema": "Reden",
         "du": {
           "frage": "Muss ich etwas erzählen?",
           "antwort": "Nein. Du bestimmst, was du erzählst und wann. Wir können auch einfach zusammen etwas unternehmen."
@@ -59,6 +60,7 @@
       },
       {
         "id": "geheim",
+        "thema": "Vertrauen",
         "du": {
           "frage": "Erfahren meine Eltern alles?",
           "antwort": "Was du mir anvertraust, bleibt bei mir. Nur wenn du in Gefahr bist, muss ich handeln. Dann sage ich es dir zuerst."
@@ -70,6 +72,7 @@
       },
       {
         "id": "passt",
+        "thema": "Passen",
         "du": {
           "frage": "Und wenn ich es komisch finde?",
           "antwort": "Dann sag es mir. Du musst nicht wiederkommen, und niemand ist dir deshalb böse."
@@ -79,7 +82,8 @@
           "antwort": "Nach dem Kennenlernen sagen wir es einander ehrlich: Ihr Kind, Sie und ich. Passt es nicht, sage ich das auch."
         }
       }
-    ]
+    ],
+    "einleitung": "Kinder und Erwachsene fragen oft dasselbe, nur anders. Darum gibt es hier beide Antworten."
   },
   "haltung": {
     "titel": "Kindern eine starke Stimme geben",

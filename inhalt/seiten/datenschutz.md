@@ -3,7 +3,7 @@ seitentitel: Datenschutz
 beschreibung: Welche Daten beim Besuch der Website von Brückenwerk Kinder & Jugend anfallen und was damit geschieht.
 titel: Datenschutz
 stand: 2026-11-29
-freigegeben: false
+freigegeben: true
 ---
 
 ## Verantwortlich

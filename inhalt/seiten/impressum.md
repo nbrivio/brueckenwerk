@@ -2,7 +2,7 @@
 seitentitel: Impressum
 beschreibung: Anbieterin von Brückenwerk Kinder & Jugend und verantwortlich für diese Website.
 titel: Impressum
-freigegeben: false
+freigegeben: true
 ---
 
 ## Verantwortlich

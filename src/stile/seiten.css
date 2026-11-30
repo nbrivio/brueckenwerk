@@ -2,7 +2,7 @@
 @layer seiten {
   /* Auftakt: der Leitsatz gross, darunter die Brücke aus drei Bögen über die ganze Breite.
      Links in Sonne das Ufer der Kinder, in der Mitte Luana, rechts in Tiefwasser das Ufer der Erwachsenen.
-     Die Bögen stehen auf der Naht des nächsten Kapitels: Der rechte geht nahtlos ins dunkle Ufer über. */
+     Die Bögen stehen auf der Fläche der Fragenpaare in Tiefwasser, wie eine Brücke auf dem Wasser. */
   .auftakt {
     padding-block-start: clamp(2rem, 5vw, 4.5rem);
   }
@@ -124,114 +124,96 @@
     box-shadow: 0 0 0 1.5px currentColor;
   }
 
-  /* Eine Frage, zwei Antworten. Die zwei Ufer laufen weiter, auf der Naht liegt eine Linie in Sonne. */
+  /* Eine Frage, zwei Antworten. Eine ruhige Fläche in Tiefwasser, auf der die Brücke des Auftakts steht.
+     Jedes Paar ist ein heller Bogen: im Scheitel das Thema, darunter das Kind, dann die Erwachsenen.
+     Die Rundung rechnet mit der Breite des Bogens (cqi), damit sie bei jeder Höhe ein Halbkreis bleibt. */
+  /* Unten ohne Abstand: Die Bögen stehen auf dem Band darunter, wie die Brücke im Auftakt auf dieser Fläche. */
   .paare {
-    padding-block: var(--a-5);
+    padding-block: var(--a-5) 0;
   }
   .paare__kopf {
+    display: grid;
+    gap: var(--a-2);
+    justify-items: center;
+    text-align: center;
     margin-block-end: var(--a-4);
+  }
+  .paare__kopf .lead {
+    max-inline-size: 32rem;
+  }
+  .paare__liste {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+  .paare__joch {
+    container-type: inline-size;
+    display: grid;
   }
   .paar {
     display: grid;
+    align-content: start;
+    gap: var(--a-3);
+    padding: 15cqi clamp(1.5rem, 9cqi, 2.5rem) clamp(1.75rem, 9cqi, 2.5rem);
+    border-radius: 50cqi 50cqi 0 0;
+    background: var(--bw-muschel);
+    color: var(--bw-tiefwasser);
+    --fokus: var(--bw-tonrot);
   }
-  .paar .stimme {
-    padding: var(--a-4) var(--rand);
-  }
-  .paar .stimme p:last-child {
-    max-inline-size: 30rem;
-    font-size: var(--fs-lead);
-    line-height: 1.45;
+  .paar__thema {
+    justify-self: center;
+    margin-block-end: 6cqi;
+    font-family: var(--bw-font-titel);
+    font-size: clamp(1.25rem, 0.9rem + 1vw, 1.625rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
   .paar h3 {
-    font-size: clamp(1.75rem, 1.2rem + 2.3vw, 2.75rem);
-    font-weight: 560;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
+    font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+    font-weight: 580;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
-  @media (max-width: 55.99rem) {
-    .paare {
-      padding-block-end: 0;
-    }
-    .paare__kopf .etikett {
-      display: none;
-    }
-    /* Schmal: Die Antwort für Erwachsene steht in einem flachen Joch, wie die Bögen der Brücke im Logo. */
-    .paar .stimme.auf-tiefwasser {
-      padding-block-start: calc(var(--a-4) + 1.75rem);
-      border-radius: 50% 50% 0 0 / 3.5rem 3.5rem 0 0;
-    }
+  .paar .stimme p:last-child {
+    line-height: 1.5;
+  }
+  /* Die Antwort für Erwachsene folgt nach einer feinen Linie. */
+  .paar__sie {
+    padding-block-start: var(--a-3);
+    border-block-start: 1px solid rgb(20 46 51 / 0.2);
+  }
+  .paar .stimme .etikett::before {
+    box-shadow: none;
+    background: var(--bw-tonrot);
+  }
+  .paar__sie .etikett::before {
+    background: var(--bw-tiefwasser);
   }
   @media (min-width: 56rem) {
-    .paare {
-      position: relative;
-      background: linear-gradient(90deg, var(--bw-muschel) 50%, var(--bw-tiefwasser) 50%);
-    }
-    .paare::before {
-      content: '';
-      position: absolute;
-      inset: 0 auto 0 calc(50% - 1.5px);
-      inline-size: 3px;
-      background: var(--bw-sonne);
-    }
-    .paare__kopf {
-      text-align: center;
-    }
-    /* Der Titel steht als flaches Joch auf einer Linie in Sonne, von dort läuft die Naht nach unten. */
-    .paare__deck {
-      position: relative;
-      border-block-end: 3px solid var(--bw-sonne);
-    }
-    .paare__kopf h2 {
-      display: inline-block;
-      vertical-align: bottom;
-      padding: 0.45em 1.1em 0.2em;
-      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-      background: var(--bw-sonne);
-      color: var(--bw-tiefwasser);
-    }
-    .paare__seiten {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      margin-block-start: var(--a-3);
-      font-size: var(--fs-lead);
-      font-weight: 600;
-    }
-    .paare__seiten span:first-child {
-      color: var(--bw-tiefwasser);
-    }
-    .paare__seiten span:last-child {
-      color: var(--bw-muschel);
-    }
-    .paar {
-      position: relative;
-      grid-template-columns: 1fr 1fr;
-      max-inline-size: calc(var(--breite) + 2 * var(--rand));
-      margin-inline: auto;
-    }
-    .paar::before {
-      content: '';
-      position: absolute;
-      inset: calc(var(--a-4) + 0.2rem) auto auto 50%;
-      inline-size: 1.75rem;
-      block-size: 2.1rem;
-      border-radius: var(--bogen);
-      background: var(--bw-sonne);
-      translate: -50% 0;
-    }
-    .paar .stimme {
-      background: none;
-      padding-inline: clamp(2rem, 5vw, 4.5rem);
-    }
-    .paar .stimme .etikett {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+    .paare__liste {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
     }
   }
-
+  @keyframes spannen-paar {
+    from {
+      border-radius: 50cqi 50cqi 0 0 / 4cqi 4cqi 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .paar {
+        animation: spannen-paar var(--ruhig) both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+      .paare__joch:nth-child(2) .paar {
+        animation-range: entry 5% cover 35%;
+      }
+      .paare__joch:nth-child(3) .paar {
+        animation-range: entry 10% cover 40%;
+      }
+    }
+  }
 
   /* Ein paar Dinge über Luana. Ihre eigenen Sätze, gross, jeder mit einem kleinen Bogen. */
   .person__raster {

@@ -28,9 +28,10 @@ const schema = z.object({
   // Eine Frage, zwei Antworten: links das Kind, rechts die Erwachsenen. Das erste Paar steht im Auftakt.
   paare: z.object({
     titel,
+    einleitung: z.string().min(20).max(140),
     du: z.string().min(2).max(20),
     sie: z.string().min(2).max(20),
-    paare: z.array(z.object({ id: z.string().regex(/^[a-z]+$/), du: stimme, sie: stimme })).min(2).max(6),
+    paare: z.array(z.object({ id: z.string().regex(/^[a-z]+$/), thema: z.string().min(3).max(14), du: stimme, sie: stimme })).min(2).max(6),
   }),
   treffen: z.object({ titel, text: z.string().min(5).max(80), orte: z.array(z.string().min(3).max(40)).min(2).max(4), knopf }),
   anfang: z.object({ titel, text: z.array(z.string().min(5).max(240)).min(1).max(2), ruf: z.string().min(3).max(30), knopf }),

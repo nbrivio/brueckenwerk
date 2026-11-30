@@ -34,27 +34,34 @@ const raum = bild('raum-1');
     </div>
   </section>
 
-  <section class="paare" aria-labelledby="paare-titel">
-    <div class="paare__kopf innen">
-      <div class="paare__deck"><h2 id="paare-titel">{paare.titel}</h2></div>
-      <p class="paare__seiten etikett" aria-hidden="true"><span>{paare.du}</span><span>{paare.sie}</span></p>
+  <section class="paare auf-tiefwasser" aria-labelledby="paare-titel">
+    <div class="innen">
+      <div class="paare__kopf">
+        <h2 id="paare-titel">{paare.titel}</h2>
+        <p class="lead">{paare.einleitung}</p>
+      </div>
+      <ul class="paare__liste">
+        {
+          paare.paare.map((p) => (
+            <li class="paare__joch">
+              <article class="paar" id={p.id} aria-labelledby={`${p.id}-thema`}>
+                <p class="paar__thema" id={`${p.id}-thema`}>{p.thema}</p>
+                <div class="stimme">
+                  <p class="etikett">{paare.du}</p>
+                  <h3>{p.du.frage}</h3>
+                  <p>{p.du.antwort}</p>
+                </div>
+                <div class="stimme paar__sie">
+                  <p class="etikett">{paare.sie}</p>
+                  <h3>{p.sie.frage}</h3>
+                  <p>{p.sie.antwort}</p>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    {
-      paare.paare.map((p) => (
-        <div class="paar" id={p.id}>
-          <div class="stimme auf-muschel">
-            <p class="etikett">{paare.du}</p>
-            <h3>{p.du.frage}</h3>
-            <p>{p.du.antwort}</p>
-          </div>
-          <div class="stimme auf-tiefwasser">
-            <p class="etikett">{paare.sie}</p>
-            <h3>{p.sie.frage}</h3>
-            <p>{p.sie.antwort}</p>
-          </div>
-        </div>
-      ))
-    }
   </section>
 
   <section class="haltung" aria-labelledby="haltung-titel">

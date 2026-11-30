@@ -3,7 +3,7 @@ seitentitel: Über Luana Keiser, Sozialpädagogin
 beschreibung: Luana Keiser ist Mama von zwei Kindern und Sozialpädagogin in Bremgarten. Sie arbeitet mit Herz, Hand und Verstand und mit viel Humor.
 titel: Ich bin Luana
 lead: Mama von zwei Kindern und Sozialpädagogin. Und überzeugt, dass Kinder eine starke Stimme verdienen.
-freigegeben: false
+freigegeben: true
 ---
 
 ## Die Welt durch Kinderaugen
