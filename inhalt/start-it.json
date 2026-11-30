@@ -1,0 +1,73 @@
+{
+  "freigegeben": false,
+  "seitentitel": "Luana Keiser, educatrice sociale a Bremgarten",
+  "beschreibung": "Luana Keiser accompagna bambini e ragazzi a Bremgarten: nel quotidiano, a scuola e in famiglia. In italiano e in tedesco.",
+  "auftakt": {
+    "etikett": "Luana Keiser, educatrice sociale a Bremgarten",
+    "titel": "Costruisco ponti tra i bambini e i loro adulti",
+    "lead": "Sono Luana. Ascolto entrambe le parti, il bambino e le persone che gli stanno intorno. Poi cerchiamo insieme una strada.",
+    "knopf": "Chiama Luana",
+    "links": "Per bambini e ragazzi",
+    "rechts": "Per genitori e professionisti"
+  },
+  "person": {
+    "titel": "Alcune cose su di me",
+    "dinge": [
+      "Mamma di due bambini. Attraverso i loro occhi vedo il mondo ogni giorno un po’ di nuovo.",
+      "Cucino con passione, soprattutto per la famiglia e gli amici.",
+      "Suono la chitarra. Non sono una maestra, ma mi diverte molto.",
+      "Sport? Una volta all’anno, per avere la coscienza a posto.",
+      "Lavoro con cuore, mani e mente, come intendeva Pestalozzi."
+    ],
+    "zitat": "Che cosa sarebbe il mondo senza una risata?",
+    "knopf": "La mia storia (in tedesco)"
+  },
+  "treffen": {
+    "titel": "Siamo tutti diversi",
+    "text": "Per questo decidi tu dove incontrarci.",
+    "orte": ["Nella sala in città vecchia.", "Fuori, durante una passeggiata.", "Oppure a casa tua."],
+    "knopf": "Vedere la sala"
+  },
+  "anfang": {
+    "titel": "Il primo passo non è sempre facile",
+    "text": [
+      "Ed è del tutto normale.",
+      "Al primo incontro porti i tuoi genitori o una persona di cui ti fidi. Ci conosciamo e vediamo con calma che cosa potrebbe aiutarti. Il primo incontro costa {kennenlernen}."
+    ],
+    "ruf": "Chiamami",
+    "knopf": "Fissare un incontro"
+  },
+  "paare": {
+    "titel": "Una domanda, due risposte",
+    "du": "Per te",
+    "sie": "Per gli adulti",
+    "einleitung": "Bambini e adulti spesso chiedono la stessa cosa, solo in modo diverso. Per questo qui trovi entrambe le risposte.",
+    "paare": [
+      {
+        "id": "reden",
+        "thema": "Parlare",
+        "du": { "frage": "Devo raccontare qualcosa?", "antwort": "No. Decidi tu che cosa raccontare e quando. Possiamo anche semplicemente fare qualcosa insieme." },
+        "sie": { "frage": "E se mio figlio non vuole parlare?", "antwort": "Allora non parliamo. Andiamo a passeggiare, disegniamo o giochiamo. La fiducia viene prima della conversazione, e può richiedere tempo." }
+      },
+      {
+        "id": "geheim",
+        "thema": "Fiducia",
+        "du": { "frage": "I miei genitori sapranno tutto?", "antwort": "Quello che mi confidi resta tra noi. Solo se sei in pericolo devo agire. In quel caso te lo dico prima." },
+        "sie": { "frage": "Saprò che cosa racconta?", "antwort": "Non ogni parola. Suo figlio ha bisogno di un luogo in cui parlare liberamente. Da me saprà su che cosa lavoriamo e come può aiutare. Se è in pericolo, lo saprà subito." }
+      },
+      {
+        "id": "passt",
+        "thema": "Intesa",
+        "du": { "frage": "E se mi sembra strano?", "antwort": "Allora dimmelo. Non devi tornare, e nessuno si arrabbierà con te." },
+        "sie": { "frage": "Come capisco se va bene?", "antwort": "Dopo il primo incontro ce lo diciamo sinceramente: suo figlio, lei e io. Se non va bene, lo dico anch’io." }
+      }
+    ]
+  },
+  "haltung": {
+    "titel": "Dare ai bambini una voce forte",
+    "text": [
+      "Mi sta particolarmente a cuore. Accompagno bambini e ragazzi in modo individuale e sostengo il loro sviluppo personale e sociale.",
+      "Lavoro partendo dalla loro realtà, con un approccio umanistico e rispettoso. Do particolare importanza all’inclusione e alle pari opportunità."
+    ]
+  }
+}

@@ -23,9 +23,9 @@ Alle Seiten behalten ihren bisherigen Pfad. GitHub Pages leitet `/about` mit ein
 
 | Bisher | Wo es jetzt steht |
 |---|---|
-| Navigation: Home, Über mich, Angebot, Arbeit und Vorgehensweise, Räumlichkeiten, Kontakt | Kopf auf jeder Seite |
-| Navigation: «Kinder eine Stimme geben», Gemeinschaftswerk | Knopf im Kopf, Menü am Handy, Band «Kindern eine starke Stimme geben» auf der Startseite, Fuss |
-| Navigation: Instagram | Menü am Handy, Fuss |
+| Navigation: Home, Über mich, Angebot, Arbeit und Vorgehensweise, Räumlichkeiten, Kontakt | Menü hinter dem runden Knopf auf jeder Seite |
+| Navigation: «Kinder eine Stimme geben», Gemeinschaftswerk | Menü auf jeder Seite, Band «Kindern eine starke Stimme geben» auf der Startseite, Fuss |
+| Navigation: Instagram | Menü und Fuss auf jeder Seite |
 | Start: individuelle Begleitung und inklusive Förderung, persönliche und soziale Entwicklung | Startseite, Band «Kindern eine starke Stimme geben» |
 | Start: Inklusion und Chancengleichheit | ebenda |
 | Start: lebensweltorientiert, humanistisch, wertschätzend | ebenda |
@@ -46,4 +46,4 @@ Alle Seiten behalten ihren bisherigen Pfad. GitHub Pages leitet `/about` mit ein
 
 ## Neu dazugekommen
 
-Leitsatz und Brücke im Auftakt, Fragenpaare für Kinder und Erwachsene, Hinweis auf die 147 von Pro Juventute, Route zum Raum, Hauptüberschriften auf allen Seiten, strukturierte Daten.
+Leitsatz mit Tippen im Auftakt, italienische Fassung von Startseite, Angebot und Kontakt unter `/it/`, Seite «Einfach erklärt» unter `/einfach/`, Fragenpaare für Kinder und Erwachsene, Hinweis auf die 147 von Pro Juventute, Route zum Raum, Hauptüberschriften auf allen Seiten, strukturierte Daten.

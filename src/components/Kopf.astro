@@ -5,60 +5,67 @@
 import { betrieb, telefonZiel } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
 import { bild } from '../inhalt/bilder.js';
+import { fassungen, menue, woerter } from '../inhalt/sprachen.js';
 import { Image } from 'astro:assets';
 import logoHell from '../assets/marke/logo-quer-hell.png';
 import logoDunkel from '../assets/marke/logo-quer-dunkel.png';
 
-const { ton = 'muschel' } = Astro.props;
+const { ton = 'muschel', sprache = 'de' } = Astro.props;
+const w = woerter[sprache];
 // Auf dunklen Flächen steht das Logo hell, auf hellen dunkel.
 const logo = ['tiefwasser', 'seegruen'].includes(ton) ? logoHell : logoDunkel;
-const seiten = [
-  ['Über mich', '/about/'],
-  ['Angebot', '/services/'],
-  ['Arbeitsweise', '/arbeit-und-vorgehensweise/'],
-  ['Raum', '/galerie-5/'],
-  ['Kontakt', '/contact/'],
-].map(([titel, ziel]) => ({ titel, ziel: pfad(ziel), hier: Astro.url.pathname === pfad(ziel) }));
+const hier = Astro.url.pathname;
+const seiten = menue[sprache].map(([titel, ziel]) => ({ titel, ziel: pfad(ziel), hier: hier === pfad(ziel) }));
+// Der Sprachwechsel führt zum Gegenstück, sonst zur Startseite der anderen Sprache.
+const gegenstueck = fassungen(hier);
+const andereSprache = { ...w.andereSprache, ziel: gegenstueck?.[w.andereSprache.lang] ?? pfad(sprache === 'de' ? '/it/' : '/') };
+const start = pfad(sprache === 'de' ? '/' : '/it/');
 const luana = bild('portraet-fenster');
 ---
 
 <header class:list={['leiste', `auf-${ton}`]}>
   <div class="innen leiste__reihe">
-    <a class="leiste__marke" href={pfad('/')}>
+    <a class="leiste__marke" href={start}>
       <Image src={logo} alt={betrieb.name} widths={[290, 580]} sizes="16rem" loading="eager" />
-      <span class="verborgen">, zur Startseite</span>
+      <span class="verborgen">{w.zurStart}</span>
     </a>
   </div>
   <noscript>
-    <nav class="innen leiste__ohne" aria-label="Seiten ohne Menü">
-      <ul>{seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}</ul>
+    <nav class="innen leiste__ohne" aria-label={w.ohneMenue}>
+      <ul>
+        {seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
+        <li><a href={andereSprache.ziel} lang={andereSprache.lang} hreflang={andereSprache.lang}>{andereSprache.text}</a></li>
+      </ul>
     </nav>
   </noscript>
 </header>
 
 <button class="rundknopf" type="button" data-menue-auf aria-haspopup="dialog" aria-controls="vorhang">
-  <span class="verborgen">Menü öffnen</span><span class="rundknopf__strich"></span><span class="rundknopf__strich"></span>
+  <span class="verborgen">{w.menueAuf}</span><span class="rundknopf__strich"></span><span class="rundknopf__strich"></span>
 </button>
 
-<dialog class="vorhang" id="vorhang" aria-label="Menü">
+<dialog class="vorhang" id="vorhang" aria-label={w.menue}>
   <button class="rundknopf rundknopf--zu" type="button" data-menue-zu>
-    <span class="verborgen">Menü schliessen</span><span class="rundknopf__strich"></span><span class="rundknopf__strich"></span>
+    <span class="verborgen">{w.menueZu}</span><span class="rundknopf__strich"></span><span class="rundknopf__strich"></span>
   </button>
   <div class="innen vorhang__raster">
-    <nav aria-label="Seiten">
+    <nav aria-label={w.seiten}>
       <ul class="vorhang__haupt">
-        <li><a href={pfad('/')} aria-current={Astro.url.pathname === pfad('/') ? 'page' : undefined}>Start</a></li>
         {seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
+      </ul>
+      <ul class="vorhang__sprachen">
+        <li><a href={andereSprache.ziel} lang={andereSprache.lang} hreflang={andereSprache.lang}>{andereSprache.text}</a></li>
+        {w.einfach && (<li><a href={pfad('/einfach/')} aria-current={hier === pfad('/einfach/') ? 'page' : undefined}>{w.einfach}</a></li>)}
       </ul>
     </nav>
     <div class="vorhang__neben">
       {luana.quelle && (<Image class="vorhang__bild" src={luana.quelle} alt="" widths={[300, 600]} sizes="15rem" loading="lazy" />)}
-      <p class="vorhang__name">{betrieb.person}<br />{betrieb.beruf} in {betrieb.ort}</p>
-      {telefonZiel && (<p><a class="knopf vorhang__knopf" href={telefonZiel}>Luana&nbsp;anrufen</a></p>)}
+      <p class="vorhang__name">{betrieb.person}<br />{w.beruf}</p>
+      {telefonZiel && (<p><a class="knopf vorhang__knopf" href={telefonZiel} set:html={w.anrufen.replace(' ', '&nbsp;')} /></p>)}
       <ul class="vorhang__klein">
         {betrieb.email && (<li><a href={`mailto:${betrieb.email}`}>{betrieb.email}</a></li>)}
-        {betrieb.stimme && (<li><a href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text}<span class="verborgen"> (externe Seite)</span></a></li>)}
-        {betrieb.instagram && (<li><a href={betrieb.instagram} rel="noopener">Brückenwerk auf Instagram<span class="verborgen"> (externe Seite)</span></a></li>)}
+        {betrieb.stimme && (<li><a href={betrieb.stimme.adresse} rel="noopener" lang="de">{betrieb.stimme.text}<span class="verborgen"> ({w.extern})</span></a></li>)}
+        {betrieb.instagram && (<li><a href={betrieb.instagram} rel="noopener">{w.instagram}<span class="verborgen"> ({w.extern})</span></a></li>)}
       </ul>
     </div>
   </div>

@@ -2,47 +2,49 @@
 // Kontakt steht auf jeder Seite an derselben Stelle (WCAG 3.2.6).
 import { betrieb, telefonAnzeige, telefonZiel, zeitenZeilen } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
+import { woerter, zeitenIt } from '../inhalt/sprachen.js';
 import { Image } from 'astro:assets';
 import logo from '../assets/marke/logo-hell.png';
 
+const { sprache = 'de' } = Astro.props;
+const w = woerter[sprache];
+const zeiten = sprache === 'it' ? zeitenIt(zeitenZeilen) : zeitenZeilen;
 ---
 
 <footer class="fuss auf-tiefwasser">
-  <div class="innen">
+  <div class="innen fuss__raster">
+    <div>
+      <Image class="fuss__logo" src={logo} alt={betrieb.name} widths={[300, 600]} sizes="18rem" loading="lazy" />
+      <p class="fuss__person">{betrieb.person}, {w.fussZeile}</p>
+    </div>
     <div class="fuss__spalten">
       <div>
-        <Image class="fuss__logo" src={logo} alt={betrieb.name} widths={[240, 480]} sizes="15rem" loading="lazy" />
-        <p>{betrieb.person}, {betrieb.beruf}</p>
-      </div>
-      <div>
-        <h2>Kontakt</h2>
+        <h2>{w.kontakt}</h2>
         <ul>
-          {telefonZiel && (<li><a class="ziel" href={telefonZiel}>{telefonAnzeige}</a></li>)}
-          {betrieb.email && (<li><a class="ziel" href={`mailto:${betrieb.email}`}>{betrieb.email}</a></li>)}
+          {telefonZiel && (<li><a href={telefonZiel}>{telefonAnzeige}</a></li>)}
+          {betrieb.email && (<li><a href={`mailto:${betrieb.email}`}>{betrieb.email}</a></li>)}
         </ul>
       </div>
       <div>
-        <h2>Raum</h2>
+        <h2>{w.raum}</h2>
         <address>{[betrieb.strasse, betrieb.zusatz].filter(Boolean).join(', ')}<br />{betrieb.plz} {betrieb.ort}</address>
       </div>
       <div>
-        <h2>Zeiten</h2>
-        <dl>
-          {zeitenZeilen.map((z) => (<><dt>{z.tage}</dt><dd>{z.text}</dd></>))}
-        </dl>
+        <h2>{w.zeiten}</h2>
+        <dl>{zeiten.map((z) => (<><dt>{z.tage}</dt><dd>{z.text}</dd></>))}</dl>
       </div>
     </div>
-    <div class="fuss__unten">
-      <nav aria-label="Rechtliches">
-        <ul>
-          <li><a class="ziel" href={pfad('/impressum/')}>Impressum</a></li>
-          <li><a class="ziel" href={pfad('/neue-seite/')}>Datenschutz</a></li>
-        </ul>
-      </nav>
+  </div>
+  <div class="innen fuss__unten">
+    <nav aria-label={sprache === 'it' ? 'Note legali' : 'Rechtliches'}>
       <ul>
-        {betrieb.stimme && (<li><a class="ziel" href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text}</a></li>)}
-        {betrieb.instagram && (<li><a class="ziel" href={betrieb.instagram} rel="noopener">Brückenwerk auf Instagram</a></li>)}
+        <li><a href={pfad('/impressum/')} lang="de">{w.impressum}</a></li>
+        <li><a href={pfad('/neue-seite/')}>{w.datenschutz}</a></li>
       </ul>
-    </div>
+    </nav>
+    <ul>
+      {betrieb.stimme && (<li><a href={betrieb.stimme.adresse} rel="noopener" lang="de">{betrieb.stimme.text}</a></li>)}
+      {betrieb.instagram && (<li><a href={betrieb.instagram} rel="noopener">{w.instagram}</a></li>)}
+    </ul>
   </div>
 </footer>

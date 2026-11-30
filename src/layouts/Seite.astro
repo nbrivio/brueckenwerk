@@ -14,12 +14,16 @@ import { farbtoken } from '../inhalt/kontrast.js';
 import { istLive } from '../inhalt/stufe.js';
 import { pfad } from '../inhalt/pfad.js';
 import { lesbar } from '../inhalt/adresse.js';
+import { fassungen, sprachcode, woerter } from '../inhalt/sprachen.js';
 
 // titel: für Suche und Lesezeichen. beschreibung: höchstens 160 Zeichen. start: Startseite.
 // intern: Arbeitsseite, nie in der Suche. entwurf: sichtbarer Vermerk auf der Testadresse.
 // ton: Farbe des ersten Kapitels, der Kopf übernimmt sie.
 // daten: weitere Einträge für die strukturierten Daten. pfad: Brotkrumen als [Name, Ziel].
-const { titel, beschreibung, start = false, intern = false, entwurf = false, ton = 'muschel', daten = [], pfad: brotkrumen = [], neu = false } = Astro.props;
+const { titel, beschreibung, start = false, intern = false, entwurf = false, ton = 'muschel', daten = [], pfad: brotkrumen = [], sprache = 'de' } = Astro.props;
+const w = woerter[sprache];
+// Sprachverweise für die Suche, nur wo es beide Fassungen gibt.
+const andere = fassungen(Astro.url.pathname);
 
 if (beschreibung.length > 160) {
   throw new Error(`Beschreibung zu lang (${beschreibung.length} Zeichen): ${Astro.url.pathname}`);
@@ -82,7 +86,7 @@ const graph = {
       url: adresse,
       name: seitentitel,
       description: beschreibung,
-      inLanguage: 'de-CH',
+      inLanguage: sprachcode[sprache],
       isPartOf: { '@id': `${anfang}#website` },
       about: { '@id': `${anfang}#betrieb` },
       ...(brotkrumen.length > 0 && { breadcrumb: { '@id': `${adresse}#pfad` } }),
@@ -107,7 +111,7 @@ const graph = {
 ---
 
 <!doctype html>
-<html lang="de-CH">
+<html lang={sprachcode[sprache]}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add('mit-skript')</script>
@@ -127,7 +131,8 @@ const graph = {
     <link rel="preload" href={schriftText} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={betrieb.name} />
-    <meta property="og:locale" content="de_CH" />
+    <meta property="og:locale" content={sprachcode[sprache].replace('-', '_')} />
+    {andere && (<><link rel="alternate" hreflang="de-CH" href={lesbar(new URL(andere.de, Astro.site).href)} /><link rel="alternate" hreflang="it-CH" href={lesbar(new URL(andere.it, Astro.site).href)} /><link rel="alternate" hreflang="x-default" href={lesbar(new URL(andere.de, Astro.site).href)} /></>)}
     <meta property="og:url" content={adresse} />
     <meta property="og:title" content={seitentitel} />
     <meta property="og:description" content={beschreibung} />
@@ -141,14 +146,14 @@ const graph = {
     <meta name="twitter:image" content={vorschau} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
   </head>
-  <body class:list={[{ neu }]}>
-    <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+  <body class="neu">
+    <a class="sprung" href="#inhalt">{w.sprung}</a>
     <Hinweisband />
     {!istLive && entwurf && (<aside class="entwurf" aria-label="Arbeitsstand"><p class="innen">Entwurf, noch nicht freigegeben</p></aside>)}
-    <Kopf ton={ton} />
+    <Kopf ton={ton} sprache={sprache} />
     <main id="inhalt">
       <slot />
     </main>
-    <Fuss />
+    <Fuss sprache={sprache} />
   </body>
 </html>

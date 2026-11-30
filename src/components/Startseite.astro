@@ -1,0 +1,162 @@
+---
+// Startseite in einer Sprache. t: Texte wie in inhalt/start.json, sprache: de oder it.
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import { bild } from '../inhalt/bilder.js';
+import { betrieb, franken, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
+import { pfad } from '../inhalt/pfad.js';
+import { woerter } from '../inhalt/sprachen.js';
+
+const { t, sprache = 'de' } = Astro.props;
+const w = woerter[sprache];
+const { auftakt, paare, haltung, person, treffen, anfang } = t;
+const mitPreis = (text) => text.replace('{kennenlernen}', franken(betrieb.preise.kennenlernen));
+const boden = bild('portraet-boden');
+const fenster = bild('portraet-fenster');
+const raum = bild('raum-1');
+// Die Zeile unter dem Leitsatz schreibt sich: wo die Brücke gebaut wird.
+const orteDesAlltags = w.orte;
+const farben = ['sonne', 'iris'];
+const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
+---
+
+
+<Seite start titel={t.seitentitel} beschreibung={t.beschreibung} entwurf={!t.freigegeben} ton="muschel" sprache={sprache}>
+  <section class="auftakt" aria-labelledby="auftakt-titel">
+    <div class="innen auftakt__raster">
+      <div class="auftakt__text">
+        <h1 id="auftakt-titel">
+          {auftakt.titel}
+          <span class="verborgen">{orteDesAlltags.slice(0, -1).join(', ')} {w.und} {orteDesAlltags.at(-1)}</span>
+          <span class="tippen" aria-hidden="true" data-zeilen={JSON.stringify(orteDesAlltags)}><span class="tippen__text">{orteDesAlltags[0]}</span><span class="tippen__marke"></span></span>
+        </h1>
+        <p class="lead">{auftakt.lead}</p>
+        <p class="knoepfe">
+          <a class="knopf" href={telefonZiel}>{auftakt.knopf.replaceAll(' ', ' ')}</a>
+          <a class="textlink" href="#fragen">{w.weiter}</a>
+        </p>
+      </div>
+      {boden.quelle && (<Image class="bogen auftakt__bild" src={boden.quelle} alt={boden.alt} widths={[420, 640, 900, 1200]} sizes="(min-width: 56rem) 30rem, 90vw" loading="eager" fetchpriority="high" />)}
+    </div>
+  </section>
+
+  <section class="fragen" id="fragen" aria-labelledby="fragen-titel">
+    <div class="innen">
+      <div class="fragen__kopf">
+        <div>
+          <h2 id="fragen-titel">{paare.titel}</h2>
+          <p class="lead fragen__lead">{paare.einleitung}</p>
+        </div>
+        <fieldset class="reiter">
+          <legend class="verborgen">{w.themaWaehlen}</legend>
+          {paare.paare.map((p, i) => (<label><input class="wahl" type="radio" name="thema" value={p.id} checked={i === 0} /><span>{p.thema}</span></label>))}
+        </fieldset>
+      </div>
+      <div class="fragen__paar">
+        {[['du', w.fuer[0]], ['sie', w.fuer[1]]].map(([wer, fuer], j) => (
+          <article class:list={['insel', `insel--${farben[j]}`]} aria-label={fuer}>
+            <p class="insel__fuer">{fuer}</p>
+            <div class="antworten">
+              {paare.paare.map((p) => (<div class="antwort"><h3>{p[wer].frage}</h3><p>{p[wer].antwort}</p></div>))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="haltung" aria-labelledby="haltung-titel">
+    <div class="innen haltung__raster">
+      <h2 id="haltung-titel">{haltung.titel}</h2>
+      <div>
+        {haltung.text.map((absatz) => (<p class="lead">{absatz}</p>))}
+        {betrieb.stimme && (<p><a class="knopf" href={betrieb.stimme.adresse} rel="noopener" lang="de">{betrieb.stimme.text}{w.stimmeZusatz}<span class="verborgen"> (Gemeinschaftswerk, {w.extern})</span></a></p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="person" aria-labelledby="person-titel">
+    <div class="innen person__raster">
+      {fenster.quelle && (<Image class="bogen person__bild" src={fenster.quelle} alt={fenster.alt} widths={[420, 640, 900]} sizes="(min-width: 56rem) 26rem, 90vw" loading="lazy" />)}
+      <div>
+        <h2 id="person-titel">{person.titel}</h2>
+        <ul class="dinge">{person.dinge.map((ding) => (<li>{ding}</li>))}</ul>
+        <p class="zitat">«{person.zitat}»</p>
+        <p><a class="knopf knopf--leise" href={pfad('/about/')}>{person.knopf}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="treffen" aria-labelledby="treffen-titel">
+    <div class="innen">
+      <div class="treffen__kopf">
+        <h2 id="treffen-titel">{treffen.titel}</h2>
+        <p class="lead">{treffen.text}</p>
+      </div>
+      <ul class="orte">
+        {treffen.orte.map((ort, i) => (
+          <li class:list={['ort', i === 0 ? 'ort--bild' : `ort--${farben[i - 1]}`]}>
+            {i === 0 && raum.quelle && (<Image src={raum.quelle} alt={raum.alt} widths={[420, 640, 900]} sizes="(min-width: 56rem) 24rem, 90vw" loading="lazy" />)}
+            <p>{ort}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="treffen__weiter"><a class="textlink" href={pfad('/galerie-5/')}>{treffen.knopf}</a></p>
+    </div>
+  </section>
+
+  <section class="anfang" aria-labelledby="anfang-titel">
+    <div class="innen anfang__raster">
+      <div>
+        <h2 id="anfang-titel">{anfang.titel}</h2>
+        <p class="lead anfang__trost">{anfang.text[0]}</p>
+      </div>
+      <div>
+        {anfang.text.slice(1).map((absatz) => (<p class="lead">{mitPreis(absatz)}</p>))}
+        <p class="nummer"><a href={telefonZiel}>{telefonAnzeige}</a></p>
+        <p><a class="knopf" href={kontakt}>{anfang.knopf}</a></p>
+      </div>
+    </div>
+  </section>
+</Seite>
+
+<script>
+  // Schreibt die Orte einmal nacheinander und bleibt beim letzten stehen. Das Ganze dauert unter fünf Sekunden,
+  // darum braucht es keinen Knopf zum Anhalten (WCAG 2.2.2). Bei reduzierter Bewegung bleibt der erste Ort stehen.
+  const tippen = document.querySelector<HTMLElement>('.tippen');
+  const feld = tippen?.querySelector('.tippen__text');
+  if (tippen && feld && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const zeilen: string[] = JSON.parse(tippen.dataset.zeilen ?? '[]');
+    let z = 0;
+    let i = zeilen[0].length;
+    let loeschen = true;
+    const takt = () => {
+      let warte;
+      if (loeschen) {
+        i -= 1;
+        warte = 24;
+        if (i <= 0) {
+          i = 0;
+          loeschen = false;
+          z += 1;
+          warte = 220;
+        }
+      } else {
+        i += 1;
+        warte = 42;
+        if (i >= zeilen[z].length) {
+          if (z === zeilen.length - 1) {
+            feld.textContent = zeilen[z];
+            tippen.classList.add('tippen--fertig');
+            return;
+          }
+          loeschen = true;
+          warte = 850;
+        }
+      }
+      feld.textContent = zeilen[z].slice(0, i);
+      window.setTimeout(takt, warte);
+    };
+    window.setTimeout(takt, 1100);
+  }
+</script>

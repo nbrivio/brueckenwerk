@@ -1,0 +1,30 @@
+---
+import Unterseite from '../../components/Unterseite.astro';
+import { betrieb, route, telefonAnzeige, telefonZiel, zeitenZeilen } from '../../inhalt/betrieb.js';
+import { zeitenIt } from '../../inhalt/sprachen.js';
+---
+
+<Unterseite id="it-contatto" adresse="/it/contatto/" ton="seegruen" bild="portraet-boden" bogen="sonne" abschluss={false} sprache="it">
+  <div class="wege" slot="vor">
+    <a href={telefonZiel}>{telefonAnzeige}</a>
+    <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a>
+  </div>
+  <div class="kontakt__raster">
+    <section aria-labelledby="orari-titel">
+      <h2 id="orari-titel">Quando mi trovi</h2>
+      <dl class="zeilenliste">
+        {zeitenIt(zeitenZeilen).map((z) => (<div><dt>{z.tage}</dt><dd>{z.text}</dd></div>))}
+      </dl>
+    </section>
+    <section aria-labelledby="luogo-titel">
+      <h2 id="luogo-titel">Dove mi trovi</h2>
+      <address>{betrieb.strasse}, {betrieb.zusatz}<br />{betrieb.plz} {betrieb.ort}</address>
+      <p>La sala si trova al primo piano interrato.</p>
+      <p><a class="ziel" href={route} rel="noopener">Pianifica il percorso con Google Maps</a></p>
+    </section>
+  </div>
+  <section class="dringend" aria-labelledby="urgente-titel">
+    <h2 id="urgente-titel">Se è urgente</h2>
+    <p>Non sono raggiungibile 24 ore su 24. Al numero <a href="tel:147">147</a> di Pro Juventute qualcuno ti ascolta giorno e notte, gratuitamente e in modo confidenziale.</p>
+  </section>
+</Unterseite>

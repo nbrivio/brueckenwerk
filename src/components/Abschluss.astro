@@ -1,19 +1,25 @@
 ---
-// Schluss jeder Unterseite: der nächste Schritt, mit Luanas Nummer.
-import { start } from '../inhalt/start.js';
+// Schluss jeder Unterseite: der nächste Schritt, mit Luanas Nummer. Gleich gebaut wie auf der Startseite.
+import { start, startIt } from '../inhalt/start.js';
 import { betrieb, franken, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
+import { woerter } from '../inhalt/sprachen.js';
+
+const { sprache = 'de' } = Astro.props;
+const t = sprache === 'it' ? startIt : start;
+const w = woerter[sprache];
 ---
 
-<section class="abschluss flaeche auf-seegruen" aria-labelledby="abschluss-titel">
-  <div class="innen abschluss__reihe">
+<section class="anfang" aria-labelledby="abschluss-titel">
+  <div class="innen anfang__raster">
     <div>
-      <h2 id="abschluss-titel">{start.anfang.titel}</h2>
-      <p class="lead">{start.anfang.text[0]} Zum ersten Gespräch bringst du eine Person mit, der du vertraust. Es kostet {franken(betrieb.preise.kennenlernen)}.</p>
+      <h2 id="abschluss-titel">{t.anfang.titel}</h2>
+      <p class="lead anfang__trost">{t.anfang.text[0]}</p>
     </div>
-    <div class="abschluss__wege">
-      <p class="wege"><a href={telefonZiel}>{telefonAnzeige}</a></p>
-      <p><a class="knopf" href={pfad('/contact/')}>{start.anfang.knopf}</a></p>
+    <div>
+      <p class="lead">{w.abschluss(franken(betrieb.preise.kennenlernen))}</p>
+      <p class="nummer"><a href={telefonZiel}>{telefonAnzeige}</a></p>
+      <p><a class="knopf" href={pfad(sprache === 'it' ? '/it/contatto/' : '/contact/')}>{t.anfang.knopf}</a></p>
     </div>
   </div>
 </section>

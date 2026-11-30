@@ -29,7 +29,7 @@ for (const datei of seiten) {
   };
 
   // Kopfangaben
-  if (!/<html lang="de-CH">/.test(html)) b.melde(ort, 'lang="de-CH" fehlt');
+  if (!/<html lang="(de|it)-CH">/.test(html)) b.melde(ort, 'lang="de-CH" oder "it-CH" fehlt');
   if (!/<title>[^<]{10,}<\/title>/.test(kopf)) b.melde(ort, 'Titel fehlt oder ist zu kurz');
   const beschreibung = meta('description');
   if (!beschreibung) b.melde(ort, 'Beschreibung fehlt');
@@ -78,7 +78,7 @@ for (const datei of seiten) {
   for (const { tag, art, ziel } of ziele) {
     if (/^(mailto:|tel:|#)/.test(ziel)) continue;
     if (/^https?:\/\//.test(ziel)) {
-      if (art !== 'a' && attribut(tag, 'rel') !== 'canonical') b.melde(ort, `fremde Datei eingebunden: ${ziel}`);
+      if (art !== 'a' && !['canonical', 'alternate'].includes(attribut(tag, 'rel'))) b.melde(ort, `fremde Datei eingebunden: ${ziel}`);
       if (art === 'a' && !(attribut(tag, 'rel') ?? '').includes('noopener')) b.melde(ort, `externer Verweis ohne rel="noopener": ${ziel}`);
       continue;
     }

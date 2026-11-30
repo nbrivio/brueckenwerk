@@ -1,0 +1,18 @@
+---
+import Unterseite from '../../components/Unterseite.astro';
+import { betrieb, franken } from '../../inhalt/betrieb.js';
+
+const p = betrieb.preise;
+---
+
+<Unterseite id="it-offerta" adresse="/it/offerta/" ton="muschel" bild="raum-4" bogen="sonne" sprache="it">
+  <section aria-labelledby="prezzi-titel">
+    <h2 id="prezzi-titel" class="verborgen">Prezzi</h2>
+    <dl class="zeilenliste">
+      <div><dt>Primo incontro<small>con i tuoi genitori o una persona di cui ti fidi</small></dt><dd>{franken(p.kennenlernen)}</dd></div>
+      <div><dt>Seduta<small>{p.sitzungMinuten} minuti, preparazione e rielaborazione incluse</small></dt><dd>{franken(p.sitzung)}</dd></div>
+      <div><dt>Accompagnamento più lungo o più stretto<small>ne parliamo di persona</small></dt><dd>da concordare</dd></div>
+      <div><dt>Spese di viaggio<small>per ogni chilometro oltre i primi {p.fahrtAbKm}</small></dt><dd>{franken(p.fahrtJeKm)} al chilometro</dd></div>
+    </dl>
+  </section>
+</Unterseite>

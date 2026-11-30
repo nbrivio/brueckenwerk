@@ -21,7 +21,7 @@ export const projekt = {
   // Aus den Dateien rechnet die Sitemap das Datum der letzten inhaltlichen Änderung.
   // Eine Seite, die hier fehlt, lässt das Seiten-Gate nicht durch.
   seiten: [
-    { pfad: '/', name: 'Startseite', kurz: 'Wer Luana Keiser ist, wo sie begleitet und wie das Kennenlernen abläuft.', quellen: ['inhalt/start.json', 'inhalt/betrieb.json', 'src/pages/index.astro'] },
+    { pfad: '/', name: 'Startseite', kurz: 'Wer Luana Keiser ist, wo sie begleitet und wie das Kennenlernen abläuft.', quellen: ['inhalt/start.json', 'inhalt/betrieb.json', 'src/components/Startseite.astro'] },
     { pfad: '/about/', name: 'Über mich', kurz: 'Luana Keiser als Person und Sozialpädagogin.', quellen: ['inhalt/seiten/ueber-mich.md'] },
     { pfad: '/services/', name: 'Angebot', kurz: 'Kennenlerngespräch, Sitzungen, Treffpunkte, Preise und Fahrkosten.', quellen: ['inhalt/seiten/angebot.md', 'inhalt/betrieb.json'] },
     { pfad: '/arbeit-und-vorgehensweise/', name: 'Arbeit und Vorgehensweise', kurz: 'Rolle, Arbeitsfelder, Zusammenarbeit mit Fachpersonen und Berufskodex.', quellen: ['inhalt/seiten/arbeitsweise.md'] },
@@ -29,5 +29,9 @@ export const projekt = {
     { pfad: '/contact/', name: 'Kontakt', kurz: 'Telefon, E-Mail, Zeiten und Adresse.', quellen: ['inhalt/seiten/kontakt.md', 'inhalt/betrieb.json'] },
     { pfad: '/impressum/', name: 'Impressum', kurz: 'Wer für diese Website verantwortlich ist.', quellen: ['inhalt/seiten/impressum.md', 'inhalt/betrieb.json'] },
     { pfad: '/neue-seite/', name: 'Datenschutz', kurz: 'Welche Daten beim Besuch der Website anfallen.', quellen: ['inhalt/seiten/datenschutz.md', 'inhalt/betrieb.json'] },
+    { pfad: '/einfach/', name: 'Einfach erklärt', kurz: 'Wer Luana ist und was sie macht, in einfacher Sprache.', quellen: ['inhalt/seiten/einfach.md'] },
+    { pfad: '/it/', name: 'Pagina iniziale', kurz: 'Chi è Luana Keiser e come si svolge il primo incontro, in italiano.', quellen: ['inhalt/start-it.json', 'inhalt/betrieb.json', 'src/components/Startseite.astro'] },
+    { pfad: '/it/offerta/', name: 'Offerta', kurz: 'Primo incontro, sedute, luoghi d’incontro e prezzi, in italiano.', quellen: ['inhalt/seiten/it-offerta.md', 'inhalt/betrieb.json'] },
+    { pfad: '/it/contatto/', name: 'Contatto', kurz: 'Telefono, e-mail, orari e indirizzo, in italiano.', quellen: ['inhalt/seiten/it-contatto.md', 'inhalt/betrieb.json'] },
   ],
 };
