@@ -1,0 +1,34 @@
+---
+// Gerüst einer Unterseite: Titel und Einstieg neben einem Bogen, darunter der Text aus inhalt/seiten/.
+// Was eine Seite zusätzlich braucht (Preise, Bilder, Kontakt), steht als Inhalt zwischen den Marken.
+import Seite from '../layouts/Seite.astro';
+import Bogenbild from './Bogenbild.astro';
+import Abschluss from './Abschluss.astro';
+import { seite, datum } from '../inhalt/seiten.js';
+
+const { id, ton = 'muschel', bild, bogen = 'sonne', abschluss = true, daten = [] } = Astro.props;
+const s = await seite(id);
+---
+
+<Seite titel={s.seitentitel} beschreibung={s.beschreibung} entwurf={!s.freigegeben} ton={ton} pfad={[[s.titel, `/${id}/`]]} daten={daten}>
+  <div class:list={['unterkopf', `auf-${ton}`]}>
+    <div class="innen unterkopf__raster">
+      <div class="unterkopf__text">
+        <h1>{s.titel}</h1>
+        {s.lead && <p class="lead">{s.lead}</p>}
+      </div>
+      <div class="unterkopf__bild">
+        {bild ? <Bogenbild name={bild} ton={bogen} zuerst sizes="(min-width: 56rem) 20rem, 13rem" /> : <div class:list={['bogenbild', 'bogenbild--leer', `ton-${bogen}`]} aria-hidden="true" />}
+      </div>
+    </div>
+  </div>
+  <div class="flaeche auf-muschel">
+    <div class="innen blatt">
+      <slot name="vor" />
+      <div class="text"><s.Content /></div>
+      <slot />
+      {s.stand && <p class="klein">Stand: {datum(s.stand)}</p>}
+    </div>
+  </div>
+  {abschluss && <Abschluss />}
+</Seite>

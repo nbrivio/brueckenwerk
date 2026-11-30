@@ -1,0 +1,42 @@
+---
+// Kopf in der Farbe des ersten Kapitels. Auf schmalen Schirmen klappt das Menü auf, ganz ohne Skript.
+import { betrieb } from '../inhalt/betrieb.js';
+import { pfad } from '../inhalt/pfad.js';
+import { Image } from 'astro:assets';
+import logoHell from '../assets/marke/logo-quer-hell.png';
+import logoDunkel from '../assets/marke/logo-quer-dunkel.png';
+
+// zwei: Der Kopf liegt über dem zweigeteilten Auftakt, Logo dunkel auf Muschel, Navigation hell auf Tiefwasser.
+const { ton = 'muschel', zwei = false } = Astro.props;
+// Auf dunklen Flächen steht das Logo hell, auf hellen dunkel.
+const logo = ['tiefwasser', 'seegruen'].includes(ton) ? logoHell : logoDunkel;
+const seiten = [
+  ['Über mich', '/ueber-mich/'],
+  ['Angebot', '/angebot/'],
+  ['Arbeitsweise', '/arbeitsweise/'],
+  ['Raum', '/raum/'],
+  ['Kontakt', '/kontakt/'],
+].map(([titel, ziel]) => ({ titel, ziel: pfad(ziel), hier: Astro.url.pathname === pfad(ziel) }));
+---
+
+<header class:list={['kopf', zwei ? 'kopf--zwei' : `auf-${ton}`]}>
+  <div class="innen kopf__reihe">
+    <a class="marke" href={pfad('/')}>
+      <Image class="marke__logo" src={logo} alt={betrieb.name} widths={[290, 580]} sizes="18rem" loading="eager" />
+      <span class="verborgen">, zur Startseite</span>
+    </a>
+    <nav class="kopf__zeile" aria-label="Hauptnavigation">
+      <ul>
+        {seiten.map((s) => (<li><a class="ziel" href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
+      </ul>
+    </nav>
+    <details class="menue">
+      <summary>Menü</summary>
+      <nav aria-label="Menü">
+        <ul>
+          {seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

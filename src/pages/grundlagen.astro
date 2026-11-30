@@ -1,0 +1,62 @@
+---
+// Arbeitsseite für die Abnahme der Gestaltung. Nicht verlinkt, nicht in der Sitemap, nicht für Suchmaschinen.
+// Sie liest die Token aus dem Stylesheet und zeigt, was dort steht.
+import Seite from '../layouts/Seite.astro';
+import tokens from '../stile/tokens.css?raw';
+import { farbtoken, kontrast } from '../inhalt/kontrast.js';
+
+const farben = farbtoken(tokens);
+const palette = Object.entries(farben).map(([name, hex]) => ({
+  name,
+  hex: hex.toUpperCase(),
+  aufPapier: kontrast(hex, farben.muschel).toFixed(2),
+  aufTinte: kontrast(hex, farben.tiefwasser).toFixed(2),
+}));
+---
+
+<Seite intern titel="Gestaltungsgrundlagen" beschreibung="Farben, Schrift und Bausteine der Website im Überblick.">
+  <div class="flaeche"><div class="innen blatt">
+    <p class="klein">Arbeitsstand, zur Freigabe</p>
+    <h1>Gestaltungsgrundlagen</h1>
+
+    <section class="text" aria-labelledby="g-farben">
+      <h2 id="g-farben">Farben</h2>
+      <ul class="farben">
+        {
+          palette.map((f) => (
+            <li>
+              <strong>{f.name}</strong>
+              <span>{f.hex}</span>
+              <span>auf Muschel {f.aufPapier}</span>
+              <span>auf Tiefwasser {f.aufTinte}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="text" aria-labelledby="g-schrift">
+      <h2 id="g-schrift">Schrift</h2>
+      <h3>Titel dritter Ebene in Host Grotesk</h3>
+      <p>Fliesstext in Figtree. Er läuft höchstens 36 rem breit, damit eine Zeile 60 bis 75 Zeichen fasst.</p>
+      <p class="zitat">«Betonte Stellen stehen in Host Grotesk»</p>
+      <p class="klein">Kleiner Text für Angaben und Vermerke.</p>
+      <p><a href="#g-farben">Verweis im Fliesstext</a></p>
+    </section>
+  </div></div>
+</Seite>
+
+<style>
+  .farben li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--a-2);
+    padding-block: var(--a-1);
+    border-block-end: 1px solid var(--linie);
+    font-variant-numeric: tabular-nums;
+  }
+  .farben strong {
+    flex-basis: 6rem;
+    font-weight: 600;
+  }
+</style>

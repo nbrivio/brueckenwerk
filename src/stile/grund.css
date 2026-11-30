@@ -1,0 +1,433 @@
+@layer schriften, grund, bausteine, seiten;
+
+@layer schriften {
+  @font-face {
+    font-family: 'Host Grotesk';
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url('../assets/schriften/host-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+  }
+  @font-face {
+    font-family: 'Figtree';
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url('../assets/schriften/figtree-latin-wght-normal.woff2') format('woff2-variations');
+  }
+}
+
+@layer grund {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bw-muschel);
+    color: var(--bw-tiefwasser);
+    font-family: var(--bw-font-text);
+    font-size: var(--fs-text);
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure,
+  blockquote,
+  address,
+  fieldset {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--bw-font-titel);
+    font-weight: 560;
+    text-wrap: balance;
+    /* Lange Wörter trennen statt über den Rand laufen. */
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: var(--fs-h1);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: var(--fs-h2);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-size: var(--fs-h3);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  fieldset {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.22em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fokus, var(--bw-tonrot));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--bw-tiefwasser);
+    color: var(--bw-muschel);
+  }
+}
+
+@layer bausteine {
+  /* Flächen. Jede setzt Grund, Schrift, Fokusfarbe und die Farben des Knopfs. */
+  .auf-muschel,
+  .auf-iris {
+    color: var(--bw-tiefwasser);
+    --fokus: var(--bw-tonrot);
+    --knopf-grund: var(--bw-tiefwasser);
+    --knopf-text: var(--bw-muschel);
+    --linie: rgb(20 46 51 / 0.22);
+  }
+  .auf-muschel {
+    background: var(--bw-muschel);
+  }
+  .auf-iris {
+    background: var(--bw-iris);
+  }
+  .auf-tiefwasser,
+  .auf-seegruen {
+    color: var(--bw-muschel);
+    --fokus: var(--bw-sonne);
+    --knopf-grund: var(--bw-sonne);
+    --knopf-text: var(--bw-tiefwasser);
+    --linie: rgb(251 243 229 / 0.28);
+  }
+  .auf-tiefwasser {
+    background: var(--bw-tiefwasser);
+  }
+  .auf-seegruen {
+    background: var(--bw-seegruen);
+  }
+
+  /* Inhaltsrahmen. width: 100%, damit er in einem Raster nicht auf Inhaltsbreite schrumpft. */
+  .innen {
+    width: 100%;
+    max-width: calc(var(--breite) + 2 * var(--rand));
+    margin-inline: auto;
+    padding-inline: var(--rand);
+  }
+
+  .flaeche {
+    padding-block: var(--a-5);
+  }
+
+  .verborgen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sprung {
+    position: absolute;
+    left: var(--rand);
+    top: -6rem;
+    z-index: 30;
+    padding: var(--a-1) var(--a-2);
+    border-radius: 999px;
+    background: var(--bw-sonne);
+    color: var(--bw-tiefwasser);
+  }
+  .sprung:focus {
+    top: var(--a-1);
+  }
+
+  /* Verweise ausserhalb des Fliesstexts sind mindestens 44 Pixel hoch. */
+  .ziel {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+
+  .knopf {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 3.25rem;
+    padding: 0.5rem 1.6rem;
+    border-radius: 999px;
+    background: var(--knopf-grund);
+    color: var(--knopf-text);
+    font-weight: 650;
+    text-decoration: none;
+    transition: transform 180ms var(--ruhig);
+  }
+  @media (hover: hover) {
+    .knopf:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .etikett {
+    font-size: var(--fs-klein);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lead {
+    max-width: var(--zeile);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+  }
+
+  .klein {
+    font-size: var(--fs-klein);
+  }
+
+  /* Bild im Bogen. Ohne Datei steht ein ruhiger Bogen in der Farbe des Kapitels. */
+  .bogenbild {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--bogen);
+    object-fit: cover;
+  }
+  .lage-oben {
+    object-position: 35% 12%;
+  }
+  .lage-mitte {
+    object-position: 50% 62%;
+  }
+  .bogenbild--leer {
+    position: relative;
+    background: var(--bogen-grund, var(--bw-iris));
+  }
+  .bogenbild--leer::after {
+    content: '';
+    position: absolute;
+    inset: auto 22% 0;
+    aspect-ratio: 4 / 5;
+    border: 1.5px solid var(--bogen-strich, var(--bw-tiefwasser));
+    border-block-end: 0;
+    border-radius: var(--bogen);
+    opacity: 0.35;
+  }
+  .ton-iris {
+    --bogen-grund: var(--bw-iris);
+  }
+  .ton-muschel {
+    --bogen-grund: var(--bw-muschel);
+  }
+  .ton-sonne {
+    --bogen-grund: var(--bw-sonne);
+  }
+  .ton-seegruen {
+    --bogen-grund: var(--bw-seegruen);
+    --bogen-strich: var(--bw-muschel);
+  }
+  .ton-tiefwasser {
+    --bogen-grund: var(--bw-tiefwasser);
+    --bogen-strich: var(--bw-muschel);
+  }
+
+  /* Kopf */
+  .kopf__reihe {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--a-2);
+    padding-block: var(--a-2);
+  }
+  .marke {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    text-decoration: none;
+  }
+  .marke__logo {
+    inline-size: auto;
+    block-size: clamp(2.5rem, 2rem + 1.6vw, 3.25rem);
+  }
+  .kopf__zeile ul {
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+  .kopf__zeile a {
+    text-decoration: none;
+  }
+  .kopf__zeile a[aria-current='page'] {
+    text-decoration: underline;
+  }
+  @media (hover: hover) {
+    .kopf__zeile a:hover {
+      text-decoration: underline;
+    }
+  }
+  .menue {
+    position: relative;
+    display: none;
+  }
+  .menue summary {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 1.1rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .menue summary::-webkit-details-marker {
+    display: none;
+  }
+  .menue ul {
+    position: absolute;
+    z-index: 20;
+    inset: calc(100% + 0.5rem) 0 auto auto;
+    min-inline-size: 15rem;
+    padding: var(--a-1) var(--a-3);
+    border-radius: 1.25rem;
+    background: var(--bw-muschel);
+    color: var(--bw-tiefwasser);
+    box-shadow: 0 1rem 2.5rem rgb(20 46 51 / 0.25);
+    --fokus: var(--bw-tonrot);
+  }
+  .menue li + li {
+    border-block-start: 1px solid rgb(20 46 51 / 0.15);
+  }
+  .menue a {
+    display: flex;
+    align-items: center;
+    min-block-size: 3rem;
+    text-decoration: none;
+  }
+  @media (max-width: 56rem) {
+    .kopf__zeile {
+      display: none;
+    }
+    .menue {
+      display: block;
+    }
+  }
+
+  /* Vermerk auf der Testadresse, solange ein Text nicht freigegeben ist. */
+  .entwurf {
+    padding-block: 0.35rem;
+    background: var(--bw-sonne);
+    color: var(--bw-tiefwasser);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .band {
+    padding-block: var(--a-1);
+    background: var(--bw-iris);
+    color: var(--bw-tiefwasser);
+    font-size: var(--fs-klein);
+    line-height: 1.3;
+  }
+
+  /* Fuss */
+  .fuss {
+    padding-block: var(--a-4) var(--a-3);
+    font-size: var(--fs-klein);
+  }
+  .fuss__logo {
+    inline-size: min(100%, 15rem);
+    margin-block-end: var(--a-2);
+  }
+  .fuss__spalten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--a-4) var(--a-3);
+  }
+  .fuss h2 {
+    margin-block-end: var(--a-1);
+    font-family: var(--bw-font-text);
+    font-size: var(--fs-klein);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--bw-sonne);
+  }
+  .fuss dt {
+    font-weight: 600;
+  }
+  .fuss dd + dt {
+    margin-block-start: var(--a-1);
+  }
+  .fuss__unten {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--a-3);
+    margin-block-start: var(--a-4);
+    padding-block-start: var(--a-2);
+    border-block-start: 1px solid var(--linie);
+  }
+  .fuss__unten ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--a-3);
+  }
+
+  @media print {
+    .kopf,
+    .sprung,
+    .band,
+    .entwurf,
+    .abschluss {
+      display: none;
+    }
+  }
+}

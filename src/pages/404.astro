@@ -1,0 +1,14 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { pfad } from '../inhalt/pfad.js';
+---
+
+<Seite intern titel="Seite nicht gefunden" beschreibung="Diese Adresse gibt es nicht." ton="iris">
+  <section class="flaeche auf-iris" aria-labelledby="leer-titel">
+    <div class="innen blatt">
+    <h1 id="leer-titel">Diese Seite gibt es nicht</h1>
+    <p>Vielleicht ist sie umgezogen.</p>
+    <p><a class="knopf" href={pfad('/')}>Zur Startseite</a></p>
+    </div>
+  </section>
+</Seite>

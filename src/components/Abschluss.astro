@@ -1,0 +1,19 @@
+---
+// Schluss jeder Unterseite: der nächste Schritt, mit Luanas Nummer.
+import { start } from '../inhalt/start.js';
+import { betrieb, franken, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
+import { pfad } from '../inhalt/pfad.js';
+---
+
+<section class="abschluss flaeche auf-seegruen" aria-labelledby="abschluss-titel">
+  <div class="innen abschluss__reihe">
+    <div>
+      <h2 id="abschluss-titel">{start.anfang.titel}</h2>
+      <p class="lead">{start.anfang.text[0]} Zum ersten Gespräch bringst du eine Person mit, der du vertraust. Es kostet {franken(betrieb.preise.kennenlernen)}.</p>
+    </div>
+    <div class="abschluss__wege">
+      <p class="wege"><a href={telefonZiel}>{telefonAnzeige}</a></p>
+      <p><a class="knopf" href={pfad('/kontakt/')}>{start.anfang.knopf}</a></p>
+    </div>
+  </div>
+</section>

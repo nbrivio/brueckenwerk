@@ -1,0 +1,84 @@
+{
+  "freigegeben": false,
+  "seitentitel": "Luana Keiser, Sozialpädagogin in Bremgarten",
+  "beschreibung": "Luana Keiser begleitet Kinder und Jugendliche in Bremgarten: im Alltag, in der Schule und in der Familie. Im Raum, draussen oder bei dir zu Hause.",
+  "auftakt": {
+    "etikett": "Luana Keiser · Sozialpädagogin in Bremgarten",
+    "titel": "Ich baue Brücken zwischen Kindern und ihren Erwachsenen",
+    "lead": "Ich bin Luana. Ich höre beiden Seiten zu, dem Kind und den Menschen um es herum. Dann suchen wir zusammen einen Weg.",
+    "knopf": "Luana anrufen",
+    "links": "Für Kinder und Jugendliche",
+    "rechts": "Für Eltern und Fachpersonen"
+  },
+  "person": {
+    "titel": "Ein paar Dinge über mich",
+    "dinge": [
+      "Mama von zwei Kindern. Durch ihre Augen sehe ich die Welt jeden Tag ein bisschen neu.",
+      "Ich koche leidenschaftlich gern, am liebsten für Familie und Freunde.",
+      "Ich spiele Gitarre. Eine Meisterin bin ich nicht, aber ich habe viel Freude daran.",
+      "Sport? Einmal im Jahr, für das gute Gewissen.",
+      "Ich arbeite mit Herz, Hand und Verstand, so wie Pestalozzi es meinte."
+    ],
+    "zitat": "Denn was wäre die Welt ohne Lachen?",
+    "knopf": "Luanas Geschichte lesen"
+  },
+  "treffen": {
+    "titel": "Wir alle sind unterschiedlich",
+    "text": "Darum entscheidest du, wo wir uns treffen.",
+    "orte": [
+      "Im Raum in der Altstadt.",
+      "Draussen, auf einem Spaziergang.",
+      "Oder bei dir zu Hause."
+    ],
+    "knopf": "Den Raum ansehen"
+  },
+  "anfang": {
+    "titel": "Der erste Schritt ist nicht immer einfach",
+    "text": [
+      "Und das ist völlig in Ordnung.",
+      "Zum ersten Gespräch bringst du deine Eltern oder eine Person mit, der du vertraust. Wir lernen uns kennen und schauen in Ruhe, was dir helfen könnte. Das Kennenlernen kostet {kennenlernen}."
+    ],
+    "ruf": "Ruf mich an",
+    "knopf": "Gespräch anfragen"
+  },
+  "paare": {
+    "titel": "Eine Frage, zwei Antworten",
+    "du": "Für dich",
+    "sie": "Für Erwachsene",
+    "paare": [
+      {
+        "id": "reden",
+        "du": {
+          "frage": "Muss ich etwas erzählen?",
+          "antwort": "Nein. Du bestimmst, was du erzählst und wann. Wir können auch einfach zusammen etwas unternehmen."
+        },
+        "sie": {
+          "frage": "Was, wenn mein Kind nicht reden will?",
+          "antwort": "Dann reden wir nicht. Wir gehen spazieren, zeichnen oder spielen etwas. Vertrauen kommt vor dem Gespräch, und es darf dauern."
+        }
+      },
+      {
+        "id": "geheim",
+        "du": {
+          "frage": "Erfahren meine Eltern alles?",
+          "antwort": "Was du mir anvertraust, bleibt bei mir. Nur wenn du in Gefahr bist, muss ich handeln. Dann sage ich es dir zuerst."
+        },
+        "sie": {
+          "frage": "Erfahre ich, was mein Kind erzählt?",
+          "antwort": "Nicht jedes Wort. Ihr Kind braucht einen Ort, an dem es offen reden kann. Sie erfahren von mir, woran wir arbeiten und wie Sie helfen können. Ist Ihr Kind in Gefahr, erfahren Sie es sofort."
+        }
+      },
+      {
+        "id": "passt",
+        "du": {
+          "frage": "Und wenn ich es komisch finde?",
+          "antwort": "Dann sag es mir. Du musst nicht wiederkommen, und niemand ist dir deshalb böse."
+        },
+        "sie": {
+          "frage": "Wie merke ich, ob es passt?",
+          "antwort": "Nach dem Kennenlernen sagen wir es einander ehrlich: Ihr Kind, Sie und ich. Passt es nicht, sage ich das auch."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Brückenwerk Kinder & Jugend",
+  "person": "Luana Keiser",
+  "beruf": "Sozialpädagogin",
+  "kurz": "Sozialpädagogische Begleitung für Kinder und Jugendliche in Bremgarten.",
+  "ort": "Bremgarten",
+  "land": "CH",
+  "strasse": "Am Bogen 12",
+  "zusatz": "1. UG",
+  "plz": "5620",
+  "email": "brueckenwerk@hotmail.com",
+  "telefon": "+41 79 655 20 21",
+  "instagram": "https://www.instagram.com/brueckenwerk_kiju",
+  "zeiten": [
+    {
+      "tage": "Dienstag, Mittwoch und Freitag",
+      "wochentage": ["Tuesday", "Wednesday", "Friday"],
+      "offen": [["09:00", "12:00"], ["13:30", "18:00"]]
+    },
+    { "tage": "Montag und Donnerstag", "wochentage": ["Monday", "Thursday"], "offen": [], "hinweis": "nach Vereinbarung" }
+  ],
+  "preise": {
+    "kennenlernen": 70,
+    "sitzung": 125,
+    "sitzungMinuten": 60,
+    "fahrtAbKm": 15,
+    "fahrtJeKm": 0.7
+  }
+}

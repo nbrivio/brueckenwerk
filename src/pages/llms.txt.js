@@ -1,0 +1,38 @@
+// Kurze, sachliche Beschreibung für Assistenten. Alles stammt aus denselben Quellen wie die Seiten.
+import { projekt } from '../../projekt.mjs';
+import { betrieb, franken, zeitenZeilen } from '../inhalt/betrieb.js';
+import { pfad } from '../inhalt/pfad.js';
+import { lesbar } from '../inhalt/adresse.js';
+
+export function GET({ site }) {
+  const voll = (ziel) => lesbar(new URL(pfad(ziel), site).href);
+  const anschrift = [[betrieb.strasse, betrieb.zusatz].filter(Boolean).join(', '), [betrieb.plz, betrieb.ort].filter(Boolean).join(' '), 'Schweiz'].filter(Boolean).join(', ');
+  const zeilen = [
+    `# ${betrieb.name}`,
+    '',
+    `> ${betrieb.kurz} Angeboten von ${betrieb.person}, ${betrieb.beruf}.`,
+    '',
+    '## Kontakt',
+    '',
+    `- Ort: ${anschrift}`,
+    ...(betrieb.telefon ? [`- Telefon: ${betrieb.telefon}`] : []),
+    ...(betrieb.email ? [`- E-Mail: ${betrieb.email}`] : []),
+    '',
+    '## Angebot und Preise',
+    '',
+    `- Kennenlerngespräch mit Eltern oder einer vertrauten Person: ${franken(betrieb.preise.kennenlernen)}`,
+    `- Sitzung, ${betrieb.preise.sitzungMinuten} Minuten: ${franken(betrieb.preise.sitzung)}`,
+    `- Fahrkosten: ${franken(betrieb.preise.fahrtJeKm)} für jeden Kilometer über die ersten ${betrieb.preise.fahrtAbKm} hinaus`,
+    '- Treffpunkte: im Raum in Bremgarten, unterwegs oder zu Hause',
+    '',
+    '## Zeiten',
+    '',
+    ...zeitenZeilen.map((z) => `- ${z.tage}: ${z.text}`),
+    '',
+    '## Seiten',
+    '',
+    ...projekt.seiten.map((s) => `- [${s.name}](${voll(s.pfad)}): ${s.kurz}`),
+    '',
+  ];
+  return new Response(zeilen.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

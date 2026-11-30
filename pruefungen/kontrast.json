@@ -1,0 +1,12 @@
+[
+  { "text": "tiefwasser", "grund": "muschel", "mindestens": 7, "wofuer": "Fliesstext auf Muschel" },
+  { "text": "tiefwasser", "grund": "iris", "mindestens": 7, "wofuer": "Fliesstext auf Iris" },
+  { "text": "muschel", "grund": "tiefwasser", "mindestens": 7, "wofuer": "Fliesstext auf Tiefwasser, Fuss" },
+  { "text": "muschel", "grund": "seegruen", "mindestens": 7, "wofuer": "Fliesstext auf Seegrün" },
+  { "text": "tiefwasser", "grund": "sonne", "mindestens": 7, "wofuer": "Knopf, gewählter Bogen, Entwurfsvermerk" },
+  { "text": "sonne", "grund": "tiefwasser", "mindestens": 4.5, "wofuer": "Etikett, gewählte Zeile, Titel im Fuss, Fokusrahmen" },
+  { "text": "sonne", "grund": "seegruen", "mindestens": 4.5, "wofuer": "Ziffern der Schritte, Fokusrahmen" },
+  { "text": "nebel", "grund": "tiefwasser", "mindestens": 4.5, "wofuer": "nicht gewählte Zeilen im Auftakt, Rand der Bögen" },
+  { "text": "tonrot", "grund": "muschel", "mindestens": 4.5, "wofuer": "Fokusrahmen, Listenpunkte" },
+  { "text": "tonrot", "grund": "iris", "mindestens": 3, "wofuer": "Fokusrahmen auf Iris" }
+]

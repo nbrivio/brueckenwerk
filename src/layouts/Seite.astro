@@ -1,0 +1,152 @@
+---
+import '../stile/tokens.css';
+import '../stile/grund.css';
+import '../stile/seiten.css';
+import schriftTitel from '../assets/schriften/host-grotesk-latin-wght-normal.woff2?url';
+import schriftText from '../assets/schriften/figtree-latin-wght-normal.woff2?url';
+import tokens from '../stile/tokens.css?raw';
+import Kopf from '../components/Kopf.astro';
+import Hinweisband from '../components/Hinweisband.astro';
+import Fuss from '../components/Fuss.astro';
+import { betrieb, zeitenDaten } from '../inhalt/betrieb.js';
+import { farbtoken } from '../inhalt/kontrast.js';
+import { istLive } from '../inhalt/stufe.js';
+import { pfad } from '../inhalt/pfad.js';
+import { lesbar } from '../inhalt/adresse.js';
+
+// titel: für Suche und Lesezeichen. beschreibung: höchstens 160 Zeichen. start: Startseite.
+// intern: Arbeitsseite, nie in der Suche. entwurf: sichtbarer Vermerk auf der Testadresse.
+// ton: Farbe des ersten Kapitels, der Kopf übernimmt sie.
+// daten: weitere Einträge für die strukturierten Daten. pfad: Brotkrumen als [Name, Ziel].
+const { titel, beschreibung, start = false, intern = false, entwurf = false, ton = 'muschel', daten = [], pfad: brotkrumen = [], zwei = false } = Astro.props;
+
+if (beschreibung.length > 160) {
+  throw new Error(`Beschreibung zu lang (${beschreibung.length} Zeichen): ${Astro.url.pathname}`);
+}
+
+const seitentitel = `${titel} | ${betrieb.name}`;
+// Adressen in lesbarer Form, mit Umlaut. Das Vorschaubild bleibt in der technischen Form, weil Vorschau-Dienste es abrufen.
+const adresse = lesbar(new URL(Astro.url.pathname, Astro.site).href);
+const anfang = lesbar(new URL(pfad('/'), Astro.site).href);
+const vorschau = new URL(pfad('/vorschau.jpg'), Astro.site).href;
+const finden = istLive && !intern;
+const farben = farbtoken(tokens);
+
+// Leere Angaben fallen weg, statt als null in den Daten zu stehen.
+const ohneLeere = (eintrag) => Object.fromEntries(Object.entries(eintrag).filter(([, wert]) => wert !== null && wert !== undefined));
+
+// Ein Block je Seite, dieselbe Kennung für dieselbe Sache auf allen Seiten.
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ohneLeere({
+      '@type': 'ProfessionalService',
+      '@id': `${anfang}#betrieb`,
+      name: betrieb.name,
+      description: betrieb.kurz,
+      url: anfang,
+      image: vorschau,
+      email: betrieb.email,
+      telephone: betrieb.telefon?.replaceAll(' ', ''),
+      address: ohneLeere({
+        '@type': 'PostalAddress',
+        streetAddress: betrieb.strasse,
+        postalCode: betrieb.plz,
+        addressLocality: betrieb.ort,
+        addressCountry: betrieb.land,
+      }),
+      currenciesAccepted: 'CHF',
+      openingHoursSpecification: zeitenDaten,
+      founder: { '@id': `${anfang}#person` },
+      sameAs: betrieb.instagram ? [betrieb.instagram] : null,
+    }),
+    {
+      '@type': 'Person',
+      '@id': `${anfang}#person`,
+      name: betrieb.person,
+      jobTitle: betrieb.beruf,
+      worksFor: { '@id': `${anfang}#betrieb` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${anfang}#website`,
+      url: anfang,
+      name: betrieb.name,
+      inLanguage: 'de-CH',
+      publisher: { '@id': `${anfang}#betrieb` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${adresse}#seite`,
+      url: adresse,
+      name: seitentitel,
+      description: beschreibung,
+      inLanguage: 'de-CH',
+      isPartOf: { '@id': `${anfang}#website` },
+      about: { '@id': `${anfang}#betrieb` },
+      ...(brotkrumen.length > 0 && { breadcrumb: { '@id': `${adresse}#pfad` } }),
+    },
+    ...(brotkrumen.length > 0
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${adresse}#pfad`,
+            itemListElement: [['Start', '/'], ...brotkrumen].map(([name, ziel], i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name,
+              item: lesbar(new URL(pfad(ziel), Astro.site).href),
+            })),
+          },
+        ]
+      : []),
+    ...daten,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    <meta name="description" content={beschreibung} />
+    <meta name="robots" content={finden ? 'index, follow' : 'noindex, nofollow'} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href={adresse} />
+    <meta name="theme-color" content={farben[ton]} />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href={pfad('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={pfad('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={pfad('/apple-touch-icon.png')} />
+    <link rel="manifest" href={pfad('/site.webmanifest')} />
+    <link rel="preload" href={schriftTitel} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={schriftText} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={betrieb.name} />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:url" content={adresse} />
+    <meta property="og:title" content={seitentitel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:image" content={vorschau} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Logo von ${betrieb.name} und ein Porträt von ${betrieb.person}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seitentitel} />
+    <meta name="twitter:description" content={beschreibung} />
+    <meta name="twitter:image" content={vorschau} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+  </head>
+  <body>
+    <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+    <Hinweisband />
+    {!istLive && entwurf && (<aside class="entwurf" aria-label="Arbeitsstand"><p class="innen">Entwurf, noch nicht freigegeben</p></aside>)}
+    <Kopf ton={ton} zwei={zwei} />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Fuss />
+  </body>
+</html>

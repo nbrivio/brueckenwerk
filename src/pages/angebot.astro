@@ -1,0 +1,32 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import { betrieb, franken } from '../inhalt/betrieb.js';
+import { pfad } from '../inhalt/pfad.js';
+import { lesbar } from '../inhalt/adresse.js';
+
+const p = betrieb.preise;
+const anfang = lesbar(new URL(pfad('/'), Astro.site).href);
+const angebot = (name, preis) => ({ '@type': 'Offer', name, price: preis, priceCurrency: 'CHF' });
+const daten = [
+  {
+    '@type': 'Service',
+    '@id': `${anfang}angebot/#angebot`,
+    name: 'Sozialpädagogische Einzelbegleitung für Kinder und Jugendliche',
+    provider: { '@id': `${anfang}#betrieb` },
+    areaServed: betrieb.ort,
+    offers: [angebot('Kennenlerngespräch', p.kennenlernen), angebot(`Sitzung, ${p.sitzungMinuten} Minuten`, p.sitzung)],
+  },
+];
+---
+
+<Unterseite id="angebot" ton="muschel" bild="raum-4" bogen="sonne" daten={daten}>
+  <section aria-labelledby="preise-titel">
+    <h2 id="preise-titel" class="verborgen">Preise</h2>
+    <dl class="zeilenliste">
+      <div><dt>Kennenlerngespräch<small>mit deinen Eltern oder einer Person, der du vertraust</small></dt><dd>{franken(p.kennenlernen)}</dd></div>
+      <div><dt>Sitzung<small>{p.sitzungMinuten} Minuten, Vorbereitung und Nachbereitung inbegriffen</small></dt><dd>{franken(p.sitzung)}</dd></div>
+      <div><dt>Längere oder engere Begleitung<small>besprechen wir persönlich</small></dt><dd>nach Absprache</dd></div>
+      <div><dt>Fahrkosten<small>für jeden Kilometer über die ersten {p.fahrtAbKm} hinaus</small></dt><dd>{franken(p.fahrtJeKm)} je Kilometer</dd></div>
+    </dl>
+  </section>
+</Unterseite>

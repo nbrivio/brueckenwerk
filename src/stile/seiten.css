@@ -1,0 +1,572 @@
+/* Kapitel der Startseite und Aufbau der Unterseiten. */
+@layer seiten {
+  /* Auftakt: der Leitsatz gross, darunter die Brücke aus drei Bögen über die ganze Breite.
+     Links in Sonne das Ufer der Kinder, in der Mitte Luana, rechts in Tiefwasser das Ufer der Erwachsenen.
+     Die Bögen stehen auf der Naht des nächsten Kapitels: Der rechte geht nahtlos ins dunkle Ufer über. */
+  .auftakt {
+    padding-block-start: clamp(2rem, 5vw, 4.5rem);
+  }
+  .auftakt__kopf {
+    display: grid;
+    gap: var(--a-3) var(--a-4);
+    align-items: end;
+  }
+  .auftakt__kopf .etikett {
+    margin-block-end: var(--a-2);
+  }
+  .auftakt h1 {
+    max-inline-size: 15ch;
+    font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
+    font-weight: 580;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .auftakt__neben {
+    display: grid;
+    gap: var(--a-3);
+    justify-items: start;
+  }
+  @media (min-width: 56rem) {
+    .auftakt__kopf {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    }
+  }
+
+  .bruecke {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(0.5rem, 1.6vw, 1.5rem);
+    align-items: end;
+    margin-block-start: clamp(2.5rem, 6vw, 5rem);
+  }
+  .joch {
+    display: flex;
+    align-items: end;
+    border-radius: var(--bogen);
+    text-decoration: none;
+  }
+  .joch--sonne,
+  .joch--wasser {
+    aspect-ratio: 3 / 3.4;
+    padding: 0 clamp(0.75rem, 2.4vw, 2.25rem) clamp(1rem, 2.6vw, 2.25rem);
+  }
+  .joch--sonne {
+    background: var(--bw-sonne);
+    color: var(--bw-tiefwasser);
+    --fokus: var(--bw-tiefwasser);
+  }
+  .joch--wasser {
+    background: var(--bw-tiefwasser);
+    color: var(--bw-muschel);
+    --fokus: var(--bw-sonne);
+  }
+  .joch span {
+    font-family: var(--bw-font-titel);
+    font-size: clamp(0.9375rem, 0.5rem + 1.3vw, 1.75rem);
+    font-weight: 560;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .joch span::after {
+    content: ' →';
+  }
+  @media (hover: hover) {
+    .joch span {
+      text-decoration: underline 0.06em transparent;
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color 200ms var(--ruhig);
+    }
+    .joch:hover span {
+      text-decoration-color: currentColor;
+    }
+  }
+  .joch--bild {
+    inline-size: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  /* Schmal: Die äusseren Bögen tragen keine Schrift, die Ufer sind darunter benannt. */
+  @media (max-width: 40rem) {
+    .joch--sonne,
+    .joch--wasser {
+      aspect-ratio: 3 / 4.6;
+    }
+    /* Die Beschriftung bleibt für Vorleseprogramme, sichtbar sind nur die Bögen. */
+    .joch span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Die Bögen steigen beim Laden einmal auf, die Mitte zuerst. */
+  @media (prefers-reduced-motion: no-preference) {
+    .joch {
+      animation: aufstehen 1000ms var(--ruhig) backwards;
+    }
+    .joch--sonne {
+      animation-delay: 180ms;
+    }
+    .joch--wasser {
+      animation-delay: 300ms;
+    }
+    @keyframes aufstehen {
+      from {
+        opacity: 0;
+        transform: translateY(12%);
+      }
+    }
+  }
+
+  .stimme {
+    display: grid;
+    gap: var(--a-1);
+    align-content: start;
+    justify-items: start;
+  }
+  .stimme .etikett {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .stimme .etikett::before {
+    content: '';
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    border-radius: 50%;
+    background: var(--bw-sonne);
+    box-shadow: 0 0 0 1.5px currentColor;
+  }
+
+  /* Eine Frage, zwei Antworten. Die zwei Ufer laufen weiter, auf der Naht liegt eine Linie in Sonne. */
+  .paare {
+    padding-block: var(--a-5);
+  }
+  .paare__kopf {
+    margin-block-end: var(--a-4);
+  }
+  .paar {
+    display: grid;
+  }
+  .paar .stimme {
+    padding: var(--a-4) var(--rand);
+  }
+  .paar .stimme p:last-child {
+    max-inline-size: 30rem;
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+  }
+  .paar h3 {
+    font-size: clamp(1.75rem, 1.2rem + 2.3vw, 2.75rem);
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  @media (max-width: 55.99rem) {
+    .paare {
+      padding-block-end: 0;
+    }
+    .paare__kopf .etikett {
+      display: none;
+    }
+    /* Schmal: Die Antwort für Erwachsene steht in einem flachen Joch, wie die Bögen der Brücke im Logo. */
+    .paar .stimme.auf-tiefwasser {
+      padding-block-start: calc(var(--a-4) + 1.75rem);
+      border-radius: 50% 50% 0 0 / 3.5rem 3.5rem 0 0;
+    }
+  }
+  @media (min-width: 56rem) {
+    .paare {
+      position: relative;
+      background: linear-gradient(90deg, var(--bw-muschel) 50%, var(--bw-tiefwasser) 50%);
+    }
+    .paare::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 calc(50% - 1.5px);
+      inline-size: 3px;
+      background: var(--bw-sonne);
+    }
+    .paare__kopf {
+      text-align: center;
+    }
+    /* Der Titel steht als flaches Joch auf einer Linie in Sonne, von dort läuft die Naht nach unten. */
+    .paare__deck {
+      position: relative;
+      border-block-end: 3px solid var(--bw-sonne);
+    }
+    .paare__kopf h2 {
+      display: inline-block;
+      vertical-align: bottom;
+      padding: 0.45em 1.1em 0.2em;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: var(--bw-sonne);
+      color: var(--bw-tiefwasser);
+    }
+    .paare__seiten {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-block-start: var(--a-3);
+      font-size: var(--fs-lead);
+      font-weight: 600;
+    }
+    .paare__seiten span:first-child {
+      color: var(--bw-tiefwasser);
+    }
+    .paare__seiten span:last-child {
+      color: var(--bw-muschel);
+    }
+    .paar {
+      position: relative;
+      grid-template-columns: 1fr 1fr;
+      max-inline-size: calc(var(--breite) + 2 * var(--rand));
+      margin-inline: auto;
+    }
+    .paar::before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--a-4) + 0.2rem) auto auto 50%;
+      inline-size: 1.75rem;
+      block-size: 2.1rem;
+      border-radius: var(--bogen);
+      background: var(--bw-sonne);
+      translate: -50% 0;
+    }
+    .paar .stimme {
+      background: none;
+      padding-inline: clamp(2rem, 5vw, 4.5rem);
+    }
+    .paar .stimme .etikett {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+
+  /* Ein paar Dinge über Luana. Ihre eigenen Sätze, gross, jeder mit einem kleinen Bogen. */
+  .person__raster {
+    display: grid;
+    gap: var(--a-4);
+  }
+  .person__bild {
+    inline-size: min(100%, 17rem);
+  }
+  .person__text {
+    display: grid;
+    gap: var(--a-3);
+    justify-items: start;
+  }
+  .dinge {
+    display: grid;
+    gap: var(--a-2);
+  }
+  .dinge li {
+    position: relative;
+    padding-inline-start: 2rem;
+    font-family: var(--bw-font-titel);
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    line-height: 1.25;
+  }
+  .dinge li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.28em;
+    inline-size: 0.85rem;
+    block-size: 1rem;
+    border-radius: var(--bogen);
+    background: var(--bw-seegruen);
+  }
+  .zitat {
+    font-family: var(--bw-font-titel);
+    font-size: var(--fs-h3);
+    line-height: 1.2;
+  }
+  @media (min-width: 56rem) {
+    .person__raster {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+    }
+    .person__bild {
+      inline-size: 100%;
+      max-inline-size: 26rem;
+    }
+  }
+
+  /* Treffpunkte: drei Orte, drei Joche. Im ersten steht der Raum, die Brücke steht auf dem Kapitel darunter. */
+  .treffen {
+    padding-block-start: var(--a-5);
+  }
+  .treffen__kopf {
+    display: grid;
+    gap: var(--a-3);
+  }
+  .joche {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.6vw, 1.75rem);
+    align-items: end;
+    margin-block-start: var(--a-4);
+  }
+  .ort {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    aspect-ratio: 3 / 4;
+    padding: 0 clamp(1rem, 2.2vw, 2rem) clamp(1.25rem, 2.4vw, 2rem);
+    border-radius: var(--bogen);
+    color: var(--bw-tiefwasser);
+    --fokus: var(--bw-tiefwasser);
+  }
+  .ort p {
+    font-family: var(--bw-font-titel);
+    font-size: clamp(1.1875rem, 0.8rem + 1.5vw, 2rem);
+    font-weight: 540;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .ort--sonne {
+    background: var(--bw-sonne);
+  }
+  .ort--muschel {
+    background: var(--bw-muschel);
+  }
+  .ort--bild {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 5;
+    color: var(--bw-muschel);
+    --fokus: var(--bw-sonne);
+  }
+  .ort--bild p {
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.375rem);
+  }
+  .ort--bild img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  /* Dunkler Fuss im Bild, damit die Schrift darauf lesbar bleibt. */
+  .ort--bild::before {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    z-index: -1;
+    background: linear-gradient(rgb(20 46 51 / 0), rgb(20 46 51 / 0.92) 62%);
+  }
+  @media (min-width: 56rem) {
+    .treffen__kopf {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: end;
+    }
+    .joche {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .ort--bild {
+      grid-column: auto;
+      aspect-ratio: 3 / 4;
+    }
+  }
+
+  /* Der erste Schritt: kein Ablauf, sondern Luanas Nummer, gross. */
+  .anfang__raster,
+  .abschluss__reihe {
+    display: grid;
+    gap: var(--a-4);
+  }
+  .anfang__text {
+    display: grid;
+    gap: var(--a-3);
+    max-inline-size: 38rem;
+  }
+  .anfang__text .zitat {
+    color: var(--bw-sonne);
+  }
+  .anfang__wege,
+  .abschluss__wege {
+    display: grid;
+    gap: var(--a-2);
+    justify-items: start;
+    align-content: end;
+  }
+  .anfang .etikett {
+    color: var(--bw-sonne);
+  }
+  @media (min-width: 56rem) {
+    .anfang__raster,
+    .abschluss__reihe {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: end;
+    }
+  }
+
+  /* Unterseiten: Titel neben einem Bogen, darunter der Text. */
+  .unterkopf {
+    padding-block: clamp(2rem, 5vw, 4rem) 0;
+  }
+  .unterkopf__raster {
+    display: grid;
+    gap: var(--a-4);
+    align-items: end;
+  }
+  .unterkopf__text {
+    display: grid;
+    gap: var(--a-3);
+    padding-block-end: var(--a-4);
+  }
+  .unterkopf__bild {
+    inline-size: min(100%, 13rem);
+    justify-self: end;
+  }
+  .unterkopf__bild .bogenbild--leer {
+    aspect-ratio: 4 / 3.2;
+  }
+  @media (min-width: 56rem) {
+    .unterkopf__raster {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    }
+    .unterkopf__bild {
+      inline-size: min(100%, 20rem);
+    }
+    .unterkopf__bild .bogenbild--leer {
+      aspect-ratio: 4 / 5;
+    }
+  }
+  .blatt {
+    display: grid;
+    gap: var(--a-4);
+  }
+
+  /* Fliesstext aus inhalt/seiten/. */
+  .text {
+    display: grid;
+    gap: var(--a-2);
+    max-width: var(--zeile);
+  }
+  .text h2 {
+    margin-block-start: var(--a-3);
+    font-size: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
+    line-height: 1.08;
+  }
+  .text > h2:first-child {
+    margin-block-start: 0;
+  }
+  .text ul {
+    display: grid;
+    gap: var(--a-1);
+  }
+  .text ul li {
+    padding-inline-start: 1.6rem;
+    background: radial-gradient(circle at 0.45rem 0.8em, var(--bw-tonrot) 0.24rem, transparent 0.27rem) no-repeat;
+  }
+
+  /* Preise und Angaben als Zeilen mit Linie. */
+  .zeilenliste {
+    max-width: 44rem;
+  }
+  .zeilenliste div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem var(--a-3);
+    padding-block: var(--a-2);
+    border-block-start: 1px solid var(--linie);
+  }
+  .zeilenliste div:last-child {
+    border-block-end: 1px solid var(--linie);
+  }
+  .zeilenliste dt {
+    font-weight: 600;
+  }
+  .zeilenliste dd {
+    font-variant-numeric: tabular-nums;
+  }
+  .zeilenliste small {
+    display: block;
+    font-size: var(--fs-klein);
+    font-weight: 400;
+  }
+
+  /* Raum */
+  .galerie {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2.5vw, 2rem);
+    align-items: end;
+    max-width: 48rem;
+  }
+  .galerie > :nth-child(even) {
+    margin-block-start: var(--a-4);
+  }
+
+  /* Kontakt */
+  .wege {
+    display: grid;
+    gap: var(--a-1);
+    justify-items: start;
+  }
+  .wege a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 3rem;
+    font-family: var(--bw-font-titel);
+    font-size: clamp(1.5rem, 1.1rem + 2.4vw, 2.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 0.05em;
+  }
+  .kontakt__raster {
+    display: grid;
+    gap: var(--a-4);
+  }
+  .kontakt__raster h2 {
+    margin-block-end: var(--a-2);
+    font-size: var(--fs-h3);
+  }
+  @media (min-width: 48rem) {
+    .kontakt__raster {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .dringend {
+    display: grid;
+    gap: var(--a-1);
+    max-width: var(--zeile);
+    padding: var(--a-3);
+    border-radius: 1.5rem;
+    background: var(--bw-iris);
+  }
+  .dringend h2 {
+    font-size: var(--fs-h3);
+  }
+
+  /* Abschluss auf den Unterseiten */
+  .abschluss__reihe > div:first-child {
+    display: grid;
+    gap: var(--a-2);
+    max-inline-size: 36rem;
+  }
+
+  /* Reduzierte Bewegung: Wechsel ohne Übergang. Steht zuletzt, damit es jede Regel davor schlägt. */
+  @media (prefers-reduced-motion: reduce) {
+    .knopf {
+      transition: none;
+    }
+  }
+}

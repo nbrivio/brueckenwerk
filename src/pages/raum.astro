@@ -1,0 +1,19 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import Bogenbild from '../components/Bogenbild.astro';
+import { betrieb, route } from '../inhalt/betrieb.js';
+
+const toene = ['iris', 'sonne', 'seegruen', 'iris'];
+---
+
+<Unterseite id="raum" ton="iris" bild="raum-1" bogen="sonne">
+  <div class="galerie" slot="vor">
+    {['raum-2', 'raum-3', 'raum-4'].map((name, i) => (<Bogenbild name={name} ton={toene[i + 1]} sizes="(min-width: 56rem) 24rem, 45vw" />))}
+  </div>
+  <section class="text" aria-labelledby="weg-titel">
+    <h2 id="weg-titel">So findest du mich</h2>
+    <address>{betrieb.strasse}, {betrieb.zusatz}<br />{betrieb.plz} {betrieb.ort}</address>
+    <p>Der Raum liegt im ersten Untergeschoss.</p>
+    <p><a class="ziel" href={route} rel="noopener">Route in Google Maps planen</a></p>
+  </section>
+</Unterseite>

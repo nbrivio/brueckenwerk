@@ -1,0 +1,22 @@
+# Offene Entscheide
+| Nr. | Frage | Vorschlag | Wer |
+|---|---|---|---|
+| 2 | Repository: Name und Konto? | `nbrivio/brueckenwerk`, öffentlich, wie bei den Vorgängern. Die Testadresse ist darauf voreingestellt | Nicolas |
+| 9 | Fotos: Liegt für jedes Bild mit Luana eine Freigabe vor? Zeigen Raumfotos je Kinder oder Dritte? | Nur Bilder ohne Kinder und ohne erkennbare Dritte | Luana |
+| 11 | Impressum und Datenschutz sind Entwürfe und nicht rechtlich geprüft. | Nach Entscheid 3 fertig schreiben, gegenlesen lassen, dann freigeben | Nicolas |
+| 13 | Art des Angebots in den strukturierten Daten ist `ProfessionalService` mit Luana als Person. | So lassen, bis das Angebot bestätigt ist. Preise kommen erst hinein, wenn sie freigegeben sind | Nicolas |
+| 14 | Wer ändert später Inhalte: Nicolas per Push, oder soll Luana selbst können? | Nicolas per Push, wie bei den Vorgängern. Die Inhaltsdateien sind dafür einfach gehalten | Luana, Nicolas |
+| 15 | Kontaktangaben in `inhalt/betrieb.json` stammen von der bisherigen Seite. | Mit Luana bestätigen: Adresse, Telefon, Zeiten | Luana |
+| 16 | Die Mailadresse liegt bei Hotmail. | Eine Adresse auf der eigenen Domain einrichten. Bei einer Domain mit Umlaut vorher prüfen, ob der Anbieter Mail darauf zuverlässig zustellt, sonst eine zweite Domain ohne Umlaut (`brueckenwerk-kiju.ch` oder ähnlich) nur für Mail | Luana, Nicolas |
+| 17 | Sind die Räume zu mieten? Der Titel der bisherigen Seite sagt es, der Inhalt nicht. | Klären. Wenn nein, entfällt es. Wenn ja, eigener Abschnitt mit Bedingungen | Luana |
+| 18 | Gibt es WhatsApp, Threema und eine Online-Terminbuchung wirklich? Die bisherige Datenschutzerklärung nennt sie. | Die neue Erklärung nennt nur, was es gibt. Threema wäre für diese Zielgruppe der passendere Weg als WhatsApp | Luana |
+| 20 | Arbeitsfelder: Die bisherige Seite nennt Beratungsstellen und Menschen mit Beeinträchtigung, die Mastergrundlage nur Kinder und Jugendliche. | Auf das eingrenzen, was Luana heute anbietet | Luana |
+| 21 | Ausbildung und Berufserfahrung fehlen auf «Über mich». | Abschluss, Schule und Jahre nennen. Das ist für Eltern und Zuweisende der wichtigste Vertrauensbeleg und fehlt auch in den strukturierten Daten | Luana |
+| 22 | Zugang zum Raum im ersten Untergeschoss: Stufen, Lift, Klingel? | Ein Satz und ein Foto des Eingangs | Luana |
+| 23 | Verweis auf gemeinschaftswerk.ch behalten? | Entscheid von Luana, je nach Beziehung zu diesem Angebot | Luana |
+| 24 | Umlaut-Domain auf Drucksachen und im QR-Code. | Lesbar als brückenwerk.ch drucken, den QR-Code auf die technische Schreibweise legen und auf dem Papier testen | Nicolas |
+| 25 | Die Antworten unter «Was du mich fragen darfst» sagen, was vertraulich bleibt und wann Luana handeln muss. | Wortlaut mit Luana prüfen, fachlich und rechtlich | Luana |
+| 26 | Hinweis auf die 147 auf der Kontaktseite. | Wortlaut bestätigen | Luana |
+| 27 | Logo: Die Mastergrundlage verlangt das bestehende Logo mit gezeichneter Brücke. Es liegt im Markenpaket, nicht im Projektordner. | Dateien `brueckenwerk-logo-hell.png` und `-dunkel.png` in den Projektordner legen, dann ersetze ich die Wortmarke im Kopf | Nicolas |
+| 29 | Eine Adresse ohne Umlaut, etwa `brueckenwerk.ch`, als zweiter Eingang. Wer die Adresse abtippt oder aus einem Programm kopiert, das Umlaut-Domains nicht kennt, landet trotzdem richtig. Auch für Mail, QR-Code und Drucksachen robuster | Verfügbarkeit prüfen und bei Hostpoint sichern, dann auf die Hauptadresse weiterleiten | Nicolas |
+| 30 | Das Logo der bisherigen Seite hat einen weissen Grund. Die freigestellten Fassungen hell und dunkel liegen im Markenpaket | Beide Dateien in `Bilder/` legen | Nicolas |

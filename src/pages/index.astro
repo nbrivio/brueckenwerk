@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import Bogenbild from '../components/Bogenbild.astro';
+import { start } from '../inhalt/start.js';
+import { bild } from '../inhalt/bilder.js';
+import { betrieb, franken, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
+import { pfad } from '../inhalt/pfad.js';
+
+const { auftakt, paare, person, treffen, anfang } = start;
+const mitPreis = (text) => text.replace('{kennenlernen}', franken(betrieb.preise.kennenlernen));
+const figur = bild('portraet-boden');
+const raum = bild('raum-1');
+---
+
+<Seite start titel={start.seitentitel} beschreibung={start.beschreibung} entwurf={!start.freigegeben} ton="muschel">
+  <section class="auftakt auf-muschel" aria-labelledby="auftakt-titel">
+    <div class="innen auftakt__kopf">
+      <div>
+        <p class="etikett">{auftakt.etikett}</p>
+        <h1 id="auftakt-titel">{auftakt.titel}</h1>
+      </div>
+      <div class="auftakt__neben">
+        <p class="lead">{auftakt.lead}</p>
+        <p><a class="knopf" href={telefonZiel}>{auftakt.knopf.replaceAll(' ', '\u00a0')}</a></p>
+      </div>
+    </div>
+    <div class="innen">
+      <div class="bruecke">
+        <a class="joch joch--sonne" href={`#${paare.paare[0].id}`}><span>{auftakt.links}</span></a>
+        <Image class="joch joch--bild" src={figur.quelle} alt={figur.alt} widths={[420, 640, 900, 1280]} sizes="(min-width: 56rem) 26rem, 44vw" loading="eager" fetchpriority="high" />
+        <a class="joch joch--wasser" href={`#${paare.paare[0].id}`}><span>{auftakt.rechts}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="paare" aria-labelledby="paare-titel">
+    <div class="paare__kopf innen">
+      <div class="paare__deck"><h2 id="paare-titel">{paare.titel}</h2></div>
+      <p class="paare__seiten etikett" aria-hidden="true"><span>{paare.du}</span><span>{paare.sie}</span></p>
+    </div>
+    {
+      paare.paare.map((p) => (
+        <div class="paar" id={p.id}>
+          <div class="stimme auf-muschel">
+            <p class="etikett">{paare.du}</p>
+            <h3>{p.du.frage}</h3>
+            <p>{p.du.antwort}</p>
+          </div>
+          <div class="stimme auf-tiefwasser">
+            <p class="etikett">{paare.sie}</p>
+            <h3>{p.sie.frage}</h3>
+            <p>{p.sie.antwort}</p>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="person flaeche auf-muschel" aria-labelledby="person-titel">
+    <div class="innen person__raster">
+      <div class="person__bild"><Bogenbild name="portraet-fenster" ton="iris" sizes="(min-width: 56rem) 26rem, 80vw" /></div>
+      <div class="person__text">
+        <h2 id="person-titel">{person.titel}</h2>
+        <ul class="dinge">
+          {person.dinge.map((ding) => (<li>{ding}</li>))}
+        </ul>
+        <p class="zitat">«{person.zitat}»</p>
+        <p><a class="knopf" href={pfad('/ueber-mich/')}>{person.knopf}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="treffen auf-tiefwasser" aria-labelledby="treffen-titel">
+    <div class="innen">
+      <div class="treffen__kopf">
+        <h2 id="treffen-titel">{treffen.titel}</h2>
+        <p class="lead">{treffen.text}</p>
+      </div>
+      <ul class="joche">
+        {
+          treffen.orte.map((ort, i) =>
+            i === 0 ? (
+              <li class="ort ort--bild">
+                <Image src={raum.quelle} alt={raum.alt} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 24rem, 90vw" loading="lazy" />
+                <p>{ort}</p>
+                <a class="ziel" href={pfad('/raum/')}>{treffen.knopf}</a>
+              </li>
+            ) : (
+              <li class:list={['ort', i % 2 ? 'ort--sonne' : 'ort--muschel']}><p>{ort}</p></li>
+            ),
+          )
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="anfang flaeche auf-seegruen" aria-labelledby="anfang-titel">
+    <div class="innen anfang__raster">
+      <div class="anfang__text">
+        <h2 id="anfang-titel">{anfang.titel}</h2>
+        {anfang.text.map((absatz, i) => (<p class:list={[{ zitat: i === 0, lead: i > 0 }]}>{mitPreis(absatz)}</p>))}
+      </div>
+      <div class="anfang__wege">
+        <p class="etikett">{anfang.ruf}</p>
+        <p class="wege"><a href={telefonZiel}>{telefonAnzeige}</a></p>
+        <p><a class="knopf" href={pfad('/kontakt/')}>{anfang.knopf}</a></p>
+      </div>
+    </div>
+  </section>
+</Seite>

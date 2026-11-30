@@ -1,0 +1,28 @@
+---
+import Unterseite from '../components/Unterseite.astro';
+import { betrieb, route, telefonAnzeige, telefonZiel, zeitenZeilen } from '../inhalt/betrieb.js';
+---
+
+<Unterseite id="kontakt" ton="seegruen" bild="portraet-boden" bogen="sonne" abschluss={false}>
+  <div class="wege" slot="vor">
+    <a href={telefonZiel}>{telefonAnzeige}</a>
+    <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a>
+  </div>
+  <div class="kontakt__raster">
+    <section aria-labelledby="zeiten-titel">
+      <h2 id="zeiten-titel">Wann du mich erreichst</h2>
+      <dl class="zeilenliste">
+        {zeitenZeilen.map((z) => (<div><dt>{z.tage}</dt><dd>{z.text}</dd></div>))}
+      </dl>
+    </section>
+    <section aria-labelledby="ort-titel">
+      <h2 id="ort-titel">Wo du mich findest</h2>
+      <address>{betrieb.strasse}, {betrieb.zusatz}<br />{betrieb.plz} {betrieb.ort}</address>
+      <p><a class="ziel" href={route} rel="noopener">Route in Google Maps planen</a></p>
+    </section>
+  </div>
+  <section class="dringend" aria-labelledby="dringend-titel">
+    <h2 id="dringend-titel">Wenn es dringend ist</h2>
+    <p>Ich bin nicht rund um die Uhr erreichbar. Unter der Nummer <a href="tel:147">147</a> hört dir bei Pro Juventute Tag und Nacht jemand zu, kostenlos und vertraulich.</p>
+  </section>
+</Unterseite>

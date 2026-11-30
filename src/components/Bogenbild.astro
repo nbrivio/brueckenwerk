@@ -1,0 +1,18 @@
+---
+// Ein Bild im Bogen. Fehlt die Datei unter src/assets/bilder/, steht ein ruhiger Bogen in der Farbe «ton».
+import { Image } from 'astro:assets';
+import { bild } from '../inhalt/bilder.js';
+
+const { name, ton = 'iris', sizes = '(min-width: 56rem) 34vw, 90vw', zuerst = false } = Astro.props;
+// Porträts zeigen das Gesicht im oberen Teil des Bogens, Raumbilder den Boden mit Teppich und Fenstern.
+const lage = name.startsWith('portraet') ? 'lage-oben' : 'lage-mitte';
+const b = bild(name);
+---
+
+{
+  b.quelle ? (
+    <Image class:list={['bogenbild', lage]} src={b.quelle} alt={b.alt} widths={[480, 800, 1200]} sizes={sizes} loading={zuerst ? 'eager' : 'lazy'} fetchpriority={zuerst ? 'high' : 'auto'} />
+  ) : (
+    <div class:list={['bogenbild', 'bogenbild--leer', `ton-${ton}`]} aria-hidden="true" />
+  )
+}
