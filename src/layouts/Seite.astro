@@ -2,6 +2,7 @@
 import '../stile/tokens.css';
 import '../stile/grund.css';
 import '../stile/seiten.css';
+import '../stile/neu.css';
 import schriftTitel from '../assets/schriften/host-grotesk-latin-wght-normal.woff2?url';
 import schriftText from '../assets/schriften/figtree-latin-wght-normal.woff2?url';
 import tokens from '../stile/tokens.css?raw';
@@ -18,7 +19,7 @@ import { lesbar } from '../inhalt/adresse.js';
 // intern: Arbeitsseite, nie in der Suche. entwurf: sichtbarer Vermerk auf der Testadresse.
 // ton: Farbe des ersten Kapitels, der Kopf übernimmt sie.
 // daten: weitere Einträge für die strukturierten Daten. pfad: Brotkrumen als [Name, Ziel].
-const { titel, beschreibung, start = false, intern = false, entwurf = false, ton = 'muschel', daten = [], pfad: brotkrumen = [], zwei = false } = Astro.props;
+const { titel, beschreibung, start = false, intern = false, entwurf = false, ton = 'muschel', daten = [], pfad: brotkrumen = [], neu = false } = Astro.props;
 
 if (beschreibung.length > 160) {
   throw new Error(`Beschreibung zu lang (${beschreibung.length} Zeichen): ${Astro.url.pathname}`);
@@ -109,6 +110,7 @@ const graph = {
 <html lang="de-CH">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('mit-skript')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seitentitel}</title>
     <meta name="description" content={beschreibung} />
@@ -139,11 +141,11 @@ const graph = {
     <meta name="twitter:image" content={vorschau} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
   </head>
-  <body>
+  <body class:list={[{ neu }]}>
     <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
     <Hinweisband />
     {!istLive && entwurf && (<aside class="entwurf" aria-label="Arbeitsstand"><p class="innen">Entwurf, noch nicht freigegeben</p></aside>)}
-    <Kopf ton={ton} zwei={zwei} />
+    <Kopf ton={ton} />
     <main id="inhalt">
       <slot />
     </main>

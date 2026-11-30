@@ -1,13 +1,15 @@
 ---
-// Kopf in der Farbe des ersten Kapitels. Auf schmalen Schirmen klappt das Menü auf, ganz ohne Skript.
-import { betrieb } from '../inhalt/betrieb.js';
+// Kopf: nur das Logo. Die Navigation liegt hinter einem runden Knopf, der beim Scrollen mitkommt,
+// auf jeder Bildschirmgrösse gleich. Das Menü ist ein Dialog: Escape schliesst, der Fokus bleibt darin.
+// Ohne Skript steht die Navigation als einfache Zeile unter dem Logo.
+import { betrieb, telefonZiel } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
+import { bild } from '../inhalt/bilder.js';
 import { Image } from 'astro:assets';
 import logoHell from '../assets/marke/logo-quer-hell.png';
 import logoDunkel from '../assets/marke/logo-quer-dunkel.png';
 
-// zwei: Der Kopf liegt über dem zweigeteilten Auftakt, Logo dunkel auf Muschel, Navigation hell auf Tiefwasser.
-const { ton = 'muschel', zwei = false } = Astro.props;
+const { ton = 'muschel' } = Astro.props;
 // Auf dunklen Flächen steht das Logo hell, auf hellen dunkel.
 const logo = ['tiefwasser', 'seegruen'].includes(ton) ? logoHell : logoDunkel;
 const seiten = [
@@ -17,29 +19,60 @@ const seiten = [
   ['Raum', '/galerie-5/'],
   ['Kontakt', '/contact/'],
 ].map(([titel, ziel]) => ({ titel, ziel: pfad(ziel), hier: Astro.url.pathname === pfad(ziel) }));
+const luana = bild('portraet-fenster');
 ---
 
-<header class:list={['kopf', zwei ? 'kopf--zwei' : `auf-${ton}`]}>
-  <div class="innen kopf__reihe">
-    <a class="marke" href={pfad('/')}>
-      <Image class="marke__logo" src={logo} alt={betrieb.name} widths={[290, 580]} sizes="18rem" loading="eager" />
+<header class:list={['leiste', `auf-${ton}`]}>
+  <div class="innen leiste__reihe">
+    <a class="leiste__marke" href={pfad('/')}>
+      <Image src={logo} alt={betrieb.name} widths={[290, 580]} sizes="16rem" loading="eager" />
       <span class="verborgen">, zur Startseite</span>
     </a>
-    <nav class="kopf__zeile" aria-label="Hauptnavigation">
-      <ul>
-        {seiten.map((s) => (<li><a class="ziel" href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
-        {betrieb.stimme && (<li><a class="aussen" href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text}<span class="verborgen"> (externe Seite)</span></a></li>)}
+  </div>
+  <noscript>
+    <nav class="innen leiste__ohne" aria-label="Seiten ohne Menü">
+      <ul>{seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}</ul>
+    </nav>
+  </noscript>
+</header>
+
+<button class="rundknopf" type="button" data-menue-auf aria-haspopup="dialog" aria-controls="vorhang">
+  <span class="verborgen">Menü öffnen</span><span class="rundknopf__strich"></span><span class="rundknopf__strich"></span>
+</button>
+
+<dialog class="vorhang" id="vorhang" aria-label="Menü">
+  <button class="rundknopf rundknopf--zu" type="button" data-menue-zu>
+    <span class="verborgen">Menü schliessen</span><span class="rundknopf__strich"></span><span class="rundknopf__strich"></span>
+  </button>
+  <div class="innen vorhang__raster">
+    <nav aria-label="Seiten">
+      <ul class="vorhang__haupt">
+        <li><a href={pfad('/')} aria-current={Astro.url.pathname === pfad('/') ? 'page' : undefined}>Start</a></li>
+        {seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
       </ul>
     </nav>
-    <details class="menue">
-      <summary>Menü</summary>
-      <nav aria-label="Menü">
-        <ul>
-          {seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
-          {betrieb.stimme && (<li><a href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text} ↗<span class="verborgen"> (externe Seite)</span></a></li>)}
-          {betrieb.instagram && (<li><a href={betrieb.instagram} rel="noopener">Instagram ↗<span class="verborgen"> (externe Seite)</span></a></li>)}
-        </ul>
-      </nav>
-    </details>
+    <div class="vorhang__neben">
+      {luana.quelle && (<Image class="vorhang__bild" src={luana.quelle} alt="" widths={[300, 600]} sizes="15rem" loading="lazy" />)}
+      <p class="vorhang__name">{betrieb.person}<br />{betrieb.beruf} in {betrieb.ort}</p>
+      {telefonZiel && (<p><a class="knopf vorhang__knopf" href={telefonZiel}>Luana&nbsp;anrufen</a></p>)}
+      <ul class="vorhang__klein">
+        {betrieb.email && (<li><a href={`mailto:${betrieb.email}`}>{betrieb.email}</a></li>)}
+        {betrieb.stimme && (<li><a href={betrieb.stimme.adresse} rel="noopener">{betrieb.stimme.text}<span class="verborgen"> (externe Seite)</span></a></li>)}
+        {betrieb.instagram && (<li><a href={betrieb.instagram} rel="noopener">Brückenwerk auf Instagram<span class="verborgen"> (externe Seite)</span></a></li>)}
+      </ul>
+    </div>
   </div>
-</header>
+</dialog>
+
+<script>
+  const vorhang = document.querySelector<HTMLDialogElement>('.vorhang');
+  const auf = document.querySelector<HTMLButtonElement>('[data-menue-auf]');
+  if (vorhang && auf) {
+    auf.addEventListener('click', () => vorhang.showModal());
+    vorhang.querySelector('[data-menue-zu]')?.addEventListener('click', () => vorhang.close());
+    vorhang.addEventListener('close', () => auf.focus());
+    vorhang.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) vorhang.close();
+    });
+  }
+</script>
