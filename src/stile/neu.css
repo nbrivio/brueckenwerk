@@ -1,0 +1,195 @@
+/* Neue Gestaltung. Bewusst ohne @layer: Sie geht den älteren Stilen der Unterseiten vor.
+   Kopf und Menü gelten überall, alles unter .neu nur auf der Startseite.
+   Die Form ist der Bogen: oben ein Halbkreis, unten gerade. Kapitel wölben sich flach über das vorherige. */
+:root {
+  --n-tief: var(--bw-tiefwasser);
+  --n-seegruen: var(--bw-seegruen);
+  --n-muschel: var(--bw-muschel);
+  --n-iris: var(--bw-iris);
+  --n-sonne: var(--bw-sonne);
+  --n-fs-h2: clamp(2.1rem, 1.3rem + 3vw, 4rem);
+  --n-fs-h3: clamp(1.4rem, 1.2rem + 0.7vw, 1.85rem);
+  --n-raum: clamp(5rem, 3rem + 8vw, 10rem);
+  --n-woelbung: clamp(2rem, 5vw, 5rem);
+  --n-weich: cubic-bezier(0.65, 0, 0.25, 1);
+  --n-bogen: 100vmax 100vmax 0 0;
+}
+
+/* Kopf */
+.leiste { padding-block: clamp(1rem, 2.2vw, 1.6rem); }
+.leiste__reihe { display: flex; align-items: center; min-height: 3.75rem; }
+.leiste__marke { display: inline-flex; padding-block: 0.25rem; }
+.leiste__marke img { width: clamp(10.5rem, 9rem + 8vw, 16rem); height: auto; }
+.leiste__ohne ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.leiste__ohne a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+
+/* Runder Knopf */
+.rundknopf {
+  position: fixed; z-index: 30; top: clamp(1rem, 2.2vw, 1.6rem); right: var(--rand);
+  display: grid; place-content: center; gap: 0.42rem;
+  width: 3.75rem; height: 3.75rem; padding: 0; border: 0; border-radius: 50%;
+  background: var(--n-sonne); box-shadow: 0 0 0 1.5px var(--n-tief); cursor: pointer;
+  transition: transform 0.25s var(--n-weich);
+}
+html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
+@media (hover: hover) { .rundknopf:hover { transform: scale(1.06); } }
+.rundknopf:focus-visible { outline: 3px solid var(--n-tief); outline-offset: 4px; }
+.rundknopf__strich { display: block; width: 1.45rem; height: 2px; border-radius: 2px; background: var(--n-tief); }
+.rundknopf--zu { position: absolute; }
+.rundknopf--zu .rundknopf__strich:nth-child(2) { transform: translateY(0.27rem) rotate(45deg); }
+.rundknopf--zu .rundknopf__strich:nth-child(3) { transform: translateY(-0.27rem) rotate(-45deg); }
+.rundknopf--zu:focus-visible { outline-color: var(--n-sonne); }
+
+/* Menü: geht als Kreis aus dem Knopf auf */
+.vorhang {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+  padding: clamp(6rem, 12vh, 9rem) 0 3rem; border: 0; overflow-y: auto;
+  background: var(--n-tief); color: var(--n-muschel);
+  clip-path: circle(150% at calc(100% - var(--rand) - 1.875rem) calc(clamp(1rem, 2.2vw, 1.6rem) + 1.875rem));
+}
+.vorhang::backdrop { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .vorhang[open] { transition: clip-path 0.8s var(--n-weich); }
+  @starting-style {
+    .vorhang[open] { clip-path: circle(0 at calc(100% - var(--rand) - 1.875rem) calc(clamp(1rem, 2.2vw, 1.6rem) + 1.875rem)); }
+  }
+}
+.vorhang :focus-visible { outline: 3px solid var(--n-sonne); outline-offset: 3px; }
+.vorhang__raster { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: end; min-height: 100%; }
+.vorhang__haupt { margin: 0; padding: 0; list-style: none; }
+.vorhang__haupt a {
+  display: inline-block; padding-block: 0.06em; color: inherit; text-decoration: none;
+  font-family: var(--bw-font-titel); font-weight: 450; font-size: clamp(2.4rem, 1.3rem + 4vw, 5.2rem); line-height: 1.08; letter-spacing: -0.05em;
+}
+.vorhang__haupt a[aria-current='page'] { color: var(--n-sonne); }
+@media (hover: hover) { .vorhang__haupt a:hover { color: var(--n-sonne); } }
+.vorhang__bild { display: block; width: min(100%, 15rem); height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; border-radius: var(--n-bogen); margin-bottom: 1.75rem; }
+.vorhang__name { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.4; margin-bottom: 1.5rem; }
+.vorhang .vorhang__knopf { background: var(--n-sonne); color: var(--n-tief); }
+.vorhang__klein { margin: 2rem 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.vorhang__klein a { display: inline-block; padding-block: 0.4rem; color: inherit; text-underline-offset: 0.3em; }
+@media (max-width: 56rem) {
+  .vorhang__raster { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .vorhang__bild { display: none; }
+  .rundknopf { width: 3.25rem; height: 3.25rem; }
+}
+
+/* ---------- Startseite ---------- */
+.neu main, .neu .fuss { overflow-x: clip; }
+.neu main > section, .neu .fuss { position: relative; }
+.neu main :is(h1, h2, h3) { font-weight: 450; hyphens: manual; }
+.neu main h2 { font-size: var(--n-fs-h2); line-height: 1; letter-spacing: -0.045em; }
+.neu main h3 { font-size: var(--n-fs-h3); line-height: 1.1; letter-spacing: -0.03em; }
+.neu .lead { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; max-width: 32rem; }
+.neu .knopf {
+  display: inline-flex; align-items: center; min-height: 3.5rem; padding: 0.9rem 1.9rem; border: 0; border-radius: 999px;
+  background: var(--n-tief); color: var(--n-muschel); font-weight: 600; text-decoration: none; transition: transform 0.25s var(--n-weich);
+}
+.neu .knopf::after { content: none; }
+@media (hover: hover) { .neu .knopf:hover { transform: translateY(-2px); } }
+.neu .knopf--leise { background: transparent; color: var(--n-tief); box-shadow: inset 0 0 0 1.5px var(--n-tief); }
+.neu .textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; }
+.neu .bogen { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--n-bogen); }
+
+/* Kapitel wölben sich: ein Ausschnitt aus einem breiten, flachen Bogen */
+.neu :is(.fragen, .haltung, .person, .anfang, .fuss) { padding-top: calc(var(--n-raum) * 0.8); }
+.neu :is(.fragen, .haltung, .person, .anfang, .fuss)::before {
+  content: ''; position: absolute; left: -30%; right: -30%; bottom: 100%; height: var(--n-woelbung); margin-bottom: -1px;
+  background: inherit; border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none;
+}
+
+/* Auftakt */
+.neu .auftakt { padding-block: clamp(0.75rem, 2.5vw, 2.25rem) var(--n-raum); }
+.neu .auftakt__raster { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.neu .auftakt h1 { font-size: clamp(2.7rem, 1.1rem + 4.1vw, 5.4rem); line-height: 0.98; letter-spacing: -0.05em; font-weight: 480; max-width: 15ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.neu .tippen { display: block; min-height: 1lh; white-space: nowrap; font-weight: 300; color: var(--n-seegruen); }
+.neu .tippen__marke { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.04em; border-radius: 2px; background: var(--n-sonne); }
+@media (prefers-reduced-motion: no-preference) {
+  .neu .tippen__marke { animation: n-blinken 1.05s steps(1) infinite; }
+}
+@keyframes n-blinken { 50% { opacity: 0; } }
+.neu .knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
+.neu .auftakt__bild { aspect-ratio: 4 / 5.4; max-width: 30rem; justify-self: end; }
+
+/* Eine Frage, zwei Antworten */
+.neu .fragen { background: var(--n-tief); color: var(--n-muschel); padding-bottom: var(--n-raum); }
+.neu .fragen__kopf { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem 3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.neu .fragen h2 { max-width: 12ch; }
+.neu .fragen__lead { margin-top: 1.5rem; max-width: 28rem; }
+.neu .reiter { display: inline-flex; gap: 0.3rem; margin: 0; padding: 0.35rem; border: 0; border-radius: 999px; background: color-mix(in oklch, var(--n-muschel) 12%, transparent); }
+.neu .reiter label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: 0.4rem 1.35rem; border-radius: 999px; cursor: pointer; font-weight: 600; }
+.neu .reiter .wahl { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 999px; appearance: none; cursor: pointer; }
+.neu .reiter span { position: relative; pointer-events: none; }
+.neu .reiter label:has(:checked) { background: var(--n-sonne); color: var(--n-tief); }
+.neu .reiter .wahl:focus-visible { outline: 3px solid var(--n-sonne); outline-offset: 3px; }
+@media (hover: hover) { .neu .reiter label:not(:has(:checked)):hover { background: color-mix(in oklch, var(--n-muschel) 20%, transparent); } }
+.neu .fragen__paar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2.25rem); }
+.neu .insel { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 20% 11% 10%; border-radius: var(--n-bogen); color: var(--n-tief); text-align: center; }
+.neu .insel--sonne { background: var(--n-sonne); }
+.neu .insel--iris { background: var(--n-iris); }
+.neu .insel__fuer { font-weight: 600; }
+.neu .antworten { display: grid; }
+.neu .antwort { grid-area: 1 / 1; }
+.mit-skript .neu .antwort { visibility: hidden; }
+/* Ohne Skript stehen alle Antworten untereinander, die Umschaltung entfällt. */
+html:not(.mit-skript) .neu .antworten { display: flex; flex-direction: column; gap: 2.5rem; }
+html:not(.mit-skript) .neu .reiter { display: none; }
+.neu .insel h3 { font-size: clamp(1.7rem, 1.1rem + 1.9vw, 2.9rem); line-height: 1.04; letter-spacing: -0.04em; margin-bottom: 1.25rem; }
+.neu .antwort p { max-width: 30rem; margin-inline: auto; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; }
+.neu .fragen:has(.reiter label:nth-of-type(1) :checked) .antwort:nth-child(1),
+.neu .fragen:has(.reiter label:nth-of-type(2) :checked) .antwort:nth-child(2),
+.neu .fragen:has(.reiter label:nth-of-type(3) :checked) .antwort:nth-child(3),
+.neu .fragen:has(.reiter label:nth-of-type(4) :checked) .antwort:nth-child(4) { visibility: visible; }
+.neu .fragen :focus-visible { outline-color: var(--n-sonne); }
+
+/* Haltung */
+.neu .haltung { background: var(--n-iris); padding-bottom: var(--n-raum); }
+.neu .haltung__raster { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.neu .haltung h2 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem); line-height: 0.96; max-width: 9ch; }
+.neu .haltung .lead + .lead { margin-top: 1rem; }
+.neu .haltung .knopf { margin-top: 2.25rem; }
+
+/* Person */
+.neu .person { background: var(--n-muschel); padding-bottom: var(--n-raum); }
+.neu .person__raster { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(3rem, 8vw, 8rem); align-items: center; }
+.neu .person__bild { aspect-ratio: 4 / 5.2; }
+.neu .dinge { margin: 2.25rem 0 2rem; padding: 0; max-width: 34rem; list-style: none; }
+.neu .dinge li { padding: 1rem 0; border-bottom: 1px solid color-mix(in oklch, var(--n-tief) 14%, transparent); font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.45; }
+.neu .dinge li::before { content: none; }
+.neu .dinge li:first-child { border-top: 1px solid color-mix(in oklch, var(--n-tief) 14%, transparent); }
+.neu .zitat { margin-bottom: 2rem; font-family: var(--bw-font-titel); font-size: var(--n-fs-h3); line-height: 1.15; letter-spacing: -0.03em; }
+
+/* Treffpunkte */
+.neu .treffen { padding-block: 0 var(--n-raum); }
+.neu .treffen__kopf { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.neu .orte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.25rem); margin: 0; padding: 0; list-style: none; }
+.neu .ort { animation: none; position: relative; display: flex; align-items: flex-end; aspect-ratio: 4 / 5.2; padding: 0 12% 12%; overflow: hidden; border-radius: var(--n-bogen); }
+.neu .ort p { position: relative; z-index: 1; max-width: 10ch; font-family: var(--bw-font-titel); font-weight: 450; font-size: var(--n-fs-h3); line-height: 1.1; letter-spacing: -0.03em; }
+.neu .ort--bild { color: #fff; }
+.neu .ort--bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.neu .ort--bild::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 28 31 / 0.8), rgb(10 28 31 / 0) 60%); }
+.neu .ort--sonne { background: var(--n-sonne); }
+.neu .ort--iris { background: var(--n-iris); }
+.neu .treffen__weiter { margin-top: 1.5rem; }
+
+/* Der erste Schritt */
+.neu .anfang { background: var(--n-sonne); color: var(--n-tief); padding-bottom: var(--n-raum); }
+.neu .anfang__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.neu .anfang h2 { max-width: 11ch; }
+.neu .anfang__trost { margin-top: 1.5rem; }
+.neu .nummer { margin: 1.75rem 0 2.25rem; }
+.neu .nummer a { font-family: var(--bw-font-titel); font-weight: 450; font-size: clamp(2.2rem, 1rem + 3.4vw, 4rem); line-height: 1; letter-spacing: -0.05em; text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .neu .nummer a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; } }
+
+@media (max-width: 56rem) {
+  .neu :is(.auftakt__raster, .haltung__raster, .person__raster, .anfang__raster) { grid-template-columns: minmax(0, 1fr); }
+  .neu .tippen { white-space: normal; }
+  .neu .auftakt__bild { justify-self: stretch; max-width: none; aspect-ratio: 4 / 4.6; }
+  .neu .fragen__paar { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .neu .insel { padding: 30vw 1.75rem 2.5rem; }
+  .neu .reiter { display: flex; width: 100%; }
+  .neu .reiter label { flex: 1; padding-inline: 0.5rem; }
+  .neu .fragen__kopf { margin-bottom: 3rem; }
+  .neu .orte { grid-template-columns: minmax(0, 1fr); width: min(100%, 24rem); margin-inline: auto; }
+  .neu .ort { aspect-ratio: 4 / 4.2; }
+}
