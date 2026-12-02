@@ -44,6 +44,7 @@ export const woerter = {
     orte: ['im Alltag', 'in der Schule', 'in der Familie'],
     und: 'und',
     stimmeZusatz: '',
+    sprachfrage: { text: 'Parliamo in italiano?', lang: 'it', ziel: '/it/' },
     abschluss: (preis) => `Zum ersten Gespräch bringst du eine Person mit, der du vertraust. Es kostet ${preis}.`,
   },
   it: {
@@ -72,6 +73,7 @@ export const woerter = {
     orte: ['nel quotidiano', 'a scuola', 'in famiglia'],
     und: 'e',
     stimmeZusatz: ' (in tedesco)',
+    sprachfrage: { text: 'Sprechen wir Deutsch?', lang: 'de', ziel: '/' },
     abschluss: (preis) => `Al primo incontro porti una persona di cui ti fidi. Costa ${preis}.`,
   },
 };

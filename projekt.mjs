@@ -9,6 +9,11 @@ export const projekt = {
   // Adresse der Vorschau, solange keine Variable SITE_ADRESSE gesetzt ist.
   testadresse: 'https://nbrivio.github.io',
 
+  // Bestätigung für Google Search Console und Bing Webmaster Tools. Bevorzugt ist die Bestätigung über DNS
+  // bei Hostpoint (docs/search-console.md), dann bleiben beide Felder leer. Wer stattdessen das Meta-Tag wählt,
+  // trägt hier nur den Code ein (ohne Anführungszeichen). Das Tag erscheint dann nur auf der richtigen Adresse.
+  suchdienste: { google: '', bing: '' },
+
   // Vorsatz der Farbtoken in src/stile/tokens.css (--bw-papier).
   tokenVorsatz: 'bw',
 

@@ -35,6 +35,7 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
           <a class="knopf" href={telefonZiel}>{auftakt.knopf.replaceAll(' ', ' ')}</a>
           <a class="textlink" href="#fragen">{w.weiter}</a>
         </p>
+        <p class="sprachfrage"><a href={pfad(w.sprachfrage.ziel)} lang={w.sprachfrage.lang} hreflang={`${w.sprachfrage.lang}-CH`}>{w.sprachfrage.text}</a></p>
       </div>
       {boden.quelle && (<Image class="bogen auftakt__bild" src={boden.quelle} alt={boden.alt} widths={[420, 640, 900, 1200]} sizes="(min-width: 56rem) 30rem, 90vw" loading="eager" fetchpriority="high" />)}
     </div>

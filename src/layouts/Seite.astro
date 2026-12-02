@@ -15,6 +15,8 @@ import { istLive } from '../inhalt/stufe.js';
 import { pfad } from '../inhalt/pfad.js';
 import { lesbar } from '../inhalt/adresse.js';
 import { fassungen, sprachcode, woerter } from '../inhalt/sprachen.js';
+import { projekt } from '../../projekt.mjs';
+import { start as startTexte } from '../inhalt/start.js';
 
 // titel: für Suche und Lesezeichen. beschreibung: höchstens 160 Zeichen. start: Startseite.
 // intern: Arbeitsseite, nie in der Suche. entwurf: sichtbarer Vermerk auf der Testadresse.
@@ -60,6 +62,11 @@ const graph = {
         addressLocality: betrieb.ort,
         addressCountry: betrieb.land,
       }),
+      slogan: startTexte.auftakt.titel,
+      knowsLanguage: ['de-CH', 'it'],
+      knowsAbout: ['Sozialpädagogik', 'Begleitung von Kindern und Jugendlichen', 'Inklusion', 'Chancengleichheit'],
+      areaServed: { '@type': 'City', name: `${betrieb.ort} AG` },
+      priceRange: `CHF ${betrieb.preise.kennenlernen} bis CHF ${betrieb.preise.sitzung}`,
       currenciesAccepted: 'CHF',
       openingHoursSpecification: zeitenDaten,
       founder: { '@id': `${anfang}#person` },
@@ -70,6 +77,7 @@ const graph = {
       '@id': `${anfang}#person`,
       name: betrieb.person,
       jobTitle: betrieb.beruf,
+      knowsLanguage: ['de-CH', 'it'],
       worksFor: { '@id': `${anfang}#betrieb` },
     },
     {
@@ -77,7 +85,7 @@ const graph = {
       '@id': `${anfang}#website`,
       url: anfang,
       name: betrieb.name,
-      inLanguage: 'de-CH',
+      inLanguage: ['de-CH', 'it-CH'],
       publisher: { '@id': `${anfang}#betrieb` },
     },
     {
@@ -119,6 +127,8 @@ const graph = {
     <title>{seitentitel}</title>
     <meta name="description" content={beschreibung} />
     <meta name="robots" content={finden ? 'index, follow' : 'noindex, nofollow'} />
+    {finden && projekt.suchdienste?.google && <meta name="google-site-verification" content={projekt.suchdienste.google} />}
+    {finden && projekt.suchdienste?.bing && <meta name="msvalidate.01" content={projekt.suchdienste.bing} />}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href={adresse} />
     <meta name="theme-color" content={farben[ton]} />

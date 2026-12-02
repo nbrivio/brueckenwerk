@@ -3,6 +3,7 @@ import { projekt } from '../../projekt.mjs';
 import { betrieb, franken, zeitenZeilen } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
 import { lesbar } from '../inhalt/adresse.js';
+import { start } from '../inhalt/start.js';
 
 export function GET({ site }) {
   const voll = (ziel) => lesbar(new URL(pfad(ziel), site).href);
@@ -28,6 +29,15 @@ export function GET({ site }) {
     '## Zeiten',
     '',
     ...zeitenZeilen.map((z) => `- ${z.tage}: ${z.text}`),
+    '',
+    '## Sprachen',
+    '',
+    `- Begleitung auf Deutsch und Italienisch. Italienische Seiten: ${voll('/it/')}`,
+    `- Das Wichtigste in einfacher Sprache: ${voll('/einfach/')}`,
+    '',
+    '## Häufige Fragen',
+    '',
+    ...start.paare.paare.flatMap((p) => [`- Kind: ${p.du.frage} ${p.du.antwort}`, `- Eltern: ${p.sie.frage} ${p.sie.antwort}`]),
     '',
     '## Seiten',
     '',

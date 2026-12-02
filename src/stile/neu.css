@@ -116,6 +116,10 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
 }
 @keyframes n-blinken { 50% { opacity: 0; } }
 .neu .knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
+.neu .sprachfrage { margin-top: 1.25rem; }
+.neu .sprachfrage a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.45rem 1.15rem 0.45rem 0.55rem; border-radius: 999px; background: var(--n-iris); color: var(--n-tief); font-weight: 600; text-decoration: none; transition: transform 0.25s var(--n-weich); }
+.neu .sprachfrage a::before { content: ''; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--n-muschel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142e33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h10v7H9l-3 3v-3H4z'/%3E%3Cpath d='M14 9h6v7h-2v3l-3-3h-3v-2'/%3E%3C/svg%3E") center / 1.05rem no-repeat; }
+@media (hover: hover) { .neu .sprachfrage a:hover { transform: translateY(-2px); } }
 .neu .auftakt__bild { aspect-ratio: 4 / 5.4; max-width: 30rem; justify-self: end; }
 
 /* Eine Frage, zwei Antworten */
