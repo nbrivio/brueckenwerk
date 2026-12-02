@@ -31,8 +31,12 @@
   width: 3.5rem; height: 3.5rem; padding: 0; border: 0; border-radius: 50%;
   background: var(--n-muschel);
   box-shadow: 0 0 0 1px color-mix(in oklch, var(--n-tief) 16%, transparent), 0 6px 22px rgb(20 46 51 / 0.1);
-  cursor: pointer; transition: transform 0.25s var(--n-weich), background 0.25s;
+  cursor: pointer; transition: transform 0.25s var(--n-weich), background 0.25s, scale 0.45s var(--n-weich);
+  transform-origin: 50% 50%;
 }
+/* Beim Runterscrollen tritt der Knopf leicht zurück, beim Hochscrollen kommt er wieder. */
+html.knopf-klein .rundknopf:not(.rundknopf--zu) { scale: 0.84; }
+@media (prefers-reduced-motion: reduce) { .rundknopf { transition: background 0.25s; } }
 html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
 @media (hover: hover) { .rundknopf:hover { transform: scale(1.05); background: #fff; } }
 .rundknopf:focus-visible { outline: 3px solid var(--bw-tonrot); outline-offset: 4px; }

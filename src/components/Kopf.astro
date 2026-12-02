@@ -82,4 +82,25 @@ const luana = bild('portraet-fenster');
       if ((e.target as Element).closest('a')) vorhang.close();
     });
   }
+
+  // Beim Runterscrollen wird der Knopf etwas kleiner, beim Hochscrollen und oben wieder voll.
+  let zuletzt = window.scrollY;
+  let geplant = false;
+  const wurzel = document.documentElement;
+  addEventListener(
+    'scroll',
+    () => {
+      if (geplant) return;
+      geplant = true;
+      requestAnimationFrame(() => {
+        const jetzt = window.scrollY;
+        if (jetzt < 80) wurzel.classList.remove('knopf-klein');
+        else if (jetzt > zuletzt + 6) wurzel.classList.add('knopf-klein');
+        else if (jetzt < zuletzt - 6) wurzel.classList.remove('knopf-klein');
+        zuletzt = jetzt;
+        geplant = false;
+      });
+    },
+    { passive: true },
+  );
 </script>
