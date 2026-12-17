@@ -140,19 +140,17 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
 .neu .auftakt__iris { left: -24%; width: 40%; height: 46%; background: var(--n-iris); }
 .neu .auftakt .auftakt__bild { --rahmen: clamp(1.25rem, 3vw, 2.75rem); z-index: 1; left: var(--rahmen); top: calc(clamp(0.5rem, 3vw, 2.5rem) + var(--rahmen)); width: calc(100% - 2 * var(--rahmen)); height: calc(100% - clamp(0.5rem, 3vw, 2.5rem) - var(--rahmen)); max-width: none; object-fit: cover; object-position: 50% 35%; }
 .neu .auftakt__rahmen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--n-sonne); stroke-dasharray: 1 1; stroke-dashoffset: 1; visibility: hidden; }
-/* Beim Laden: der Rahmen zeichnet sich von beiden Seiten nach oben, dann füllt sich der Bogen und Luana erscheint.
-   Ohne Skript oder bei reduzierter Bewegung steht alles gleich da. Kommt das Skript nicht, füllt sich der Bogen trotzdem. */
+/* Beim Laden zeichnet sich nur der Rahmen in Sonne, in einem Zug von unten links über den Bogen nach unten rechts.
+   Luana und der Bogen in Iris stehen von Anfang an. Ohne Skript oder bei reduzierter Bewegung steht der Rahmen gleich da.
+   Kommt das Skript nicht, füllt sich der Bogen trotzdem. */
 @media (prefers-reduced-motion: no-preference) {
-  .mit-skript .neu .auftakt__sonne { animation: n-fuellen 0.4s 2.4s backwards; }
-  .mit-skript .neu .auftakt__sonne--zeichnet { animation-delay: 1.45s; }
-  .neu .auftakt__sonne--zeichnet .auftakt__rahmen { visibility: visible; animation: n-zeichnen 1.5s var(--n-weich) forwards; }
-  .mit-skript .neu .auftakt .auftakt__bild { animation: n-erscheinen 0.9s var(--n-weich) 1.1s backwards; }
-  .neu .auftakt__iris { animation: n-aufsteigen 1.1s var(--n-weich) 0.5s backwards; }
+  .mit-skript .neu .auftakt__sonne { animation: n-fuellen 0.3s 2.6s backwards; }
+  .mit-skript .neu .auftakt__sonne--zeichnet { animation-delay: 2.1s; }
+  .neu .auftakt__sonne--zeichnet .auftakt__rahmen { visibility: visible; animation: n-zeichnen 2.2s var(--n-weich) 0.2s forwards; }
 }
 @keyframes n-zeichnen { to { stroke-dashoffset: 0; } }
 @keyframes n-fuellen { from { background-color: transparent; } }
-@keyframes n-erscheinen { from { opacity: 0; transform: scale(0.96); } }
-@keyframes n-aufsteigen { from { transform: translateY(105%); } }
+
 
 /* Eine Frage, zwei Antworten */
 .neu .fragen { background: var(--n-tief); color: var(--n-muschel); padding-bottom: var(--n-raum); }

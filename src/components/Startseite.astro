@@ -37,7 +37,7 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
         </p>
       </div>
       <div class="auftakt__buehne">
-        <span class="auftakt__sonne" aria-hidden="true"><svg class="auftakt__rahmen" focusable="false"><path pathLength="1" /><path pathLength="1" /></svg></span>
+        <span class="auftakt__sonne" aria-hidden="true"><svg class="auftakt__rahmen" focusable="false"><path pathLength="1" /></svg></span>
         <span class="auftakt__iris" aria-hidden="true"></span>
         {boden.quelle && (<Image class="bogen auftakt__bild" src={boden.quelle} alt={boden.alt} widths={[420, 640, 900, 1200]} sizes="(min-width: 56rem) 34rem, 90vw" loading="eager" fetchpriority="high" />)}
       </div>
@@ -141,7 +141,7 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
 </Seite>
 
 <script>
-  // Der Rahmen in Sonne zeichnet sich beim Laden einmal von beiden Seiten nach oben, dann füllt er sich.
+  // Der Rahmen in Sonne zeichnet sich beim Laden einmal in einem Zug: von unten links über den Bogen nach unten rechts.
   // Die Linie folgt der Mitte des Rahmens, darum wird ihr Weg aus der Grösse der Fläche berechnet.
   const sonne = document.querySelector<HTMLElement>('.auftakt__sonne');
   const rahmen = sonne?.querySelector('svg');
@@ -156,9 +156,7 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
       const radius = (b - r) / 2;
       rahmen.setAttribute('viewBox', `0 0 ${b} ${h}`);
       rahmen.style.strokeWidth = `${r + 1}px`;
-      const [links, rechts] = rahmen.querySelectorAll('path');
-      links.setAttribute('d', `M${m} ${h}V${b / 2}A${radius} ${radius} 0 0 1 ${b / 2} ${m}`);
-      rechts.setAttribute('d', `M${b - m} ${h}V${b / 2}A${radius} ${radius} 0 0 0 ${b / 2} ${m}`);
+      rahmen.querySelector('path')?.setAttribute('d', `M${m} ${h}V${b / 2}A${radius} ${radius} 0 0 1 ${b - m} ${b / 2}V${h}`);
       return true;
     };
     if (zeichne()) {
