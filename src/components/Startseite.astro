@@ -33,12 +33,11 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
         <p class="lead">{auftakt.lead}</p>
         <p class="knoepfe">
           <a class="knopf" href={telefonZiel}>{auftakt.knopf.replaceAll(' ', ' ')}</a>
-          <a class="textlink" href="#fragen">{w.weiter}</a>
+          <a class="sprachfrage" href={pfad(w.sprachfrage.ziel)} lang={w.sprachfrage.lang} hreflang={`${w.sprachfrage.lang}-CH`}>{w.sprachfrage.text}</a>
         </p>
-        <p class="sprachfrage"><a href={pfad(w.sprachfrage.ziel)} lang={w.sprachfrage.lang} hreflang={`${w.sprachfrage.lang}-CH`}>{w.sprachfrage.text}</a></p>
       </div>
       <div class="auftakt__buehne">
-        <span class="auftakt__sonne" aria-hidden="true"></span>
+        <span class="auftakt__sonne" aria-hidden="true"><svg class="auftakt__rahmen" focusable="false"><path pathLength="1" /><path pathLength="1" /></svg></span>
         <span class="auftakt__iris" aria-hidden="true"></span>
         {boden.quelle && (<Image class="bogen auftakt__bild" src={boden.quelle} alt={boden.alt} widths={[420, 640, 900, 1200]} sizes="(min-width: 56rem) 34rem, 90vw" loading="eager" fetchpriority="high" />)}
       </div>
@@ -140,6 +139,34 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
     </div>
   </section>
 </Seite>
+
+<script>
+  // Der Rahmen in Sonne zeichnet sich beim Laden einmal von beiden Seiten nach oben, dann füllt er sich.
+  // Die Linie folgt der Mitte des Rahmens, darum wird ihr Weg aus der Grösse der Fläche berechnet.
+  const sonne = document.querySelector<HTMLElement>('.auftakt__sonne');
+  const rahmen = sonne?.querySelector('svg');
+  const bild = document.querySelector<HTMLElement>('.auftakt .auftakt__bild');
+  if (sonne && rahmen && bild && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const zeichne = () => {
+      const b = sonne.offsetWidth;
+      const h = sonne.offsetHeight;
+      const r = bild.offsetLeft - sonne.offsetLeft;
+      if (!b || !h || r <= 0) return false;
+      const m = r / 2;
+      const radius = (b - r) / 2;
+      rahmen.setAttribute('viewBox', `0 0 ${b} ${h}`);
+      rahmen.style.strokeWidth = `${r + 1}px`;
+      const [links, rechts] = rahmen.querySelectorAll('path');
+      links.setAttribute('d', `M${m} ${h}V${b / 2}A${radius} ${radius} 0 0 1 ${b / 2} ${m}`);
+      rechts.setAttribute('d', `M${b - m} ${h}V${b / 2}A${radius} ${radius} 0 0 0 ${b / 2} ${m}`);
+      return true;
+    };
+    if (zeichne()) {
+      sonne.classList.add('auftakt__sonne--zeichnet');
+      new ResizeObserver(zeichne).observe(sonne);
+    }
+  }
+</script>
 
 <script>
   // Schreibt die Orte einmal nacheinander und bleibt beim letzten stehen. Das Ganze dauert unter fünf Sekunden,
