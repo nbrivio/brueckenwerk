@@ -103,8 +103,8 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
 
 /* Kapitel wölben sich: ein Ausschnitt aus einem breiten, flachen Bogen */
 /* Kapitel wölben sich auf allen Seiten */
-.neu :is(.fragen, .haltung, .person, .anfang, .fuss, .u-inhalt) { padding-top: calc(var(--n-raum) * 0.8); }
-.neu :is(.fragen, .haltung, .person, .anfang, .fuss, .u-inhalt)::before {
+.neu :is(.fragen, .haltung, .person, .anfang, .fuss, .u-inhalt, .tanzband, .tanz-ruf) { padding-top: calc(var(--n-raum) * 0.8); }
+.neu :is(.fragen, .haltung, .person, .anfang, .fuss, .u-inhalt, .tanzband, .tanz-ruf)::before {
   content: ''; position: absolute; left: -30%; right: -30%; bottom: 100%; height: var(--n-woelbung); margin-bottom: -1px;
   background: inherit; border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none;
 }
@@ -266,4 +266,47 @@ html:not(.mit-skript) .neu .reiter { display: none; }
   .neu .galerie { grid-template-columns: minmax(0, 1fr); }
   .neu .galerie .bogenbild { max-width: 22rem; }
   .neu .fuss__spalten { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Tanzen an Schulen ---------- */
+/* Takt ist der Akzent nur dieses Angebots. Drei Bögen hüpfen im Takt: achtmal, unter fünf Sekunden,
+   darum ohne Knopf zum Anhalten (WCAG 2.2.2). Bei reduzierter Bewegung stehen sie still. */
+.neu .takt { display: flex; align-items: flex-end; justify-content: flex-end; gap: clamp(0.5rem, 1.4vw, 1rem); width: 100%; max-width: 24rem; aspect-ratio: 4 / 3.4; justify-self: end; }
+.neu .takt__bogen { flex: 1; border-radius: var(--n-bogen); }
+.neu .takt__bogen--1 { height: 52%; background: var(--bw-takt); }
+.neu .takt__bogen--2 { height: 100%; background: var(--n-sonne); }
+.neu .takt__bogen--3 { height: 74%; background: var(--n-muschel); }
+@media (prefers-reduced-motion: no-preference) {
+  .neu .takt__bogen { animation: n-hopsen 0.55s var(--n-weich) 8 alternate both; transform-origin: bottom; }
+  .neu .takt__bogen--2 { animation-delay: 0.18s; }
+  .neu .takt__bogen--3 { animation-delay: 0.36s; }
+}
+@keyframes n-hopsen { from { transform: translateY(0); } to { transform: translateY(-14%); } }
+
+.neu .buchungen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+.neu .buchung { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.4rem; aspect-ratio: 4 / 5.2; padding: 0 12% 14%; border-radius: var(--n-bogen); background: var(--n-iris); }
+.neu .buchung:nth-child(4) { background: var(--bw-takt); color: var(--n-muschel); }
+.neu .buchung::before { content: none; }
+.neu .buchung__dauer { font-family: var(--bw-font-titel); font-weight: 450; font-size: var(--n-fs-h3); line-height: 1.1; letter-spacing: -0.03em; }
+
+.neu .tanzband { background: var(--bw-takt); color: var(--n-muschel); padding-bottom: var(--n-raum); }
+.neu .tanzband__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.6fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.neu .tanzband__etikett { margin-bottom: 1rem; font-weight: 600; color: var(--n-sonne); }
+.neu .tanzband h2 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem); line-height: 0.96; max-width: 8ch; }
+.neu .tanzband .knopf { margin-top: 2rem; background: var(--n-sonne); color: var(--n-tief); }
+.neu .tanzband :focus-visible, .neu .tanz-ruf :focus-visible { outline-color: var(--n-sonne); }
+.neu .takt--klein { max-width: 12rem; }
+.neu .tanzband .takt__bogen--1 { background: var(--n-iris); }
+
+.neu .tanz-ruf { background: var(--bw-takt); color: var(--n-muschel); padding-bottom: var(--n-raum); }
+.neu .tanz-ruf__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+.neu .tanz-ruf h2 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.6rem); line-height: 0.96; margin-bottom: 1.5rem; }
+.neu .tanz-ruf__mail a { font-family: var(--bw-font-titel); font-weight: 450; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); letter-spacing: -0.03em; overflow-wrap: anywhere; color: var(--n-sonne); }
+.neu .tanz-ruf .nummer a { color: var(--n-muschel); }
+
+@media (max-width: 56rem) {
+  .neu .buchungen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .neu :is(.tanzband__raster, .tanz-ruf__raster) { grid-template-columns: minmax(0, 1fr); }
+  .neu .takt { justify-self: start; max-width: 16rem; }
+  .neu .takt--klein { max-width: 9rem; }
 }

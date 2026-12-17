@@ -36,6 +36,8 @@ const schema = z.object({
   }),
   treffen: z.object({ titel, text: z.string().min(5).max(80), orte: z.array(z.string().min(3).max(40)).min(2).max(4), knopf }),
   anfang: z.object({ titel, text: z.array(z.string().min(5).max(240)).min(1).max(2), ruf: z.string().min(3).max(30), knopf }),
+  // Hinweis auf das Tanzangebot für Schulen. Nur auf Deutsch, solange die Seite nur deutsch ist.
+  tanz: z.object({ etikett: z.string().min(3).max(40), titel, text: z.string().min(20).max(180), knopf }).optional(),
 });
 
 export const start = schema.parse(roh);

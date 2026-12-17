@@ -39,6 +39,9 @@ const schema = z.object({
     sitzungMinuten: z.number().int().positive(),
     fahrtAbKm: z.number().positive(),
     fahrtJeKm: z.number().positive(),
+    // Tanzangebot für Schulen: eine Lektion für die ganze Gruppe.
+    tanzLektion: z.number().positive(),
+    tanzMinuten: z.number().int().positive(),
   }),
 });
 

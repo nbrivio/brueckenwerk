@@ -1,0 +1,77 @@
+---
+// Tanzangebot für Heilpädagogische Schulen. Ein zweites Angebot mit eigener Kundschaft: Es bucht die Schule,
+// darum spricht die Seite Lehrpersonen und Schulleitungen mit Sie an. Gestaltung wie überall, mit Takt als Akzent.
+import Unterseite from '../components/Unterseite.astro';
+import { betrieb, franken, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
+import { pfad } from '../inhalt/pfad.js';
+import { lesbar } from '../inhalt/adresse.js';
+
+const p = betrieb.preise;
+const anfang = lesbar(new URL(pfad('/'), Astro.site).href);
+const daten = [
+  {
+    '@type': 'Service',
+    '@id': `${anfang}tanz/#angebot`,
+    name: 'Tanz- und Bewegungspädagogik für Heilpädagogische Schulen',
+    serviceType: 'Tanzpädagogik',
+    audience: { '@type': 'EducationalAudience', educationalRole: 'Heilpädagogische Schule' },
+    provider: { '@id': `${anfang}#betrieb` },
+    areaServed: 'CH',
+    offers: [{ '@type': 'Offer', name: `Lektion, ${p.tanzMinuten} Minuten, für die ganze Gruppe`, price: p.tanzLektion, priceCurrency: 'CHF' }],
+  },
+];
+
+// Buchungsarten aus Luanas Konzept. Jede ist einmal pro Woche, ausser die Projektwoche.
+const buchungen = [
+  { dauer: 'Ein Monat', takt: 'einmal pro Woche' },
+  { dauer: 'Drei oder sechs Monate', takt: 'einmal pro Woche' },
+  { dauer: 'Ein ganzes Jahr', takt: 'einmal pro Woche' },
+  { dauer: 'Eine Projektwoche', takt: 'Ablauf nach Absprache' },
+];
+---
+
+<Unterseite id="tanz" adresse="/tanz/" ton="iris" abschluss={false} daten={daten}>
+  <div slot="kopf" class="takt" aria-hidden="true">
+    <span class="takt__bogen takt__bogen--1"></span>
+    <span class="takt__bogen takt__bogen--2"></span>
+    <span class="takt__bogen takt__bogen--3"></span>
+  </div>
+
+  <section aria-labelledby="buchen-titel">
+    <h2 id="buchen-titel">So können Sie buchen</h2>
+    <ul class="buchungen">
+      {buchungen.map((b) => (<li class="buchung"><p class="buchung__dauer">{b.dauer}</p><p>{b.takt}</p></li>))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="rahmen-titel">
+    <h2 id="rahmen-titel">Rahmen</h2>
+    <dl class="zeilenliste">
+      <div><dt>Lektion<small>{p.tanzMinuten} Minuten, für die ganze Gruppe</small></dt><dd>{franken(p.tanzLektion)}</dd></div>
+      <div><dt>Gruppe<small>Kinder und Jugendliche</small></dt><dd>6 bis 20</dd></div>
+      <div><dt>Raum<small>stellt die Schule zur Verfügung</small></dt><dd>Turnhalle oder Spiegelraum</dd></div>
+      <div><dt>Begleitung<small>betreuen und begleiten die Kinder während der Lektion</small></dt><dd>Lehrpersonen und Assistenzen</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="luana-titel">
+    <h2 id="luana-titel">Wer mit Ihrer Klasse tanzt</h2>
+    <div class="text">
+      <p>Ich bin Luana Keiser, diplomierte Sozialpädagogin HF, und ich tanze für mein Leben gern. Mit diesem Angebot schaffe ich einen Raum, in dem sich Kinder und Jugendliche mit Musik und Bewegung ausdrücken, ausprobieren und Freude erleben.</p>
+    </div>
+    <p><a class="textlink" href={pfad('/about/')}>Mehr über mich</a></p>
+  </section>
+
+  <section class="tanz-ruf" aria-labelledby="ruf-titel" slot="nach">
+    <div class="innen tanz-ruf__raster">
+      <div>
+        <h2 id="ruf-titel" lang="gsw">Bisch debi?</h2>
+        <p class="lead">Ich freue mich auf Ihre Nachricht. Erzählen Sie mir von Ihrer Schule, dann finden wir zusammen das passende Angebot.</p>
+      </div>
+      <div>
+        {betrieb.email && (<p class="tanz-ruf__mail"><a href={`mailto:${betrieb.email}?subject=Tanzen%20an%20unserer%20Schule`}>{betrieb.email}</a></p>)}
+        {telefonZiel && (<p class="nummer"><a href={telefonZiel}>{telefonAnzeige}</a></p>)}
+      </div>
+    </div>
+  </section>
+</Unterseite>

@@ -85,6 +85,7 @@ export const menue = {
     ['Über mich', '/about/'],
     ['Angebot', '/services/'],
     ['Arbeitsweise', '/arbeit-und-vorgehensweise/'],
+    ['Tanzen an Schulen', '/tanz/'],
     ['Raum', '/galerie-5/'],
     ['Kontakt', '/contact/'],
   ],

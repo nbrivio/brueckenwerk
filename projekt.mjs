@@ -30,6 +30,7 @@ export const projekt = {
     { pfad: '/about/', name: 'Über mich', kurz: 'Luana Keiser als Person und Sozialpädagogin.', quellen: ['inhalt/seiten/ueber-mich.md'] },
     { pfad: '/services/', name: 'Angebot', kurz: 'Kennenlerngespräch, Sitzungen, Treffpunkte, Preise und Fahrkosten.', quellen: ['inhalt/seiten/angebot.md', 'inhalt/betrieb.json'] },
     { pfad: '/arbeit-und-vorgehensweise/', name: 'Arbeit und Vorgehensweise', kurz: 'Rolle, Arbeitsfelder, Zusammenarbeit mit Fachpersonen und Berufskodex.', quellen: ['inhalt/seiten/arbeitsweise.md'] },
+    { pfad: '/tanz/', name: 'Tanzen an Schulen', kurz: 'Hip-Hop und Bewegung für Kinder und Jugendliche an Heilpädagogischen Schulen: Buchungsarten, Preis und Rahmen.', quellen: ['inhalt/seiten/tanz.md', 'inhalt/betrieb.json', 'src/pages/tanz.astro'] },
     { pfad: '/galerie-5/', name: 'Räumlichkeiten', kurz: 'Der Raum in der Altstadt von Bremgarten und der Weg dorthin.', quellen: ['inhalt/seiten/raum.md', 'inhalt/betrieb.json'] },
     { pfad: '/contact/', name: 'Kontakt', kurz: 'Telefon, E-Mail, Zeiten und Adresse.', quellen: ['inhalt/seiten/kontakt.md', 'inhalt/betrieb.json'] },
     { pfad: '/impressum/', name: 'Impressum', kurz: 'Wer für diese Website verantwortlich ist.', quellen: ['inhalt/seiten/impressum.md', 'inhalt/betrieb.json'] },

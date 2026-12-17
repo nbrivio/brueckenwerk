@@ -45,7 +45,9 @@
     "sitzung": 125,
     "sitzungMinuten": 60,
     "fahrtAbKm": 15,
-    "fahrtJeKm": 0.7
+    "fahrtJeKm": 0.7,
+    "tanzLektion": 250,
+    "tanzMinuten": 60
   },
   "stimme": {
     "text": "Kinder eine Stimme geben",

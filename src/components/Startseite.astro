@@ -9,7 +9,7 @@ import { woerter } from '../inhalt/sprachen.js';
 
 const { t, sprache = 'de' } = Astro.props;
 const w = woerter[sprache];
-const { auftakt, paare, haltung, person, treffen, anfang } = t;
+const { auftakt, paare, haltung, person, treffen, anfang, tanz } = t;
 const mitPreis = (text) => text.replace('{kennenlernen}', franken(betrieb.preise.kennenlernen));
 const boden = bild('portraet-boden');
 const fenster = bild('portraet-fenster');
@@ -105,6 +105,22 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
       <p class="treffen__weiter"><a class="textlink" href={pfad('/galerie-5/')}>{treffen.knopf}</a></p>
     </div>
   </section>
+
+  {tanz && (
+    <section class="tanzband" aria-labelledby="tanz-titel">
+      <div class="innen tanzband__raster">
+        <div>
+          <p class="tanzband__etikett">{tanz.etikett}</p>
+          <h2 id="tanz-titel">{tanz.titel}</h2>
+        </div>
+        <div>
+          <p class="lead">{tanz.text}</p>
+          <p><a class="knopf" href={pfad('/tanz/')}>{tanz.knopf}</a></p>
+        </div>
+        <div class="takt takt--klein" aria-hidden="true"><span class="takt__bogen takt__bogen--1"></span><span class="takt__bogen takt__bogen--2"></span><span class="takt__bogen takt__bogen--3"></span></div>
+      </div>
+    </section>
+  )}
 
   <section class="anfang" aria-labelledby="anfang-titel">
     <div class="innen anfang__raster">

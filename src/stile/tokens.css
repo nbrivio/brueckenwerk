@@ -11,6 +11,8 @@
   --bw-iris: #ded0ef;
   --bw-sonne: #ffc94d;
   --bw-tonrot: #a53c29;
+  /* Takt: kräftiges Lila aus Iris, nur für das Tanzangebot. Trägt Muschel und Sonne. */
+  --bw-takt: #55308f;
   /* Gedämpfter Text auf Tiefwasser. */
   --bw-nebel: #8fa3a6;
 
