@@ -339,3 +339,49 @@ html:not(.mit-skript) .neu .reiter { display: none; }
   .neu .takt { justify-self: start; max-width: 16rem; }
   .neu .takt--klein { max-width: 9rem; }
 }
+
+/* Fehlerseite: drei Bögen sind umgekippt und lassen sich antippen, bis sie als Regenbogen ineinander stehen.
+   Alle Masse hängen an der Breite der Bühne (cqi), darum passt das Bild auf jeder Breite. Ohne Skript stehen sie. */
+.neu .irrweg { overflow: clip; padding-block: clamp(1rem, 3vw, 3rem) var(--n-raum); }
+.neu .irrweg__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: min(calc(100svh - 10rem), 40rem); }
+.neu .irrweg__text { align-self: center; padding-bottom: clamp(2rem, 5vw, 4rem); }
+.neu .irrweg h1 { font-size: clamp(2.9rem, 1rem + 4.4vw, 5.4rem); line-height: 0.94; letter-spacing: -0.055em; font-weight: 520; max-width: 12ch; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.neu .irrweg__hinweis { min-height: 3.2em; margin-top: 1.25rem; font-weight: 600; }
+html:not(.mit-skript) .neu .irrweg__hinweis { visibility: hidden; }
+.neu .irrweg .knopf { margin-top: 0.75rem; }
+.neu .irrweg__buehne { container-type: inline-size; width: min(100%, 28rem); justify-self: center; }
+.neu .irrweg__stapel { position: relative; height: 72cqi; }
+.neu .irrweg__bogen {
+  --x: 0cqi; --y: 0cqi; --r: 0deg;
+  position: absolute; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  translate: var(--x) var(--y); rotate: var(--r);
+  transition: translate 0.8s cubic-bezier(0.34, 1.45, 0.5, 1), rotate 0.8s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+.neu .irrweg__bogen span { display: block; width: 100%; height: 100%; border-radius: var(--n-bogen); transform-origin: 50% 100%; }
+.neu .irrweg__bogen:focus-visible { outline: 3px solid var(--bw-tonrot); outline-offset: 6px; border-radius: var(--n-bogen); }
+.neu .irrweg__bogen:disabled { cursor: default; pointer-events: none; }
+/* Gleicher Mittelpunkt für alle drei: Höhe = 12cqi Sockel + halbe Breite. */
+.neu .irrweg__bogen--gross { z-index: 1; left: 5cqi; width: 90cqi; height: 57cqi; }
+.neu .irrweg__bogen--mittel { z-index: 2; left: 19cqi; width: 62cqi; height: 43cqi; }
+.neu .irrweg__bogen--klein { z-index: 3; left: 33cqi; width: 34cqi; height: 29cqi; }
+.neu .irrweg__bogen--gross span { background: var(--n-tief); }
+.neu .irrweg__bogen--mittel span { background: var(--n-iris); }
+.neu .irrweg__bogen--klein span { background: var(--n-sonne); }
+/* Umgekippt: der grosse lehnt schief, der mittlere liegt auf der Seite, der kleine steht kopf. */
+.mit-skript .neu .irrweg__bogen--gross:not(.sitzt) { --x: -3cqi; --y: -1cqi; --r: -8deg; }
+.mit-skript .neu .irrweg__bogen--mittel:not(.sitzt) { --x: 26cqi; --y: -10cqi; --r: 90deg; }
+.mit-skript .neu .irrweg__bogen--klein:not(.sitzt) { --x: -21cqi; --y: -38cqi; --r: 168deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .mit-skript .neu .irrweg__bogen:not(.sitzt) span { animation: n-wackeln 1.6s ease-in-out infinite alternate; }
+  .mit-skript .neu .irrweg__bogen--mittel:not(.sitzt) span { animation-duration: 1.9s; animation-delay: -0.6s; }
+  .mit-skript .neu .irrweg__bogen--klein:not(.sitzt) span { animation-duration: 1.3s; animation-delay: -0.3s; }
+  @media (hover: hover) { .neu .irrweg__bogen:not(.sitzt):hover span { animation-duration: 0.35s; } }
+  .neu .irrweg__stapel.steht { animation: n-hupfen 0.7s cubic-bezier(0.34, 1.45, 0.5, 1) 0.6s; }
+}
+@media (prefers-reduced-motion: reduce) { .neu .irrweg__bogen { transition: none; } }
+@keyframes n-wackeln { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes n-hupfen { 40% { translate: 0 -6cqi; scale: 1.03 0.98; } 70% { translate: 0 0; scale: 0.98 1.02; } }
+@media (max-width: 56rem) {
+  .neu .irrweg__raster { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .neu .irrweg__buehne { width: min(100%, 26rem); }
+}

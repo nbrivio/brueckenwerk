@@ -1,14 +1,68 @@
 ---
 import Seite from '../layouts/Seite.astro';
 import { pfad } from '../inhalt/pfad.js';
+
+// Drei Bögen sind umgekippt. Wer sie antippt, stellt sie wieder auf, bis sie als Regenbogen ineinander stehen.
+// Ohne Skript stehen sie von Anfang an.
+const boegen = [
+  ['gross', 'Grossen Bogen aufstellen'],
+  ['mittel', 'Mittleren Bogen aufstellen'],
+  ['klein', 'Kleinen Bogen aufstellen'],
+];
 ---
 
-<Seite intern titel="Seite nicht gefunden" beschreibung="Diese Adresse gibt es nicht." ton="iris">
-  <section class="flaeche auf-iris" aria-labelledby="leer-titel">
-    <div class="innen blatt">
-    <h1 id="leer-titel">Diese Seite gibt es nicht</h1>
-    <p>Vielleicht ist sie umgezogen.</p>
-    <p><a class="knopf" href={pfad('/')}>Zur Startseite</a></p>
+<Seite intern titel="Seite nicht gefunden" beschreibung="Diese Adresse gibt es nicht." ton="muschel">
+  <section class="irrweg" aria-labelledby="leer-titel">
+    <div class="innen irrweg__raster">
+      <div class="irrweg__text">
+        <h1 id="leer-titel">Hier ist etwas aus dem Lot</h1>
+        <p class="lead">Diese Seite gibt es nicht. Und die Bögen sind dabei gleich mit umgekippt.</p>
+        <p class="irrweg__hinweis" aria-live="polite">Tippen Sie die Bögen an. Jeder findet seinen Platz.</p>
+        <p><a class="knopf" href={pfad('/')}>Zur Startseite</a></p>
+      </div>
+      <div class="irrweg__buehne">
+        <div class="irrweg__stapel">
+          {boegen.map(([groesse, text]) => (
+            <button class:list={['irrweg__bogen', `irrweg__bogen--${groesse}`]} type="button" aria-label={text} disabled><span></span></button>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </Seite>
+
+<script>
+  // Jeder Bogen springt beim Antippen an seinen Platz. Stehen alle drei, hüpft der Stapel einmal vor Freude.
+  // Danach lassen sie sich wieder umwerfen, für alle, die es nochmals machen wollen.
+  const stapel = document.querySelector<HTMLElement>('.irrweg__stapel');
+  const hinweis = document.querySelector<HTMLElement>('.irrweg__hinweis');
+  const boegen = [...document.querySelectorAll<HTMLButtonElement>('.irrweg__bogen')];
+  if (stapel && hinweis && boegen.length) {
+    const titel = boegen.map((b) => b.getAttribute('aria-label') ?? '');
+    const noch = ['Steht wieder. Mit etwas Hilfe findet alles seinen Platz.', 'Noch einer.', 'Noch zwei.', hinweis.textContent ?? ''];
+    const zeige = () => {
+      const offen = boegen.filter((b) => !b.classList.contains('sitzt')).length;
+      hinweis.textContent = noch[offen];
+      stapel.classList.toggle('steht', offen === 0);
+      boegen.forEach((b, i) => {
+        b.disabled = offen > 0 && b.classList.contains('sitzt');
+        b.setAttribute('aria-label', offen === 0 ? 'Bögen nochmals umwerfen' : titel[i]);
+      });
+    };
+    boegen.forEach((bogen) => {
+      bogen.addEventListener('click', () => {
+        if (stapel.classList.contains('steht')) {
+          boegen.forEach((b) => b.classList.remove('sitzt'));
+          zeige();
+          boegen[0].focus();
+          return;
+        }
+        bogen.classList.add('sitzt');
+        zeige();
+        // Der Fokus geht zum nächsten Bogen, der noch liegt, damit es auch mit der Tastatur flüssig geht.
+        if (bogen.disabled) boegen.find((b) => !b.disabled)?.focus();
+      });
+    });
+    zeige();
+  }
+</script>
