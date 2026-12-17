@@ -6,9 +6,12 @@ stand: 2026-12-17
 freigegeben: true
 ---
 
-## Inhaberin
+## Handelsregister
 
-Brückenwerk Kinder & Jugend ist das Einzelunternehmen von Luana Keiser. Sie ist für den Inhalt dieser Website verantwortlich.
+Brückenwerk Kinder & Jugend Keiser, Einzelunternehmen von Luana Keiser mit Sitz in Bremgarten AG. Sie ist für den Inhalt dieser Website verantwortlich.
+
+Eingetragen im Handelsregister des Kantons Aargau seit 24. November 2025.<br />
+Unternehmens-Identifikationsnummer (UID): CHE-203.585.911
 
 ## Mehrwertsteuer
 
