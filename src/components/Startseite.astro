@@ -37,7 +37,11 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
         </p>
         <p class="sprachfrage"><a href={pfad(w.sprachfrage.ziel)} lang={w.sprachfrage.lang} hreflang={`${w.sprachfrage.lang}-CH`}>{w.sprachfrage.text}</a></p>
       </div>
-      {boden.quelle && (<Image class="bogen auftakt__bild" src={boden.quelle} alt={boden.alt} widths={[420, 640, 900, 1200]} sizes="(min-width: 56rem) 30rem, 90vw" loading="eager" fetchpriority="high" />)}
+      <div class="auftakt__buehne">
+        <span class="auftakt__sonne" aria-hidden="true"></span>
+        <span class="auftakt__iris" aria-hidden="true"></span>
+        {boden.quelle && (<Image class="bogen auftakt__bild" src={boden.quelle} alt={boden.alt} widths={[420, 640, 900, 1200]} sizes="(min-width: 56rem) 34rem, 90vw" loading="eager" fetchpriority="high" />)}
+      </div>
     </div>
   </section>
 

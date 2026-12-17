@@ -109,22 +109,42 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
   background: inherit; border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none;
 }
 
-/* Auftakt */
-.neu .auftakt { padding-block: clamp(0.75rem, 2.5vw, 2.25rem) var(--n-raum); }
-.neu .auftakt__raster { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
-.neu .auftakt h1 { font-size: clamp(2.7rem, 1.1rem + 4.1vw, 5.4rem); line-height: 0.98; letter-spacing: -0.05em; font-weight: 480; max-width: 15ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
-.neu .tippen { display: block; min-height: 1lh; white-space: nowrap; font-weight: 300; color: var(--n-seegruen); }
-.neu .tippen__marke { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.04em; border-radius: 2px; background: var(--n-sonne); }
+/* Auftakt: plakativ wie ein Plakat. Der Leitsatz gross, rechts eine Brücke aus zwei Bögen,
+   die auf dem Wasser der Fragenpaare steht: ein grosser in Sonne mit Luana darin, ein kleiner in Iris.
+   Beim Laden steigen die Bögen einmal aus dem Wasser auf, bei reduzierter Bewegung stehen sie einfach da. */
+.neu .auftakt { padding-block: clamp(0.75rem, 2.5vw, 2.25rem) 0; overflow: clip; }
+.neu .auftakt__raster { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr); gap: clamp(2rem, 4vw, 4rem); align-items: stretch; min-height: min(calc(100svh - 6rem), 52rem); }
+.neu .auftakt__text { display: flex; flex-direction: column; justify-content: center; padding-bottom: calc(var(--n-raum) * 0.5 + var(--n-woelbung)); position: relative; z-index: 1; }
+.neu .auftakt h1 { font-size: clamp(2.9rem, 1rem + 4.4vw, 5.4rem); line-height: 0.94; letter-spacing: -0.055em; font-weight: 520; max-width: 16ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.neu .tippen { display: block; min-height: 1lh; margin-top: 0.14em; white-space: nowrap; }
+.neu .tippen__text { padding: 0 0.1em; margin-left: -0.03em; border-radius: 0.12em; background: var(--n-sonne); color: var(--n-tief); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.neu .tippen__text:empty { padding: 0; }
+.neu .tippen__marke { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.08em; vertical-align: -0.04em; border-radius: 2px; background: var(--n-tief); }
 @media (prefers-reduced-motion: no-preference) {
   .neu .tippen__marke { animation: n-blinken 1.05s steps(1) infinite; }
 }
 @keyframes n-blinken { 50% { opacity: 0; } }
+.neu .tippen--fertig .tippen__marke { visibility: hidden; }
 .neu .knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
 .neu .sprachfrage { margin-top: 1.25rem; }
 .neu .sprachfrage a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.45rem 1.15rem 0.45rem 0.55rem; border-radius: 999px; background: var(--n-iris); color: var(--n-tief); font-weight: 600; text-decoration: none; transition: transform 0.25s var(--n-weich); }
 .neu .sprachfrage a::before { content: ''; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--n-muschel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142e33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h10v7H9l-3 3v-3H4z'/%3E%3Cpath d='M14 9h6v7h-2v3l-3-3h-3v-2'/%3E%3C/svg%3E") center / 1.05rem no-repeat; }
 @media (hover: hover) { .neu .sprachfrage a:hover { transform: translateY(-2px); } }
-.neu .auftakt__bild { aspect-ratio: 4 / 5.4; max-width: 30rem; justify-self: end; }
+
+/* Die Bühne rechts: Bögen stehen unten auf, reichen über den rechten Rand hinaus. */
+.neu .auftakt__buehne { position: relative; min-height: 32rem; }
+.neu .auftakt__sonne, .neu .auftakt__iris, .neu .auftakt__bild { position: absolute; bottom: 0; border-radius: var(--n-bogen); }
+/* Das Wasser der Fragenpaare liegt vor den Bögen: sie stehen darin. */
+.neu .fragen { z-index: 2; }
+.neu .auftakt__sonne { z-index: 1; left: 0; right: 0; top: clamp(0.5rem, 3vw, 2.5rem); background: var(--n-sonne); }
+.neu .auftakt__iris { left: -24%; width: 40%; height: 46%; background: var(--n-iris); }
+.neu .auftakt .auftakt__bild { --rahmen: clamp(1.25rem, 3vw, 2.75rem); z-index: 1; left: var(--rahmen); top: calc(clamp(0.5rem, 3vw, 2.5rem) + var(--rahmen)); width: calc(100% - 2 * var(--rahmen)); height: calc(100% - clamp(0.5rem, 3vw, 2.5rem) - var(--rahmen)); max-width: none; object-fit: cover; object-position: 50% 35%; }
+@media (prefers-reduced-motion: no-preference) {
+  .neu .auftakt__sonne, .neu .auftakt__iris, .neu .auftakt .auftakt__bild { animation: n-aufsteigen 1.3s var(--n-weich) backwards; }
+  .neu .auftakt__iris { animation-delay: 0.25s; }
+  .neu .auftakt .auftakt__bild { animation-delay: 0.12s; }
+}
+@keyframes n-aufsteigen { from { transform: translateY(105%); } }
 
 /* Eine Frage, zwei Antworten */
 .neu .fragen { background: var(--n-tief); color: var(--n-muschel); padding-bottom: var(--n-raum); }
@@ -199,7 +219,12 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 @media (max-width: 56rem) {
   .neu :is(.auftakt__raster, .haltung__raster, .person__raster, .anfang__raster) { grid-template-columns: minmax(0, 1fr); }
   .neu .tippen { white-space: normal; }
-  .neu .auftakt__bild { justify-self: stretch; max-width: none; aspect-ratio: 4 / 4.6; }
+  .neu .auftakt__raster { min-height: 0; gap: 0; }
+  .neu .auftakt__text { padding-bottom: clamp(2.5rem, 8vw, 4rem); }
+  .neu .auftakt__buehne { min-height: 0; aspect-ratio: 4 / 4.4; margin-inline: calc(-1 * var(--rand)); }
+  .neu .auftakt__sonne { left: 14%; right: 4%; top: 0; }
+  .neu .auftakt__iris { left: -6%; width: 26%; height: 38%; }
+  .neu .auftakt .auftakt__bild { --rahmen: 1.1rem; left: calc(14% + var(--rahmen)); top: var(--rahmen); width: calc(82% - 2 * var(--rahmen)); height: calc(100% - var(--rahmen)); }
   .neu .fragen__paar { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .neu .insel { padding: 30vw 1.75rem 2.5rem; }
   .neu .reiter { display: flex; width: 100%; }
