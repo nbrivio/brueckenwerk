@@ -36,7 +36,7 @@
 
   /* Ein Rand und eine Breite für alles: Kopf, Titel, Text und Fuss teilen dieselbe Kante. */
   --rand: clamp(1.25rem, 5vw, 4.5rem);
-  --breite: 68rem;
+  --breite: 74rem;
   --zeile: 36rem;
 
   /* Der Bogen: oben rund, unten gerade. */

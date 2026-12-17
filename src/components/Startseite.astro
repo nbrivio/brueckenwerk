@@ -203,6 +203,8 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
       feld.textContent = zeilen[z].slice(0, i);
       window.setTimeout(takt, warte);
     };
-    window.setTimeout(takt, 1100);
+    // Zeichnet sich der Rahmen, beginnt das Tippen erst danach: eins nach dem anderen.
+    const rahmenZeichnet = !!document.querySelector('.auftakt__sonne--zeichnet');
+    window.setTimeout(takt, rahmenZeichnet ? 2700 : 1100);
   }
 </script>

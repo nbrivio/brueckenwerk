@@ -113,19 +113,17 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
    die auf dem Wasser der Fragenpaare steht: ein grosser in Sonne mit Luana darin, ein kleiner in Iris.
    Beim Laden steigen die Bögen einmal aus dem Wasser auf, bei reduzierter Bewegung stehen sie einfach da. */
 .neu .auftakt { padding-block: clamp(0.75rem, 2.5vw, 2.25rem) 0; overflow: clip; }
-.neu .auftakt__raster { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: clamp(2rem, 4vw, 4rem); align-items: stretch; min-height: min(calc(100svh - 6rem), 52rem); }
-.neu .auftakt__text { display: flex; flex-direction: column; justify-content: center; padding-bottom: calc(var(--n-raum) * 0.5 + var(--n-woelbung)); position: relative; z-index: 1; }
-.neu .auftakt h1 { font-size: clamp(2.9rem, 1rem + 4.4vw, 5.4rem); line-height: 0.94; letter-spacing: -0.055em; font-weight: 520; max-width: 16ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
-.neu .tippen { display: block; min-height: 1lh; margin-top: 0.14em; white-space: nowrap; }
-.neu .tippen__text { padding: 0 0.1em; margin-left: -0.03em; border-radius: 0.12em; background: var(--n-sonne); color: var(--n-tief); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.neu .tippen__text:empty { padding: 0; }
-.neu .tippen__marke { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.08em; vertical-align: -0.04em; border-radius: 2px; background: var(--n-tief); }
+.neu .auftakt__raster { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(3rem, 7vw, 8rem); align-items: stretch; min-height: min(calc(100svh - 6rem), 52rem); }
+.neu .auftakt__text { display: flex; flex-direction: column; justify-content: center; padding-left: clamp(0rem, 5vw - 1.5rem, 5rem); padding-bottom: calc(var(--n-raum) * 0.5 + var(--n-woelbung)); position: relative; z-index: 1; }
+.neu .auftakt h1 { font-size: clamp(2.6rem, 1.3rem + 3vw, 4.5rem); line-height: 1.02; letter-spacing: -0.045em; font-weight: 480; max-width: 16ch; margin-bottom: clamp(2rem, 3.5vw, 2.75rem); }
+.neu .tippen { display: block; min-height: 1lh; white-space: nowrap; font-weight: 300; color: var(--n-seegruen); }
+.neu .tippen__marke { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.04em; border-radius: 2px; background: var(--n-sonne); }
 @media (prefers-reduced-motion: no-preference) {
   .neu .tippen__marke { animation: n-blinken 1.05s steps(1) infinite; }
 }
 @keyframes n-blinken { 50% { opacity: 0; } }
 .neu .tippen--fertig .tippen__marke { visibility: hidden; }
-.neu .knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
+.neu .knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2.25rem, 3.5vw, 3rem); }
 /* Neben dem Knopf nur noch ein leiser Link zur anderen Sprache: ein Zeichen in Iris, darunter eine Linie. */
 .neu .sprachfrage { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; color: var(--n-tief); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; }
 .neu .sprachfrage::before { content: ''; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--n-iris) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142e33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h10v7H9l-3 3v-3H4z'/%3E%3Cpath d='M14 9h6v7h-2v3l-3-3h-3v-2'/%3E%3C/svg%3E") center / 1.1rem no-repeat; }
@@ -226,7 +224,7 @@ html:not(.mit-skript) .neu .reiter { display: none; }
   .neu :is(.auftakt__raster, .haltung__raster, .person__raster, .anfang__raster) { grid-template-columns: minmax(0, 1fr); }
   .neu .tippen { white-space: normal; }
   .neu .auftakt__raster { min-height: 0; gap: 0; }
-  .neu .auftakt__text { padding-bottom: clamp(2.5rem, 8vw, 4rem); }
+  .neu .auftakt__text { padding-left: 0; padding-bottom: clamp(2.5rem, 8vw, 4rem); }
   .neu .auftakt__buehne { min-height: 0; aspect-ratio: 4 / 4.4; margin-inline: calc(-1 * var(--rand)); }
   .neu .auftakt__sonne { left: 14%; right: 4%; top: 0; }
   .neu .auftakt__iris { left: -6%; width: 26%; height: 38%; }
