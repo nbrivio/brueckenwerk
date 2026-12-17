@@ -1,5 +1,8 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import Anbieterin from '../components/Anbieterin.astro';
 ---
 
-<Unterseite id="impressum" bogen="iris" abschluss={false} />
+<Unterseite id="impressum" bogen="iris" abschluss={false}>
+  <Anbieterin slot="vor" titel="Anbieterin" />
+</Unterseite>
