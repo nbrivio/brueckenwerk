@@ -252,7 +252,7 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 .neu .text { max-width: 42rem; }
 .neu .text h2, .neu .u-blatt section > h2:not(.verborgen) { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); line-height: 1.05; letter-spacing: -0.04em; margin: 0 0 1rem; }
 .neu .text h2:not(:first-child) { margin-top: clamp(2.5rem, 5vw, 3.75rem); }
-.neu .text p, .neu .text li { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.65; }
+.neu .text p, .neu .text li, .neu .text address { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.65; }
 .neu .text p + p { margin-top: 1rem; }
 .neu .text ul { padding-left: 1.2rem; margin-top: 1rem; }
 .neu .text a, .neu .ziel { text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }

@@ -2,12 +2,13 @@
 seitentitel: Impressum
 beschreibung: Anbieterin von Brückenwerk Kinder & Jugend und verantwortlich für diese Website.
 titel: Impressum
+stand: 2026-12-17
 freigegeben: true
 ---
 
-## Verantwortlich
+## Inhaberin
 
-Luana Keiser, Sozialpädagogin, Brückenwerk Kinder & Jugend. Adresse und Kontakt stehen am Fuss dieser Seite.
+Brückenwerk Kinder & Jugend ist das Einzelunternehmen von Luana Keiser. Sie ist für den Inhalt dieser Website verantwortlich.
 
 ## Mehrwertsteuer
 
@@ -15,4 +16,12 @@ Nicht mehrwertsteuerpflichtig.
 
 ## Inhalte
 
-Die Texte dieser Website ersetzen kein persönliches Gespräch. Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.
+Die Texte dieser Website ersetzen kein persönliches Gespräch. Ich prüfe sie sorgfältig, kann aber nicht garantieren, dass sie in jedem Fall vollständig und aktuell sind.
+
+## Verweise
+
+Diese Website verweist auf Seiten anderer Anbieter. Für deren Inhalte sind allein deren Betreiber verantwortlich.
+
+## Rechte an Texten und Bildern
+
+Texte, Fotos und das Logo gehören Brückenwerk Kinder & Jugend. Wer sie verwenden möchte, fragt vorher.

@@ -3,13 +3,13 @@
 |---|---|---|---|
 | 2 | Repository: Name und Konto? | `nbrivio/brueckenwerk`, öffentlich, wie bei den Vorgängern. Die Testadresse ist darauf voreingestellt | Nicolas |
 | 9 | Fotos: Liegt für jedes Bild mit Luana eine Freigabe vor? Zeigen Raumfotos je Kinder oder Dritte? | Nur Bilder ohne Kinder und ohne erkennbare Dritte | Luana |
-| 11 | Impressum und Datenschutz sind Entwürfe und nicht rechtlich geprüft. | Nach Entscheid 3 fertig schreiben, gegenlesen lassen, dann freigeben | Nicolas |
+| 11 | Impressum und Datenschutz sind fertig geschrieben (17. Dez. 26, Entscheid 62), aber nicht rechtlich geprüft. Mit Luana zu bestätigen: Einzelunternehmen ohne Handelsregistereintrag, nicht mehrwertsteuerpflichtig, Aufbewahrung der Angaben aus einer Begleitung, keine weiteren Auftragsbearbeiter (etwa Buchhaltung oder Terminprogramm) | Vor dem Domainwechsel mit Luana durchgehen. Wechselt die Mailadresse (16) oder kommt ein Formular (31), den Abschnitt in der Datenschutzerklärung anpassen | Luana, Nicolas |
 | 13 | Art des Angebots in den strukturierten Daten ist `ProfessionalService` mit Luana als Person. | So lassen, bis das Angebot bestätigt ist. Preise kommen erst hinein, wenn sie freigegeben sind | Nicolas |
 | 14 | Wer ändert später Inhalte: Nicolas per Push, oder soll Luana selbst können? | Nicolas per Push, wie bei den Vorgängern. Die Inhaltsdateien sind dafür einfach gehalten | Luana, Nicolas |
 | 15 | Kontaktangaben in `inhalt/betrieb.json` stammen von der bisherigen Seite. | Mit Luana bestätigen: Adresse, Telefon, Zeiten | Luana |
 | 16 | Die Mailadresse liegt bei Hotmail. | Eine Adresse auf der eigenen Domain einrichten. Bei einer Domain mit Umlaut vorher prüfen, ob der Anbieter Mail darauf zuverlässig zustellt, sonst eine zweite Domain ohne Umlaut (`brueckenwerk-kiju.ch` oder ähnlich) nur für Mail | Luana, Nicolas |
 | 17 | Räume mieten: Die neue Seite übernimmt das Angebot aus dem Titel der bisherigen in einem kurzen Abschnitt. | Mit Luana bestätigen und Bedingungen ergänzen | Luana |
-| 18 | Gibt es WhatsApp, Threema und eine Online-Terminbuchung wirklich? Die bisherige Datenschutzerklärung nennt sie. | Die neue Erklärung nennt nur, was es gibt. Threema wäre für diese Zielgruppe der passendere Weg als WhatsApp | Luana |
+| 18 | Gibt es WhatsApp, Threema und eine Online-Terminbuchung wirklich? Die bisherige Datenschutzerklärung nennt sie. | Die neue Erklärung nennt nur Telefon und E-Mail. Kommt ein Weg dazu, gehört er in die Erklärung. Threema wäre für diese Zielgruppe der passendere Weg als WhatsApp | Luana |
 | 20 | Arbeitsfelder: Die bisherige Seite nennt Beratungsstellen und Menschen mit Beeinträchtigung, die Mastergrundlage nur Kinder und Jugendliche. | Auf das eingrenzen, was Luana heute anbietet | Luana |
 | 21 | Ausbildung und Berufserfahrung fehlen auf «Über mich». | Abschluss, Schule und Jahre nennen. Das ist für Eltern und Zuweisende der wichtigste Vertrauensbeleg und fehlt auch in den strukturierten Daten | Luana |
 | 22 | Zugang zum Raum im ersten Untergeschoss: Stufen, Lift, Klingel? | Ein Satz und ein Foto des Eingangs | Luana |
