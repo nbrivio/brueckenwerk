@@ -1,0 +1,21 @@
+---
+// Anbieterin mit Adresse und Kontakt für Impressum und Datenschutz, aus inhalt/betrieb.json.
+// So stehen dort dieselben Angaben wie im Fuss, ohne zweite Fassung im Text.
+import { betrieb, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
+
+const { titel = 'Verantwortlich' } = Astro.props;
+---
+
+<div class="text">
+  <h2>{titel}</h2>
+  <address>
+    {betrieb.name}<br />
+    {betrieb.person}, {betrieb.beruf}<br />
+    {[betrieb.strasse, betrieb.zusatz].filter(Boolean).join(', ')}<br />
+    {betrieb.plz} {betrieb.ort}, Schweiz
+  </address>
+  <p>
+    {telefonZiel && (<>Telefon <a href={telefonZiel}>{telefonAnzeige}</a><br /></>)}
+    {betrieb.email && (<>E-Mail <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a></>)}
+  </p>
+</div>
