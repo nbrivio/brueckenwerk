@@ -21,6 +21,8 @@ const gegenstueck = fassungen(hier);
 const andereSprache = { ...w.andereSprache, ziel: gegenstueck?.[w.andereSprache.lang] ?? pfad(sprache === 'de' ? '/it/' : '/') };
 const start = pfad(sprache === 'de' ? '/' : '/it/');
 const luana = bild('portraet-fenster');
+// Auf der deutschen Startseite tanzt neben dem Menüknopf eine kleine Figur: der kürzeste Weg zum Tanzangebot.
+const tanzknopf = sprache === 'de' && hier === pfad('/');
 ---
 
 <header class:list={['leiste', `auf-${ton}`]}>
@@ -39,6 +41,22 @@ const luana = bild('portraet-fenster');
     </nav>
   </noscript>
 </header>
+
+{tanzknopf && (
+  <nav aria-label="Tanzangebot"><a class="tanzknopf" href={pfad('/tanz/')}>
+    <span class="verborgen">Tanzen an Schulen</span>
+    <svg class="tanzfigur" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <g class="tanzfigur__koerper">
+        <circle class="tanzfigur__kopf" cx="12" cy="4.6" r="2.3" />
+        <path class="tanzfigur__rumpf" d="M12 8.6v5.6" />
+        <path class="tanzfigur__arm tanzfigur__arm--l" d="M12 9.6 7.4 6.4" />
+        <path class="tanzfigur__arm tanzfigur__arm--r" d="M12 9.6l4.8 2.6" />
+        <path class="tanzfigur__bein tanzfigur__bein--l" d="M12 14.2 8.6 19.6" />
+        <path class="tanzfigur__bein tanzfigur__bein--r" d="M12 14.2l3.8 3.4 -0.6 2.6" />
+      </g>
+    </svg>
+  </a></nav>
+)}
 
 <button class="rundknopf" type="button" data-menue-auf aria-haspopup="dialog" aria-controls="vorhang">
   <span class="verborgen">{w.menueAuf}</span><span class="rundknopf__strich"></span><span class="rundknopf__strich"></span>
