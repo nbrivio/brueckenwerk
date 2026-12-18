@@ -65,31 +65,52 @@ html.knopf-klein .tanzknopf { scale: 0.84; }
 .tanzfigur__koerper { transform-origin: 12px 20px; }
 .tanzfigur__arm { transform-origin: 12px 9.6px; }
 .tanzfigur__bein { transform-origin: 12px 14.2px; }
+/* Zwei Moves im Wechsel: zuerst schwingen die Arme hin und her, dann gehen beide hoch, die Figur springt
+   und schwingt die Hüfte. Beim Laden zwei Durchgänge (vier Sekunden), beim Zeigen ohne Ende. */
 @media (prefers-reduced-motion: no-preference) {
-  .tanzfigur__koerper { animation: n-wippen 0.5s var(--n-weich) 0.8s 8 alternate both; }
-  .tanzfigur__arm--l { animation: n-arm-l 0.5s var(--n-weich) 0.8s 8 alternate both; }
-  .tanzfigur__arm--r { animation: n-arm-r 0.5s var(--n-weich) 0.8s 8 alternate both; }
-  .tanzfigur__bein--l { animation: n-bein-l 0.5s var(--n-weich) 0.8s 8 alternate both; }
-  .tanzfigur__bein--r { animation: n-bein-r 0.5s var(--n-weich) 0.8s 8 alternate both; }
+  .tanzfigur :is(.tanzfigur__koerper, .tanzfigur__arm, .tanzfigur__bein) { animation-duration: 2s; animation-timing-function: ease-in-out; animation-delay: 0.8s; animation-iteration-count: 2; animation-fill-mode: both; }
+  .tanzfigur .tanzfigur__koerper { animation-name: n-tanz-koerper; }
+  .tanzfigur .tanzfigur__arm--l { animation-name: n-tanz-arm-l; }
+  .tanzfigur .tanzfigur__arm--r { animation-name: n-tanz-arm-r; }
+  .tanzfigur .tanzfigur__bein--l { animation-name: n-tanz-bein-l; }
+  .tanzfigur .tanzfigur__bein--r { animation-name: n-tanz-bein-r; }
   @media (hover: hover) {
-    .tanzknopf:hover :is(.tanzfigur__koerper, .tanzfigur__arm, .tanzfigur__bein) { animation-delay: 0s; animation-iteration-count: infinite; }
-    .tanzknopf:hover .tanzfigur__koerper { animation-name: n-wippen2; }
-    .tanzknopf:hover .tanzfigur__arm--l { animation-name: n-arm-l2; }
-    .tanzknopf:hover .tanzfigur__arm--r { animation-name: n-arm-r2; }
-    .tanzknopf:hover .tanzfigur__bein--l { animation-name: n-bein-l2; }
-    .tanzknopf:hover .tanzfigur__bein--r { animation-name: n-bein-r2; }
+    .tanzknopf:hover .tanzfigur :is(.tanzfigur__koerper, .tanzfigur__arm, .tanzfigur__bein) { animation-delay: 0s; animation-iteration-count: infinite; }
   }
 }
-@keyframes n-wippen { to { transform: translateY(-1.4px) rotate(-6deg); } }
-@keyframes n-arm-l { to { transform: rotate(-70deg); } }
-@keyframes n-arm-r { to { transform: rotate(-95deg); } }
-@keyframes n-bein-l { to { transform: rotate(14deg); } }
-@keyframes n-bein-r { to { transform: rotate(-22deg); } }
-@keyframes n-wippen2 { to { transform: translateY(-1.4px) rotate(-6deg); } }
-@keyframes n-arm-l2 { to { transform: rotate(-70deg); } }
-@keyframes n-arm-r2 { to { transform: rotate(-95deg); } }
-@keyframes n-bein-l2 { to { transform: rotate(14deg); } }
-@keyframes n-bein-r2 { to { transform: rotate(-22deg); } }
+@keyframes n-tanz-koerper {
+  0%, 50%, 100% { transform: none; }
+  12.5%, 37.5% { transform: translateY(-1.2px) rotate(-5deg); }
+  25% { transform: translateY(-1.2px) rotate(5deg); }
+  62% { transform: translateY(-3px); }
+  70% { transform: translateY(0.4px); }
+  80% { transform: rotate(-11deg); }
+  90% { transform: rotate(11deg); }
+}
+@keyframes n-tanz-arm-l {
+  0%, 25%, 50%, 100% { transform: none; }
+  12.5%, 37.5% { transform: rotate(-70deg); }
+  58%, 92% { transform: rotate(12deg); }
+}
+@keyframes n-tanz-arm-r {
+  0%, 25%, 50%, 100% { transform: none; }
+  12.5%, 37.5% { transform: rotate(-95deg); }
+  58%, 92% { transform: rotate(-76deg); }
+}
+@keyframes n-tanz-bein-l {
+  0%, 25%, 50%, 100% { transform: none; }
+  12.5%, 37.5% { transform: rotate(14deg); }
+  62% { transform: rotate(-8deg); }
+  80% { transform: rotate(10deg); }
+  90% { transform: rotate(-6deg); }
+}
+@keyframes n-tanz-bein-r {
+  0%, 25%, 50%, 100% { transform: none; }
+  12.5%, 37.5% { transform: rotate(-22deg); }
+  62% { transform: rotate(16deg); }
+  80% { transform: rotate(6deg); }
+  90% { transform: rotate(-12deg); }
+}
 @media (max-width: 56rem) { .tanzknopf { width: 3.125rem; height: 3.125rem; right: calc(var(--rand) + 3.125rem + 0.6rem); } }
 
 /* Menü: geht als Kreis aus dem Knopf auf */
@@ -246,14 +267,15 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 /* Treffpunkte */
 .neu .treffen { padding-block: 0 var(--n-raum); }
 .neu .treffen__kopf { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
-.neu .orte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.25rem); margin: 0; padding: 0; list-style: none; }
-.neu .ort { animation: none; position: relative; display: flex; align-items: flex-end; aspect-ratio: 4 / 5.2; padding: 0 12% 12%; overflow: hidden; border-radius: var(--n-bogen); }
+/* Drei Bögen in unterschiedlicher Höhe wie bei den Buchungen: das Foto am höchsten, die Farbflächen nur so hoch wie nötig. */
+.neu .orte { --hoehe: clamp(18rem, 28vw, 26rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: clamp(1rem, 2.5vw, 2.25rem); margin: 0; padding: 0; list-style: none; }
+.neu .ort { animation: none; position: relative; display: flex; align-items: flex-end; width: 100%; height: var(--hoehe); aspect-ratio: auto; padding: 0 12% 11%; overflow: hidden; border-radius: var(--n-bogen); }
 .neu .ort p { position: relative; z-index: 1; max-width: 10ch; font-family: var(--bw-font-titel); font-weight: 450; font-size: var(--n-fs-h3); line-height: 1.1; letter-spacing: -0.03em; }
 .neu .ort--bild { color: #fff; }
 .neu .ort--bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .neu .ort--bild::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 28 31 / 0.8), rgb(10 28 31 / 0) 60%); }
-.neu .ort--sonne { background: var(--n-sonne); }
-.neu .ort--iris { background: var(--n-iris); }
+.neu .ort--sonne { height: calc(var(--hoehe) * 0.66); background: var(--n-sonne); }
+.neu .ort--iris { height: calc(var(--hoehe) * 0.8); background: var(--n-iris); }
 .neu .treffen__weiter { margin-top: 1.5rem; }
 
 /* Der erste Schritt */
@@ -280,7 +302,7 @@ html:not(.mit-skript) .neu .reiter { display: none; }
   .neu .reiter label { flex: 1; padding-inline: 0.5rem; }
   .neu .fragen__kopf { margin-bottom: 3rem; }
   .neu .orte { grid-template-columns: minmax(0, 1fr); width: min(100%, 24rem); margin-inline: auto; }
-  .neu .ort { aspect-ratio: 4 / 4.2; }
+  .neu .orte { --hoehe: clamp(16rem, 76vw, 20rem); }
 }
 
 /* ---------- Unterseiten ---------- */
