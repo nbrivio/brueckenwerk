@@ -19,7 +19,8 @@ const arten = {
   '.woff2': 'font/woff2',
 };
 
-export const unterpfad = (process.env.SITE_PFAD ?? '/').replace(/\/$/, '');
+// Auf der richtigen Adresse gibt es keinen Unterpfad, gleich wie in astro.config.mjs.
+export const unterpfad = process.env.SITE_STUFE === 'live' ? '' : (process.env.SITE_PFAD ?? '/').replace(/\/$/, '');
 
 export async function starteServer(ordner = 'dist') {
   const wurzel = resolve(ordner);

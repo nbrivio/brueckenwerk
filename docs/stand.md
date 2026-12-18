@@ -17,7 +17,7 @@ Stand: 30. Nov. 26
 2. Fotos von Luana und vom Raum nach `src/assets/bilder/` (Namen in `src/assets/bilder/LIESMICH.md`).
 3. Logo-Dateien aus dem Markenpaket einsetzen, Favicon und Vorschaubild daraus rechnen.
 4. Texte mit Luana am lebenden Objekt durchgehen, dann `freigegeben` setzen.
-5. Zugang zu Hostpoint: Domain umhängen (Ablauf wie bei Apérozauber, `docs/umstellung.md` folgt).
+5. Zugang zu Hostpoint: Domain umhängen, Schritt für Schritt in `docs/umstellung.md`. Entwürfe werden auf der richtigen Adresse zurückgehalten, der Umzug wartet also nicht auf jede Freigabe.
 
 ## Wo was liegt
 

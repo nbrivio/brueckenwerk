@@ -1,10 +1,11 @@
 import { defineConfig } from 'astro/config';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, statSync } from 'node:fs';
+import { copyFileSync, rmSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import { projekt } from './projekt.mjs';
 import { weiterleitungen } from './src/inhalt/weiterleitungen.js';
+import { zurueckgehalten } from './src/inhalt/freigabe.js';
 
 // Adresse, Unterpfad und Stufe kommen aus der Umgebung, damit dieselbe Quelle auf der Testadresse
 // und später auf der richtigen Adresse läuft.
@@ -12,8 +13,10 @@ const stufe = process.env.SITE_STUFE || 'test';
 if (stufe === 'live' && !projekt.hauptadresse) {
   throw new Error('Für «live» fehlt die Hauptadresse in projekt.mjs.');
 }
-const site = process.env.SITE_ADRESSE || (stufe === 'live' ? projekt.hauptadresse : projekt.testadresse);
-const base = process.env.SITE_PFAD || '/';
+// Auf der richtigen Adresse gelten immer die Hauptadresse aus projekt.mjs und kein Unterpfad.
+// So reicht für den Umzug eine einzige Variable: SITE_STUFE = live.
+const site = stufe === 'live' ? projekt.hauptadresse : process.env.SITE_ADRESSE || projekt.testadresse;
+const base = stufe === 'live' ? '/' : process.env.SITE_PFAD || '/';
 
 // Letzte inhaltliche Änderung je Seite, aus der Versionsgeschichte der Dateien, aus denen sie entsteht.
 // So steht in der Sitemap ein ehrliches Datum und nicht der Tag des täglichen Neubaus.
@@ -43,10 +46,20 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   integrations: [
     sitemap({
-      // Interne Arbeitsseiten gehören nicht in die Sitemap.
-      filter: (seite) => !seite.includes('/grundlagen/'),
+      // Interne Arbeitsseiten und zurückgehaltene Entwürfe gehören nicht in die Sitemap.
+      filter: (seite) => !seite.includes('/grundlagen/') && ![...zurueckgehalten].some((p) => new URL(seite).pathname === `${base.replace(/\/$/, '')}${p}`),
       serialize: (eintrag) => ({ ...eintrag, lastmod: geaendert(eintrag.url) }),
     }),
+    {
+      // Auf der richtigen Adresse wird ein Entwurf nicht ausgeliefert. Wer die Adresse kennt, landet auf der Fehlerseite.
+      name: 'entwuerfe-zurueckhalten',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const ordner = fileURLToPath(dir);
+          for (const p of zurueckgehalten) rmSync(`${ordner}${p.replace(/^\//, '')}`, { recursive: true, force: true });
+        },
+      },
+    },
     {
       // Wer die Sitemap der bisherigen Seite unter /sitemap.xml eingereicht hat, findet sie weiter dort.
       name: 'sitemap-alter-pfad',

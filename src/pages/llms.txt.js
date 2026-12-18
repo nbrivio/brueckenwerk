@@ -4,6 +4,7 @@ import { betrieb, franken, zeitenZeilen } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
 import { lesbar } from '../inhalt/adresse.js';
 import { start } from '../inhalt/start.js';
+import { oeffentlich } from '../inhalt/freigabe.js';
 
 export function GET({ site }) {
   const voll = (ziel) => lesbar(new URL(pfad(ziel), site).href);
@@ -26,6 +27,7 @@ export function GET({ site }) {
     `- Fahrkosten: ${franken(betrieb.preise.fahrtJeKm)} für jeden Kilometer über die ersten ${betrieb.preise.fahrtAbKm} hinaus`,
     '- Treffpunkte: im Raum in Bremgarten, unterwegs oder zu Hause',
     '',
+    ...(oeffentlich('/tanz/') ? [
     '## Tanzen an Heilpädagogischen Schulen',
     '',
     `- Hip-Hop und Bewegung für Kinder und Jugendliche an Heilpädagogischen Schulen: ${voll('/tanz/')}`,
@@ -33,14 +35,15 @@ export function GET({ site }) {
     '- Gruppe von 6 bis 20 Kindern, in der Turnhalle oder im Spiegelraum der Schule, Lehrpersonen sind dabei',
     '- Buchbar für einen Monat, drei oder sechs Monate, ein Jahr (je einmal pro Woche) oder eine Projektwoche',
     '',
+    ] : []),
     '## Zeiten',
     '',
     ...zeitenZeilen.map((z) => `- ${z.tage}: ${z.text}`),
     '',
     '## Sprachen',
     '',
-    `- Begleitung auf Deutsch und Italienisch. Italienische Seiten: ${voll('/it/')}`,
-    `- Das Wichtigste in einfacher Sprache: ${voll('/einfach/')}`,
+    `- Begleitung auf Deutsch und Italienisch.${oeffentlich('/it/') ? ` Italienische Seiten: ${voll('/it/')}` : ''}`,
+    ...(oeffentlich('/einfach/') ? [`- Das Wichtigste in einfacher Sprache: ${voll('/einfach/')}`] : []),
     '',
     '## Häufige Fragen',
     '',
@@ -48,7 +51,7 @@ export function GET({ site }) {
     '',
     '## Seiten',
     '',
-    ...projekt.seiten.map((s) => `- [${s.name}](${voll(s.pfad)}): ${s.kurz}`),
+    ...projekt.seiten.filter((s) => oeffentlich(s.pfad)).map((s) => `- [${s.name}](${voll(s.pfad)}): ${s.kurz}`),
     '',
   ];
   return new Response(zeilen.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

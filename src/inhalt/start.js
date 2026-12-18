@@ -44,6 +44,7 @@ export const start = schema.parse(roh);
 // Italienische Fassung. Luana prüft die Texte selbst.
 export const startIt = schema.parse(rohIt);
 
-if (istLive && (!start.freigegeben || !startIt.freigegeben)) {
+// Die deutsche Startseite lässt sich nicht zurückhalten. Die italienische schon, siehe freigabe.js.
+if (istLive && !start.freigegeben) {
   throw new Error('Die Texte der Startseite sind noch nicht freigegeben (inhalt/start.json).');
 }
