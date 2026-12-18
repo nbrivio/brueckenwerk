@@ -1,11 +1,9 @@
 import { getEntry, render } from 'astro:content';
-import { istLive } from './stufe.js';
 
-/** Eine Seite aus inhalt/seiten/. Auf der richtigen Adresse bricht der Bau ab, solange sie ein Entwurf ist. */
+/** Eine Seite aus inhalt/seiten/. Ob sie als Entwurf erscheint oder zurückgehalten wird, steht in freigabe.js. */
 export async function seite(id) {
   const eintrag = await getEntry('seiten', id);
   if (!eintrag) throw new Error(`inhalt/seiten/${id}.md fehlt`);
-  if (istLive && !eintrag.data.freigegeben) throw new Error(`inhalt/seiten/${id}.md ist noch nicht freigegeben`);
   const { Content } = await render(eintrag);
   return { ...eintrag.data, Content };
 }

@@ -50,8 +50,9 @@ jobs:
   trockenlauf:
     name: Trockenlauf für die richtige Adresse
     # Baut und prüft die Seite so, wie sie auf der richtigen Adresse laufen wird. Es wird nichts veröffentlicht.
-    # Einschalten mit der Variable SITE_TROCKENLAUF = ein, sobald Hauptadresse und Freigaben stehen.
-    if: vars.SITE_TROCKENLAUF == 'ein'
+    # Läuft bei jedem Push, solange die Seite noch auf der Testadresse steht. So ist jederzeit sicher, dass der Umzug klappt.
+    # Abschalten mit der Variable SITE_TROCKENLAUF = aus.
+    if: vars.SITE_STUFE != 'live' && vars.SITE_TROCKENLAUF != 'aus'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:

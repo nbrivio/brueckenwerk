@@ -6,6 +6,7 @@ import { betrieb, telefonZiel } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
 import { bild } from '../inhalt/bilder.js';
 import { fassungen, menue, woerter } from '../inhalt/sprachen.js';
+import { oeffentlich } from '../inhalt/freigabe.js';
 import { Image } from 'astro:assets';
 import logoHell from '../assets/marke/logo-quer-hell.png';
 import logoDunkel from '../assets/marke/logo-quer-dunkel.png';
@@ -15,14 +16,16 @@ const w = woerter[sprache];
 // Auf dunklen Flächen steht das Logo hell, auf hellen dunkel.
 const logo = ['tiefwasser', 'seegruen'].includes(ton) ? logoHell : logoDunkel;
 const hier = Astro.url.pathname;
-const seiten = menue[sprache].map(([titel, ziel]) => ({ titel, ziel: pfad(ziel), hier: hier === pfad(ziel) }));
+const seiten = menue[sprache].filter(([, ziel]) => oeffentlich(ziel)).map(([titel, ziel]) => ({ titel, ziel: pfad(ziel), hier: hier === pfad(ziel) }));
 // Der Sprachwechsel führt zum Gegenstück, sonst zur Startseite der anderen Sprache.
 const gegenstueck = fassungen(hier);
-const andereSprache = { ...w.andereSprache, ziel: gegenstueck?.[w.andereSprache.lang] ?? pfad(sprache === 'de' ? '/it/' : '/') };
+// Ist die andere Sprache auf der richtigen Adresse noch zurückgehalten, fällt der Wechsel weg.
+const andereSprache = oeffentlich('/it/') ? { ...w.andereSprache, ziel: gegenstueck?.[w.andereSprache.lang] ?? pfad(sprache === 'de' ? '/it/' : '/') } : null;
+const einfach = w.einfach && oeffentlich('/einfach/');
 const start = pfad(sprache === 'de' ? '/' : '/it/');
 const luana = bild('portraet-fenster');
 // Auf der deutschen Startseite tanzt neben dem Menüknopf eine kleine Figur: der kürzeste Weg zum Tanzangebot.
-const tanzknopf = sprache === 'de' && hier === pfad('/');
+const tanzknopf = sprache === 'de' && hier === pfad('/') && oeffentlich('/tanz/');
 ---
 
 <header class:list={['leiste', `auf-${ton}`]}>
@@ -36,7 +39,7 @@ const tanzknopf = sprache === 'de' && hier === pfad('/');
     <nav class="innen leiste__ohne" aria-label={w.ohneMenue}>
       <ul>
         {seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
-        <li><a href={andereSprache.ziel} lang={andereSprache.lang} hreflang={andereSprache.lang}>{andereSprache.text}</a></li>
+        {andereSprache && (<li><a href={andereSprache.ziel} lang={andereSprache.lang} hreflang={andereSprache.lang}>{andereSprache.text}</a></li>)}
       </ul>
     </nav>
   </noscript>
@@ -72,8 +75,8 @@ const tanzknopf = sprache === 'de' && hier === pfad('/');
         {seiten.map((s) => (<li><a href={s.ziel} aria-current={s.hier ? 'page' : undefined}>{s.titel}</a></li>))}
       </ul>
       <ul class="vorhang__sprachen">
-        <li><a href={andereSprache.ziel} lang={andereSprache.lang} hreflang={andereSprache.lang}>{andereSprache.text}</a></li>
-        {w.einfach && (<li><a href={pfad('/einfach/')} aria-current={hier === pfad('/einfach/') ? 'page' : undefined}>{w.einfach}</a></li>)}
+        {andereSprache && (<li><a href={andereSprache.ziel} lang={andereSprache.lang} hreflang={andereSprache.lang}>{andereSprache.text}</a></li>)}
+        {einfach && (<li><a href={pfad('/einfach/')} aria-current={hier === pfad('/einfach/') ? 'page' : undefined}>{w.einfach}</a></li>)}
       </ul>
     </nav>
     <div class="vorhang__neben">

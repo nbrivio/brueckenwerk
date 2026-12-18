@@ -30,7 +30,7 @@ Der Bau prüft die Angaben und bricht ab, wenn ein Pflichtfeld fehlt oder ein Da
 
 ### Entwurf und Freigabe
 
-Jede Seite und die Startseite tragen `freigegeben`. Solange dort `false` steht, ist sie ein Entwurf: Auf der Testadresse zeigt sie einen Vermerk, mit `SITE_STUFE=live` bricht der Bau ab. Dasselbe gilt für fehlende Kontaktangaben in `inhalt/betrieb.json`.
+Jede Seite und die Startseite tragen `freigegeben`. Solange dort `false` steht, ist sie ein Entwurf: Auf der Testadresse zeigt sie einen Vermerk. Auf der richtigen Adresse wird sie zurückgehalten (`src/inhalt/freigabe.js`): nicht ausgeliefert, nicht im Menü, nicht in Sitemap, `llms.txt` und Sprachverweisen, auch die Verweise darauf fallen weg. Steht `freigegeben` auf `true`, erscheint sie beim nächsten Bau von selbst. Nur die deutsche Startseite lässt sich nicht zurückhalten: Ist sie nicht freigegeben, bricht der Bau für `live` ab. Dasselbe gilt für fehlende Kontaktangaben in `inhalt/betrieb.json`.
 
 ## Eine neue Seite
 
@@ -81,16 +81,16 @@ Einmalig in den Einstellungen des Repositorys:
 2. **Branches**: `main` schützen, Änderungen nur über Pull Request mit bestandener Prüfung «Bauen und prüfen».
 3. **Security**: Dependabot-Meldungen und Sicherheitsupdates einschalten.
 
-Variablen (Settings, Variables, Actions) steuern die Adresse. Ohne sie läuft die Testadresse.
+Eine Variable (Settings, Secrets and variables, Actions, Variables) schaltet auf die richtige Adresse. Ohne sie läuft die Testadresse.
 
 | Variable | Testadresse (Voreinstellung) | Nach dem Umzug |
 | --- | --- | --- |
-| `SITE_ADRESSE` | `https://<konto>.github.io` | die Hauptadresse aus `projekt.mjs` |
-| `SITE_PFAD` | `/<repository>` | `/` |
-| `SITE_STUFE` | `test` | `live` |
-| `SITE_TROCKENLAUF` | leer | `ein`: baut und prüft bei jedem Push zusätzlich so, wie die Seite auf der richtigen Adresse laufen wird |
+| `SITE_STUFE` | `test` | `live`: Hauptadresse aus `projekt.mjs`, kein Unterpfad, Suchmaschinen zugelassen |
+| `SITE_TROCKENLAUF` | leer: jeder Push baut und prüft zusätzlich so, wie die Seite auf der richtigen Adresse laufen wird | `aus` schaltet das ab |
 
-In der Stufe `test` sperren `robots.txt` und die Seiten selbst alle Suchmaschinen.
+`SITE_ADRESSE` und `SITE_PFAD` gelten nur für die Testadresse und braucht es im Normalfall nicht.
+
+In der Stufe `test` sperren `robots.txt` und die Seiten selbst alle Suchmaschinen. Den Umzug beschreibt `docs/umstellung.md`.
 
 ## Sicherheit und Datenschutz
 

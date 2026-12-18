@@ -6,10 +6,13 @@ import { bild } from '../inhalt/bilder.js';
 import { betrieb, franken, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
 import { pfad } from '../inhalt/pfad.js';
 import { woerter } from '../inhalt/sprachen.js';
+import { oeffentlich } from '../inhalt/freigabe.js';
 
 const { t, sprache = 'de' } = Astro.props;
 const w = woerter[sprache];
-const { auftakt, paare, haltung, person, treffen, anfang, tanz } = t;
+const { auftakt, paare, haltung, person, treffen, anfang } = t;
+// Verweise auf zurückgehaltene Entwürfe fallen auf der richtigen Adresse weg.
+const tanz = t.tanz && oeffentlich('/tanz/') ? t.tanz : null;
 const mitPreis = (text) => text.replace('{kennenlernen}', franken(betrieb.preise.kennenlernen));
 const boden = bild('portraet-boden');
 const fenster = bild('portraet-fenster');
@@ -33,7 +36,7 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
         <p class="lead">{auftakt.lead}</p>
         <p class="knoepfe">
           <a class="knopf" href={telefonZiel}>{auftakt.knopf.replaceAll(' ', ' ')}</a>
-          <a class="sprachfrage" href={pfad(w.sprachfrage.ziel)} lang={w.sprachfrage.lang} hreflang={`${w.sprachfrage.lang}-CH`}>{w.sprachfrage.text}</a>
+          {oeffentlich(w.sprachfrage.ziel) && (<a class="sprachfrage" href={pfad(w.sprachfrage.ziel)} lang={w.sprachfrage.lang} hreflang={`${w.sprachfrage.lang}-CH`}>{w.sprachfrage.text}</a>)}
         </p>
       </div>
       <div class="auftakt__buehne">

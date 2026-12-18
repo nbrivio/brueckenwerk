@@ -7,6 +7,7 @@ import { unterpfad } from './server.mjs';
 import { projekt } from '../projekt.mjs';
 import { domainToUnicode } from 'node:url';
 import { weiterleitungen, bisherigeAdressen, vorlaeufig } from '../src/inhalt/weiterleitungen.js';
+import { zurueckgehalten } from '../src/inhalt/freigabe.js';
 
 const b = bericht('Umstellung');
 const live = process.env.SITE_STUFE === 'live';
@@ -39,8 +40,12 @@ for (const alt of Object.keys(weiterleitungen)) {
   if (sitemapAdressen.some((a) => a.endsWith(`${alt}/`))) b.melde(alt, 'Weiterleitung steht in der Sitemap');
 }
 
-// 2. Jede Seite aus projekt.mjs steht in der Sitemap.
-for (const alt of projekt.seiten.map((seite) => seite.pfad)) {
+// 2. Jede Seite aus projekt.mjs steht in der Sitemap, ausser zurückgehaltene Entwürfe. Diese dürfen weder dort stehen noch ausgeliefert werden.
+for (const alt of zurueckgehalten) {
+  if (sitemapAdressen.some((a) => a.endsWith(`${unterpfad}${alt}`))) b.melde(alt, 'Entwurf steht in der Sitemap');
+  if (await vorhanden(seitenDatei(alt))) b.melde(alt, 'Entwurf wird ausgeliefert');
+}
+for (const alt of projekt.seiten.map((seite) => seite.pfad).filter((p) => !zurueckgehalten.has(p))) {
   if (!sitemapAdressen.some((a) => a === `${hauptadresse}${alt}` || a.endsWith(`${unterpfad}${alt}`))) {
     b.melde(alt, 'fehlt in der Sitemap');
   }
@@ -83,4 +88,4 @@ if (live) {
   b.melde('robots.txt', 'Testadresse muss für Suchmaschinen gesperrt sein');
 }
 
-b.schliesse(`${bisherigeAdressen.length} bisherige Adressen, ${sitemapAdressen.length} in der Sitemap, Stufe ${live ? 'live' : 'test'}`);
+b.schliesse(`${bisherigeAdressen.length} bisherige Adressen, ${sitemapAdressen.length} in der Sitemap, ${zurueckgehalten.size} Entwürfe zurückgehalten, Stufe ${live ? 'live' : 'test'}`);
