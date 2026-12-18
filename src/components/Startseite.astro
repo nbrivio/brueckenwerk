@@ -28,7 +28,7 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
         <h1 id="auftakt-titel">
           {auftakt.titel}
           <span class="verborgen">{orteDesAlltags.slice(0, -1).join(', ')} {w.und} {orteDesAlltags.at(-1)}</span>
-          <span class="tippen" aria-hidden="true" data-zeilen={JSON.stringify(orteDesAlltags)}><span class="tippen__text">{orteDesAlltags[0]}</span><span class="tippen__marke"></span></span>
+          {' '}<span class="tippen" aria-hidden="true" data-zeilen={JSON.stringify(orteDesAlltags)}><span class="tippen__text">{orteDesAlltags[0]}</span><span class="tippen__marke"></span></span>
         </h1>
         <p class="lead">{auftakt.lead}</p>
         <p class="knoepfe">

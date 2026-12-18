@@ -7,7 +7,7 @@
   --n-muschel: var(--bw-muschel);
   --n-iris: var(--bw-iris);
   --n-sonne: var(--bw-sonne);
-  --n-fs-h2: clamp(2.1rem, 1.3rem + 3vw, 4rem);
+  --n-fs-h2: clamp(1.6rem, 0.8rem + 3.4vw, 4rem);
   --n-fs-h3: clamp(1.4rem, 1.2rem + 0.7vw, 1.85rem);
   --n-raum: clamp(5rem, 3rem + 8vw, 10rem);
   --n-woelbung: clamp(2rem, 5vw, 5rem);
@@ -292,7 +292,8 @@ html:not(.mit-skript) .neu .reiter { display: none; }
   .neu .tippen { white-space: normal; }
   .neu .auftakt__raster { min-height: 0; gap: 0; }
   .neu .auftakt__text { padding-bottom: clamp(2.5rem, 8vw, 4rem); }
-  .neu .auftakt__buehne { min-height: 0; aspect-ratio: 4 / 4.4; margin-inline: calc(-1 * var(--rand)); }
+  /* Feste Höhe statt Seitenverhältnis: Safari gab der Bühne sonst keine Höhe, und Luana fehlte auf dem iPhone. */
+  .neu .auftakt__buehne { min-height: 0; height: min(86vw, 25rem); margin-inline: calc(-1 * var(--rand)); }
   .neu .auftakt__sonne { left: 14%; right: 4%; top: 0; }
   .neu .auftakt__iris { left: -6%; width: 26%; height: 38%; }
   .neu .auftakt .auftakt__bild { --rahmen: 1.1rem; left: calc(14% + var(--rahmen)); top: var(--rahmen); width: calc(82% - 2 * var(--rahmen)); height: calc(100% - var(--rahmen)); }
@@ -306,6 +307,31 @@ html:not(.mit-skript) .neu .reiter { display: none; }
   .neu .orte { grid-template-columns: minmax(0, 1fr); width: min(100%, 24rem); margin-inline: auto; }
   .neu .orte { --hoehe: 15rem; }
   .neu .ort { padding-bottom: 2rem; }
+}
+
+/* Handy ruhiger (18. Dez. 26): klare Hierarchie, ein Akzent pro Bildschirm, gleichmässige Abstände.
+   Leitsatz in drei Zeilen, der Ort läuft im Satz weiter und ist nur farbig. Im Kopf zwei gleich helle Knöpfe. */
+@media (max-width: 56rem) {
+  .neu .auftakt { padding-top: 0.5rem; }
+  .neu .auftakt h1 { font-size: clamp(1.7rem, 0.85rem + 3.6vw, 2.6rem); line-height: 1.08; letter-spacing: -0.04em; max-width: none; margin-bottom: 1.25rem; }
+  .neu .tippen { display: inline; min-height: 0; white-space: normal; }
+  .neu .auftakt__iris { display: none; }
+  .neu .lead { font-size: 1.0625rem; line-height: 1.55; }
+  .neu .knoepfe { gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+  .neu .knopf { min-height: 3rem; padding: 0.7rem 1.5rem; }
+  .neu .sprachfrage { min-height: 2.75rem; font-weight: 500; font-size: 0.9375rem; }
+  .neu .sprachfrage::before { content: none; }
+  .neu .auftakt__text { padding-bottom: 2.25rem; }
+  .neu .fragen__lead { margin-top: 1rem; }
+  .neu .fragen__kopf { margin-bottom: 2rem; gap: 1.5rem; }
+  .neu .insel h3 { font-size: 1.5rem; }
+  .neu .antwort p { font-size: 1.0625rem; }
+  .tanzknopf { width: 3.125rem; height: 3.125rem; background: var(--n-muschel); box-shadow: 0 0 0 1px color-mix(in oklch, var(--n-tief) 16%, transparent), 0 6px 22px rgb(20 46 51 / 0.1); }
+  .tanzknopf .tanzfigur { width: 2rem; height: 2rem; }
+  .tanzknopf .tanzfigur__kopf { fill: var(--bw-takt); }
+  .tanzknopf .tanzfigur path { stroke: var(--bw-takt); }
+  /* Kein Titel grösser als der Leitsatz. */
+  .neu :is(.haltung, .tanzband) h2 { font-size: calc(var(--n-fs-h2) * 1.1); }
 }
 
 /* ---------- Unterseiten ---------- */
