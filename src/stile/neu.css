@@ -48,10 +48,54 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
 @media (hover: hover) { .rundknopf--zu:hover { background: color-mix(in oklch, var(--n-muschel) 12%, transparent); } }
 .rundknopf--zu:focus-visible { outline-color: var(--n-sonne); }
 
+/* Tanzknopf: nur auf der Startseite, links neben dem Menüknopf. Eine kleine Figur in Sonne auf Takt
+   tanzt beim Laden ein paar Takte (unter fünf Sekunden) und wieder, wenn man darauf zeigt. */
+.tanzknopf {
+  position: fixed; z-index: 30; top: clamp(1rem, 2.2vw, 1.6rem); right: calc(var(--rand) + 3.5rem + 0.75rem);
+  display: grid; place-content: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: var(--bw-takt); box-shadow: 0 6px 22px rgb(20 46 51 / 0.14);
+  transition: transform 0.25s var(--n-weich), scale 0.45s var(--n-weich); transform-origin: 50% 50%;
+}
+html.knopf-klein .tanzknopf { scale: 0.84; }
+.tanzknopf:focus-visible { outline: 3px solid var(--bw-tonrot); outline-offset: 4px; }
+@media (hover: hover) { .tanzknopf:hover { transform: scale(1.05); } }
+.tanzfigur { width: 2.3rem; height: 2.3rem; overflow: visible; }
+.tanzfigur__kopf { fill: var(--n-sonne); }
+.tanzfigur path { fill: none; stroke: var(--n-sonne); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.tanzfigur__koerper { transform-origin: 12px 20px; }
+.tanzfigur__arm { transform-origin: 12px 9.6px; }
+.tanzfigur__bein { transform-origin: 12px 14.2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tanzfigur__koerper { animation: n-wippen 0.5s var(--n-weich) 0.8s 8 alternate both; }
+  .tanzfigur__arm--l { animation: n-arm-l 0.5s var(--n-weich) 0.8s 8 alternate both; }
+  .tanzfigur__arm--r { animation: n-arm-r 0.5s var(--n-weich) 0.8s 8 alternate both; }
+  .tanzfigur__bein--l { animation: n-bein-l 0.5s var(--n-weich) 0.8s 8 alternate both; }
+  .tanzfigur__bein--r { animation: n-bein-r 0.5s var(--n-weich) 0.8s 8 alternate both; }
+  @media (hover: hover) {
+    .tanzknopf:hover :is(.tanzfigur__koerper, .tanzfigur__arm, .tanzfigur__bein) { animation-delay: 0s; animation-iteration-count: infinite; }
+    .tanzknopf:hover .tanzfigur__koerper { animation-name: n-wippen2; }
+    .tanzknopf:hover .tanzfigur__arm--l { animation-name: n-arm-l2; }
+    .tanzknopf:hover .tanzfigur__arm--r { animation-name: n-arm-r2; }
+    .tanzknopf:hover .tanzfigur__bein--l { animation-name: n-bein-l2; }
+    .tanzknopf:hover .tanzfigur__bein--r { animation-name: n-bein-r2; }
+  }
+}
+@keyframes n-wippen { to { transform: translateY(-1.4px) rotate(-6deg); } }
+@keyframes n-arm-l { to { transform: rotate(-70deg); } }
+@keyframes n-arm-r { to { transform: rotate(-95deg); } }
+@keyframes n-bein-l { to { transform: rotate(14deg); } }
+@keyframes n-bein-r { to { transform: rotate(-22deg); } }
+@keyframes n-wippen2 { to { transform: translateY(-1.4px) rotate(-6deg); } }
+@keyframes n-arm-l2 { to { transform: rotate(-70deg); } }
+@keyframes n-arm-r2 { to { transform: rotate(-95deg); } }
+@keyframes n-bein-l2 { to { transform: rotate(14deg); } }
+@keyframes n-bein-r2 { to { transform: rotate(-22deg); } }
+@media (max-width: 56rem) { .tanzknopf { width: 3.125rem; height: 3.125rem; right: calc(var(--rand) + 3.125rem + 0.6rem); } }
+
 /* Menü: geht als Kreis aus dem Knopf auf */
 .vorhang {
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
-  padding: clamp(6rem, 12vh, 9rem) 0 3rem; border: 0; overflow-y: auto;
+  padding: clamp(5rem, 12vh, 9rem) 0 clamp(1.5rem, 5vh, 3rem); border: 0; overflow-y: auto;
   background: var(--n-tief); color: var(--n-muschel);
   clip-path: circle(150% at calc(100% - var(--rand) - 1.75rem) calc(clamp(1rem, 2.2vw, 1.6rem) + 1.75rem));
 }
@@ -67,16 +111,17 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
 .vorhang__haupt { margin: 0; padding: 0; list-style: none; }
 .vorhang__haupt a {
   display: inline-block; padding-block: 0.06em; color: inherit; text-decoration: none;
-  font-family: var(--bw-font-titel); font-weight: 450; font-size: clamp(2.4rem, 1.3rem + 4vw, 5.2rem); line-height: 1.08; letter-spacing: -0.05em;
+  font-family: var(--bw-font-titel); font-weight: 450; font-size: clamp(1.9rem, min(1.3rem + 4vw, 7.2vh), 5.2rem); line-height: 1.08; letter-spacing: -0.05em;
 }
 .vorhang__haupt a[aria-current='page'] { color: var(--n-sonne); }
 @media (hover: hover) { .vorhang__haupt a:hover { color: var(--n-sonne); } }
-.vorhang__bild { display: block; width: min(100%, 15rem); height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; border-radius: var(--n-bogen); margin-bottom: 1.75rem; }
-.vorhang__name { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.4; margin-bottom: 1.5rem; }
-.vorhang .vorhang__knopf { background: var(--n-sonne); color: var(--n-tief); }
-.vorhang__sprachen { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.vorhang__bild { display: block; width: min(100%, 15rem, 26vh); height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; border-radius: var(--n-bogen); margin-bottom: clamp(1rem, 3vh, 1.75rem); }
+.vorhang__name { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.4; margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem); }
+/* Auf Tiefwasser in Sonne, sonst verschwände der Knopf im Grund. */
+.vorhang .knopf.vorhang__knopf { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.8rem 1.75rem; border-radius: 999px; background: var(--n-sonne); color: var(--n-tief); font-weight: 600; text-decoration: none; }
+.vorhang__sprachen { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: clamp(1rem, 3.5vh, 2rem) 0 0; padding: 0; list-style: none; }
 .vorhang__sprachen a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: 600; text-underline-offset: 0.3em; }
-.vorhang__klein { margin: 2rem 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.vorhang__klein { margin: clamp(1rem, 3vh, 2rem) 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
 .vorhang__klein a { display: inline-block; padding-block: 0.4rem; color: inherit; text-underline-offset: 0.3em; }
 @media (max-width: 56rem) {
   .vorhang__raster { grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -313,9 +358,12 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 }
 @keyframes n-hopsen { from { transform: translateY(0); } to { transform: translateY(-14%); } }
 
-.neu .buchungen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
-.neu .buchung { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.4rem; aspect-ratio: 4 / 5.2; padding: 0 12% 14%; border-radius: var(--n-bogen); background: var(--n-iris); }
-.neu .buchung:nth-child(4) { background: var(--bw-takt); color: var(--n-muschel); }
+/* Vier Bögen in unterschiedlicher Höhe, wie Takte: das gibt Bewegung. */
+.neu .buchungen { --hoehe: clamp(13rem, 20vw, 19rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: clamp(0.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+.neu .buchung { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.4rem; height: var(--hoehe); padding: 0 12% 11%; border-radius: var(--n-bogen); background: var(--n-iris); }
+.neu .buchung:nth-child(1) { height: calc(var(--hoehe) * 0.68); }
+.neu .buchung:nth-child(2) { height: calc(var(--hoehe) * 0.86); }
+.neu .buchung:nth-child(4) { height: calc(var(--hoehe) * 0.76); background: var(--bw-takt); color: var(--n-muschel); }
 .neu .buchung::before { content: none; }
 .neu .buchung__dauer { font-family: var(--bw-font-titel); font-weight: 450; font-size: var(--n-fs-h3); line-height: 1.1; letter-spacing: -0.03em; }
 
@@ -332,7 +380,7 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 .neu .tanz-ruf__mail a { font-family: var(--bw-font-titel); font-weight: 450; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); letter-spacing: -0.03em; overflow-wrap: anywhere; color: var(--n-tief); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
 @media (max-width: 56rem) {
-  .neu .buchungen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .neu .buchungen { --hoehe: clamp(12rem, 52vw, 16rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .neu :is(.tanzband__raster, .tanz-ruf__raster) { grid-template-columns: minmax(0, 1fr); }
   .neu .takt { justify-self: start; max-width: 16rem; }
   .neu .takt--klein { max-width: 9rem; }
