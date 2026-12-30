@@ -1,5 +1,5 @@
-// Kontrast nach WCAG 2.x. Wird von der Grundlagen-Seite, vom Seitengerüst und von der Prüfung benutzt.
-import { projekt } from '../../projekt.mjs';
+// Kontrast nach WCAG 2.x, für die Website und für die Prüfung.
+import { projekt } from './projekt.mjs';
 
 const kanal = (wert) => {
   const c = wert / 255;

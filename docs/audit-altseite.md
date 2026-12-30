@@ -70,7 +70,7 @@ Nicht geprüft, weil ohne Zugang nicht möglich: Zugriffszahlen (Squarespace Ana
 
 ## 6. Weiterleitungen
 
-Umgesetzt in `src/inhalt/weiterleitungen.js`. «Vorläufig» heisst: führt auf die Startseite, bis die neue Seite steht, und hält den Livegang auf.
+Umgesetzt in `projekt.mjs` unter `umzug`. «Vorläufig» heisst: führt auf die Startseite, bis die neue Seite steht, und hält den Livegang auf.
 
 | Alt | Neu | Stand |
 |---|---|---|

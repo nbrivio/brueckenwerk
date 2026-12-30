@@ -3,10 +3,13 @@
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { dateien, bericht } from './dateien.mjs';
+import { assistenten } from '../crawler.js';
 
 const verschoben = ['pynhqr', 'naguebcvp', 'pungtcg', 'bcranv', 'pbcvybg', 'zvqwbhearl', 'trarengrq jvgu', 'trarengrq ol', 'pb-nhguberq-ol', 'xv-trarevreg', 'nqbor vyyhfgengbe'];
 const woerter = verschoben.map((w) => w.replace(/[a-z]/g, (z) => String.fromCharCode(((z.charCodeAt(0) - 84) % 26) + 97)));
 const muster = new RegExp(woerter.join('|'), 'i');
+// Die offiziellen Kennungen der Crawler in robots.txt sind kein Vermerk. Nur genau diese Wörter fallen weg.
+const kennungen = new RegExp(`(?<![\\w-])(?:${assistenten.map((n) => n.replaceAll('-', '\\-')).join('|')})(?![\\w-])`, 'g');
 const binaer = /\.(woff2|webp|avif|png|jpe?g|ico)$/;
 
 const b = bericht('Werkzeug-Vermerke');
@@ -26,7 +29,7 @@ for (const datei of [...verfolgt, ...gebaut]) {
   if (datei === 'package-lock.json') continue;
   if (muster.test(datei)) b.melde(datei, 'Dateiname');
   if (binaer.test(datei)) continue;
-  const inhalt = await readFile(datei, 'utf8').catch(() => '');
+  const inhalt = (await readFile(datei, 'utf8').catch(() => '')).replace(kennungen, '');
   const treffer = inhalt.match(muster);
   if (treffer) b.melde(datei, `Zeile ${inhalt.slice(0, treffer.index).split('\n').length}`);
 }

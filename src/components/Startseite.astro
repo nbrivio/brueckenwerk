@@ -4,9 +4,9 @@ import { Image } from 'astro:assets';
 import Seite from '../layouts/Seite.astro';
 import { bild } from '../inhalt/bilder.js';
 import { betrieb, franken, telefonAnzeige, telefonZiel } from '../inhalt/betrieb.js';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { woerter } from '../inhalt/sprachen.js';
-import { oeffentlich } from '../inhalt/freigabe.js';
+import { oeffentlich } from '../../kern/freigabe.js';
 
 const { t, sprache = 'de' } = Astro.props;
 const w = woerter[sprache];

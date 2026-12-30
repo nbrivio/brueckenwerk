@@ -11,7 +11,7 @@ const b = bild(name);
 
 {
   b.quelle ? (
-    <Image class:list={['bogenbild', lage]} src={b.quelle} alt={b.alt} widths={[480, 800, 1200]} sizes={sizes} loading={zuerst ? 'eager' : 'lazy'} fetchpriority={zuerst ? 'high' : 'auto'} />
+    <Image class:list={['bogenbild', lage]} src={b.quelle} alt={b.alt} widths={[480, 640, 800, 1200]} sizes={sizes} loading={zuerst ? 'eager' : 'lazy'} fetchpriority={zuerst ? 'high' : 'auto'} />
   ) : (
     <div class:list={['bogenbild', 'bogenbild--leer', `ton-${ton}`]} aria-hidden="true" />
   )

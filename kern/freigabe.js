@@ -1,12 +1,11 @@
 // Welche Seiten auf der richtigen Adresse erscheinen.
 // Eine Seite ist ein Entwurf, solange in einer ihrer Textdateien (projekt.mjs, «quellen») «freigegeben» auf false steht.
-// Auf der Testadresse erscheint alles, mit Vermerk. Auf der richtigen Adresse wird ein Entwurf zurückgehalten:
-// nicht ausgeliefert, nicht im Menü, nicht in der Sitemap, in llms.txt und in den Sprachverweisen.
-// Sobald Luana einen Text freigibt und «freigegeben» auf true steht, erscheint die Seite beim nächsten Bau von selbst.
+// Auf der Testadresse erscheint alles. Auf der richtigen Adresse wird ein Entwurf zurückgehalten:
+// nicht ausgeliefert, nicht in der Sitemap, nicht in llms.txt. Verweise darauf prüft die Website mit «oeffentlich».
 import { readFileSync } from 'node:fs';
-import { projekt } from '../../projekt.mjs';
+import { projekt } from './projekt.mjs';
 
-const stufe = process.env.SITE_STUFE || 'test';
+const live = process.env.SITE_STUFE === 'live';
 
 function freigegeben(quelle) {
   if (!quelle.startsWith('inhalt/')) return true;
@@ -20,7 +19,7 @@ function freigegeben(quelle) {
 export const entwuerfe = new Set(projekt.seiten.filter((s) => !s.quellen.every(freigegeben)).map((s) => s.pfad));
 
 /** Pfade, die in diesem Bau zurückgehalten werden: auf der richtigen Adresse die Entwürfe, sonst keine. */
-export const zurueckgehalten = stufe === 'live' ? entwuerfe : new Set();
+export const zurueckgehalten = live ? entwuerfe : new Set();
 
 /** Ob eine Seite (Pfad ohne Unterpfad, mit Schrägstrich am Schluss) in diesem Bau erscheint. */
 export const oeffentlich = (ziel) => !zurueckgehalten.has(ziel);

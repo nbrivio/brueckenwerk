@@ -1,7 +1,6 @@
 import { z } from 'astro/zod';
 import roh from '../../inhalt/start.json';
 import rohIt from '../../inhalt/start-it.json';
-import { istLive } from './stufe.js';
 
 // Texte der Startseite. Die Grenzen hier sind die Grenzen der Gestaltung: Was länger ist, sprengt das Kapitel.
 const titel = z.string().min(1).max(60).refine((t) => !/\.$/.test(t), 'Titel enden ohne Punkt.');
@@ -43,8 +42,3 @@ const schema = z.object({
 export const start = schema.parse(roh);
 // Italienische Fassung. Luana prüft die Texte selbst.
 export const startIt = schema.parse(rohIt);
-
-// Die deutsche Startseite lässt sich nicht zurückhalten. Die italienische schon, siehe freigabe.js.
-if (istLive && !start.freigegeben) {
-  throw new Error('Die Texte der Startseite sind noch nicht freigegeben (inhalt/start.json).');
-}

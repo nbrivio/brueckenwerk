@@ -1,7 +1,7 @@
 // Sprachen der Seite. Deutsch ist die Hauptsprache, Italienisch gibt es für die Seiten, die Familien zuerst brauchen.
 // Jede italienische Seite hat ein deutsches Gegenstück. Daraus entstehen die Sprachverweise für die Suche.
-import { pfad } from './pfad.js';
-import { oeffentlich } from './freigabe.js';
+import { pfad } from '../../kern/pfad.js';
+import { oeffentlich } from '../../kern/freigabe.js';
 
 export const gegenstuecke = [
   ['/', '/it/'],
@@ -11,10 +11,10 @@ export const gegenstuecke = [
 
 export const sprachcode = { de: 'de-CH', it: 'it-CH' };
 
-/** Deutsches und italienisches Gegenstück einer Adresse, falls es beide gibt. */
+/** Deutsches und italienisches Gegenstück einer Adresse, falls es beide gibt. Ohne Unterpfad. */
 export function fassungen(adresse) {
   const paar = gegenstuecke.filter(([de, it]) => oeffentlich(de) && oeffentlich(it)).find(([de, it]) => pfad(de) === adresse || pfad(it) === adresse);
-  return paar ? { de: pfad(paar[0]), it: pfad(paar[1]) } : null;
+  return paar ? { de: paar[0], it: paar[1] } : null;
 }
 
 /** Feste Wörter der Oberfläche. */

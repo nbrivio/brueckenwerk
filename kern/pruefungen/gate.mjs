@@ -1,6 +1,7 @@
 // Prüft jede gebaute Seite: Kopfangaben, Überschriften, Bilder, Verweise, Texte, strukturierte Daten.
 import { readFile, access } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { dateien, bericht } from './dateien.mjs';
 import { unterpfad } from './server.mjs';
 import { projekt } from '../projekt.mjs';
@@ -13,12 +14,19 @@ const attribut = (tag, name) => {
   const treffer = tag.match(new RegExp(`\\s${name}(?:="([^"]*)")?(?=[\\s>])`));
   return treffer ? (treffer[1] ?? '') : undefined;
 };
+// Löst Zeichenreferenzen auf, damit Längen so gezählt werden, wie man sie liest.
+const zeichen = (text) =>
+  text
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const intern = (ort) => ort === '404.html' || projekt.interneSeiten.includes(`/${ort.replace(/index\.html$/, '')}`);
 const vorhanden = (pfad) => access(pfad).then(() => true, () => false);
 
 for (const datei of seiten) {
   const ort = relative('dist', datei);
   const html = await readFile(datei, 'utf8');
-  // Weiterleitungen (siehe weiterleitungen.js) sind keine Seiten, die Umstellungsprüfung kontrolliert sie.
+  // Weiterleitungen (projekt.mjs, «umzug») sind keine Seiten, die Umstellungsprüfung kontrolliert sie.
   if (/http-equiv="refresh"/.test(html)) continue;
   const kopf = html.slice(0, html.indexOf('</head>'));
   const rumpf = html.slice(html.indexOf('<body'));
@@ -29,9 +37,16 @@ for (const datei of seiten) {
   };
 
   // Kopfangaben
-  if (!/<html lang="(de|it)-CH">/.test(html)) b.melde(ort, 'lang="de-CH" oder "it-CH" fehlt');
+  const sprache = html.match(/<html lang="([^"]+)"/)?.[1];
+  if (!projekt.sprachen.includes(sprache)) b.melde(ort, `lang ist «${sprache}», erlaubt: ${projekt.sprachen.join(', ')}`);
+  // Grosse Zeichnungen gehören in eigene Dateien, die im Zwischenspeicher bleiben, nicht in jede Seite.
+  const groesse = Buffer.byteLength(html);
+  if (groesse > projekt.htmlGrenze) b.melde(ort, `HTML wiegt ${Math.round(groesse / 1000)} kB, erlaubt sind ${projekt.htmlGrenze / 1000} kB`);
   if (!/<title>[^<]{10,}<\/title>/.test(kopf)) b.melde(ort, 'Titel fehlt oder ist zu kurz');
-  const beschreibung = meta('description');
+  // Gezählt wird der fertige Titel, so wie ihn die Suche sieht, mit Marke. Intern zählt er nicht.
+  const titel = zeichen(kopf.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+  if (titel.length > 60 && !intern(ort)) b.melde(ort, `Titel hat ${titel.length} Zeichen, höchstens 60: «${titel}»`);
+  const beschreibung = zeichen(meta('description') ?? '');
   if (!beschreibung) b.melde(ort, 'Beschreibung fehlt');
   else if (beschreibung.length > 160) b.melde(ort, `Beschreibung hat ${beschreibung.length} Zeichen`);
   if (!/<link rel="canonical" href="https:\/\/[^"]+">/.test(kopf)) b.melde(ort, 'kanonische Adresse fehlt');
@@ -91,7 +106,8 @@ for (const datei of seiten) {
   }
 
   // Sichtbarer Text
-  const text = rumpf.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+  let text = zeichen(rumpf.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
+  for (const wort of projekt.erlaubteWoerter) text = text.replaceAll(wort, 'Marke');
   const verboten = [
     [/ß/, 'ß statt ss'],
     [/[—–]/, 'Gedankenstrich im Text'],
@@ -122,7 +138,7 @@ for (const datei of seiten) {
 const sitemap = await readFile('dist/sitemap-0.xml', 'utf8').catch(() => '');
 if (!sitemap) b.melde('sitemap', 'fehlt');
 if (/<priority>|<changefreq>/.test(sitemap)) b.melde('sitemap', 'priority oder changefreq enthalten');
-if (/grundlagen|404/.test(sitemap)) b.melde('sitemap', 'interne Seite enthalten');
+if (projekt.interneSeiten.some((p) => sitemap.includes(`${p}</loc>`)) || /404/.test(sitemap)) b.melde('sitemap', 'interne Seite enthalten');
 const eintraege = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
 for (const eintrag of eintraege) {
   if (!/<lastmod>\d{4}-\d{2}-\d{2}/.test(eintrag)) b.melde('sitemap', `Änderungsdatum fehlt: ${eintrag.match(/<loc>([^<]+)/)?.[1]}`);
@@ -130,12 +146,42 @@ for (const eintrag of eintraege) {
 // Jede echte Seite steht in der Sitemap, sonst findet die Suche sie nicht. Weiterleitungen, die Fehlerseite und die Arbeitsseite gehören nicht hinein.
 for (const datei of seiten) {
   const ort = relative('dist', datei);
-  if (ort === '404.html' || ort.startsWith('grundlagen/') || /http-equiv="refresh"/.test(await readFile(datei, 'utf8'))) continue;
+  if (intern(ort) || /http-equiv="refresh"/.test(await readFile(datei, 'utf8'))) continue;
   const adresse = `${unterpfad}/${ort.replace(/index\.html$/, '')}`;
   if (!eintraege.some((eintrag) => eintrag.includes(`${adresse}</loc>`))) b.melde(ort, 'fehlt in der Sitemap');
   if (!projekt.seiten.some((seite) => `${unterpfad}${seite.pfad}` === adresse)) b.melde(ort, 'fehlt in projekt.mjs unter «seiten»');
 }
 
-if (!(await vorhanden('dist/robots.txt'))) b.melde('robots.txt', 'fehlt');
+for (const datei of ['robots.txt', 'llms.txt', '404.html', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'vorschau.jpg']) {
+  if (!(await vorhanden(join('dist', datei)))) b.melde(datei, 'fehlt');
+}
+
+// Jede Seite ist von der Startseite in höchstens drei Klicks erreichbar. Nur über die Sitemap findet die Suche sie zu spät.
+const verweise = new Map();
+for (const datei of seiten) {
+  const html = await readFile(datei, 'utf8');
+  const pfad = `/${relative('dist', datei).replace(/index\.html$/, '')}`;
+  verweise.set(pfad, [...html.matchAll(/<a\s[^>]*href="([^"#?]+)/g)].map((m) => m[1]).filter((z) => z.startsWith(`${unterpfad}/`)).map((z) => z.slice(unterpfad.length)));
+}
+const erreicht = new Set(['/']);
+for (let klick = 0, rand = ['/']; klick < 3; klick += 1) {
+  rand = rand.flatMap((p) => verweise.get(p) ?? []).filter((p) => !erreicht.has(p));
+  for (const p of rand) erreicht.add(p);
+}
+for (const { pfad } of projekt.seiten) {
+  if (verweise.has(pfad) && !erreicht.has(pfad)) b.melde(pfad, 'von der Startseite aus nicht in drei Klicks erreichbar');
+}
+
+// security.txt liegt im versteckten Ordner .well-known. Die Übergabe an GitHub Pages lässt solche Ordner
+// ohne include-hidden-files weg, dann liefert die Adresse live 404, obwohl die Datei gebaut wurde.
+if (!(await vorhanden('dist/.well-known/security.txt'))) b.melde('.well-known/security.txt', 'fehlt im Bau');
+const ablauf = await readFile('.github/workflows/seite.yml', 'utf8').catch(() => '');
+if (/upload-pages-artifact@/.test(ablauf) && !/upload-pages-artifact@[\s\S]*?include-hidden-files:\s*true/.test(ablauf)) {
+  b.melde('.github/workflows/seite.yml', 'Übergabe ohne include-hidden-files: true, security.txt fehlt dann live');
+}
+
+// Regeln, die nur für diese Website gelten.
+const eigene = await import(pathToFileURL(resolve('pruefungen/eigene.mjs')).href);
+await eigene.gate?.({ b, seiten, unterpfad });
 
 b.schliesse(`${seiten.length} Seiten`);

@@ -30,26 +30,27 @@ Der Bau prüft die Angaben und bricht ab, wenn ein Pflichtfeld fehlt oder ein Da
 
 ### Entwurf und Freigabe
 
-Jede Seite und die Startseite tragen `freigegeben`. Solange dort `false` steht, ist sie ein Entwurf: Auf der Testadresse zeigt sie einen Vermerk. Auf der richtigen Adresse wird sie zurückgehalten (`src/inhalt/freigabe.js`): nicht ausgeliefert, nicht im Menü, nicht in Sitemap, `llms.txt` und Sprachverweisen, auch die Verweise darauf fallen weg. Steht `freigegeben` auf `true`, erscheint sie beim nächsten Bau von selbst. Nur die deutsche Startseite lässt sich nicht zurückhalten: Ist sie nicht freigegeben, bricht der Bau für `live` ab. Dasselbe gilt für fehlende Kontaktangaben in `inhalt/betrieb.json`.
+Jede Seite und die Startseite tragen `freigegeben`. Solange dort `false` steht, ist sie ein Entwurf: Auf der Testadresse zeigt sie einen Vermerk. Auf der richtigen Adresse wird sie zurückgehalten (`kern/freigabe.js`): nicht ausgeliefert, nicht im Menü, nicht in Sitemap, `llms.txt` und Sprachverweisen, auch die Verweise darauf fallen weg. Steht `freigegeben` auf `true`, erscheint sie beim nächsten Bau von selbst. Nur die deutsche Startseite lässt sich nicht zurückhalten: Ist sie nicht freigegeben, bricht der Bau für `live` ab. Dasselbe gilt für fehlende Kontaktangaben in `inhalt/betrieb.json`.
 
 ## Eine neue Seite
 
 1. Text als `inhalt/seiten/<name>.md` anlegen.
 2. Seite als `src/pages/<name>.astro` anlegen, nach dem Muster von `arbeitsweise.astro`.
 3. In `projekt.mjs` unter `seiten` eintragen. Sitemap, `llms.txt` und die Prüfungen lesen dort.
-4. Ersetzt sie eine Adresse der bisherigen Seite: Ziel in `src/inhalt/weiterleitungen.js` setzen und die Adresse aus `vorlaeufig` streichen.
+4. Ersetzt sie eine Adresse der bisherigen Seite: Ziel in `projekt.mjs` unter `umzug` setzen und die Adresse aus `vorlaeufig` streichen.
 
 ## Aufbau
 
 ```
-projekt.mjs      Hauptadresse, Schreibweise der Marke, Liste der Seiten
+projekt.mjs      Hauptadresse, Schreibweise der Marke, Liste der Seiten, Weiterleitungen
+kern/            Gemeinsamer Unterbau: Bau, Kopfangaben, Sitemap, Prüfungen. Nicht von Hand ändern
 inhalt/          Inhalte (siehe oben)
 src/stile/       Token und Grundstile
-src/layouts/     Seitengerüst mit Kopfangaben und strukturierten Daten
+src/layouts/     Seitengerüst, Angaben zum Betrieb für die strukturierten Daten
 src/components/  Kopf, Fuss, Hinweisband, Unterseite, Bogenbild
 src/pages/       Seiten, robots.txt, llms.txt
 src/inhalt/      Einlesen und Prüfen der Inhalte
-pruefungen/      Prüfungen vor jeder Veröffentlichung
+pruefungen/      Farbpaare, Ausnahmen und eigene Prüfungen nur für diese Seite
 werkzeuge/       Hilfen, die nur bei Bedarf laufen
 docs/            Stand, Entscheide, offene Punkte, Herkunft des Unterbaus
 ```
@@ -60,6 +61,7 @@ Die Seite `/grundlagen/` zeigt Farben und Schrift zur Abnahme. Sie ist nicht ver
 
 | Befehl | Prüft |
 | --- | --- |
+| `pruefen:kern` | Der gemeinsame Unterbau ist unverändert |
 | `pruefen:html` | Gültiges HTML |
 | `pruefen:gate` | Kopfangaben, eine `h1`, Überschriftenfolge, Alt-Texte, Bildmasse, tote Verweise, Schreibweise, strukturierte Daten, Sitemap |
 | `pruefen:umstellung` | Jede Adresse der bisherigen Seite kommt an. Auf der richtigen Adresse zeigt alles auf die Hauptadresse |
@@ -67,13 +69,17 @@ Die Seite `/grundlagen/` zeigt Farben und Schrift zur Abnahme. Sie ist nicht ver
 | `pruefen:vermerke` | Dateien, gebaute Seite und Commit-Texte auf Werkzeug-Vermerke |
 | `pruefen:abhaengigkeiten` | Bekannte Sicherheitslücken, mit begründeten und befristeten Ausnahmen |
 | `pruefen:browser` | Fünf Bildschirmbreiten in Chrome: kein Überlauf, keine Fehler, keine Abrufe nach aussen, WCAG 2.2 AA, Tastatur und Fokus. Dazu jede Seite ohne JavaScript |
-| `pruefen:ladezeit` | Startseite wie auf einem mittleren Handy: grösstes Element unter 2,5 s, Layoutsprung unter 0,1, Gewicht unter 1 MB |
+| `pruefen:ladezeit` | Startseite und Räumlichkeiten wie auf einem mittleren Handy: grösstes Element unter 2,5 s, Layoutsprung unter 0,1, Gewicht unter 1 MB |
 
-Hausregeln im Gate: kein ß, keine Gedankenstriche und keine Bindestriche an ihrer Stelle, Guillemets statt gerader Anführungszeichen, keine Floskeln, keine austauschbaren Knopfbeschriftungen, Titel ohne Punkt am Schluss, die Marke immer als «Brückenwerk Kinder & Jugend».
+Hausregeln im Gate: kein ß, keine Gedankenstriche und keine Bindestriche an ihrer Stelle, Guillemets statt gerader Anführungszeichen, keine Floskeln, keine austauschbaren Knopfbeschriftungen, Titel ohne Punkt am Schluss, die Marke immer als «Brückenwerk Kinder & Jugend». Nur im Seitentitel für die Suche steht kurz «Brückenwerk», damit er unter 60 Zeichen bleibt.
+
+### Gemeinsamer Unterbau
+
+`kern/`, der Ablauf unter `.github/` und die Werkzeugversionen stammen aus einer gemeinsamen Basis für mehrere Websites. `kern/stand.json` hält Fassung und Prüfsummen fest. Eine Änderung gehört zuerst in die Basis und kommt von dort hierher, sonst scheitert `pruefen:kern`.
 
 ## Veröffentlichung
 
-Jeder Push auf `main` baut, prüft und veröffentlicht (`.github/workflows/seite.yml`). Schlägt eine Prüfung fehl, bleibt die bisherige Fassung online. Ein täglicher Neubau hält das Hinweisband aktuell.
+Jeder Push auf `main` baut, prüft und veröffentlicht (`.github/workflows/seite.yml`). Schlägt eine Prüfung fehl, bleibt die bisherige Fassung online. Ein täglicher Neubau hält das Hinweisband aktuell. Scheitert er, erscheint im Repository die Meldung «Täglicher Neubau gescheitert». Sie schliesst sich, sobald er wieder läuft.
 
 Einmalig in den Einstellungen des Repositorys:
 

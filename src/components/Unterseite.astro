@@ -18,7 +18,7 @@ const s = await seite(id);
         <h1 id="seite-titel">{s.titel}</h1>
         {s.lead && <p class="lead">{s.lead}</p>}
       </div>
-      {Astro.slots.has('kopf') ? <slot name="kopf" /> : bild ? <Bogenbild name={bild} ton={bogen} zuerst sizes="(min-width: 56rem) 24rem, 90vw" /> : <div class:list={['bogenbild', 'bogenbild--leer', `ton-${bogen}`]} aria-hidden="true" />}
+      {Astro.slots.has('kopf') ? <slot name="kopf" /> : bild ? <Bogenbild name={bild} ton={bogen} zuerst sizes="(min-width: 56rem) 24rem, min(20rem, 90vw)" /> : <div class:list={['bogenbild', 'bogenbild--leer', `ton-${bogen}`]} aria-hidden="true" />}
     </div>
   </section>
   <div class="u-inhalt">

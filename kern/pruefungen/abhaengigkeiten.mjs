@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { bericht } from './dateien.mjs';
 
 const SCHWER = new Set(['high', 'critical']);
-const ausnahmen = JSON.parse(readFileSync(new URL('./abhaengigkeiten-ausnahmen.json', import.meta.url), 'utf8'));
+const ausnahmen = JSON.parse(readFileSync('pruefungen/abhaengigkeiten-ausnahmen.json', 'utf8'));
 const heute = new Date().toISOString().slice(0, 10);
 
 let roh;
@@ -22,8 +22,15 @@ if (!roh.trim()) {
   process.exit(1);
 }
 
+// Erreicht npm die Datenbank nicht, kommt eine Fehlermeldung statt einer Liste. Das ist kein bestandener Test.
+const antwort = JSON.parse(roh);
+if (!antwort.vulnerabilities) {
+  console.error(`✗ Abhängigkeiten: npm audit lieferte keine Liste (${antwort.message ?? antwort.error?.summary ?? 'unbekannter Fehler'})`);
+  process.exit(1);
+}
+
 const gefunden = new Map();
-for (const eintrag of Object.values(JSON.parse(roh).vulnerabilities ?? {})) {
+for (const eintrag of Object.values(antwort.vulnerabilities)) {
   for (const via of eintrag.via ?? []) {
     if (typeof via === 'string' || !SCHWER.has(via.severity)) continue;
     const kennung = String(via.url ?? '').split('/').pop() || via.title;
