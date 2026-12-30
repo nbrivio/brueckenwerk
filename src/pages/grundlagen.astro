@@ -3,7 +3,7 @@
 // Sie liest die Token aus dem Stylesheet und zeigt, was dort steht.
 import Seite from '../layouts/Seite.astro';
 import tokens from '../stile/tokens.css?raw';
-import { farbtoken, kontrast } from '../inhalt/kontrast.js';
+import { farbtoken, kontrast } from '../../kern/kontrast.js';
 
 const farben = farbtoken(tokens);
 const palette = Object.entries(farben).map(([name, hex]) => ({

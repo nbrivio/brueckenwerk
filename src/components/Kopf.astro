@@ -3,10 +3,10 @@
 // auf jeder Bildschirmgrösse gleich. Das Menü ist ein Dialog: Escape schliesst, der Fokus bleibt darin.
 // Ohne Skript steht die Navigation als einfache Zeile unter dem Logo.
 import { betrieb, telefonZiel } from '../inhalt/betrieb.js';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { bild } from '../inhalt/bilder.js';
 import { fassungen, menue, woerter } from '../inhalt/sprachen.js';
-import { oeffentlich } from '../inhalt/freigabe.js';
+import { oeffentlich } from '../../kern/freigabe.js';
 import { Image } from 'astro:assets';
 import logoHell from '../assets/marke/logo-quer-hell.png';
 import logoDunkel from '../assets/marke/logo-quer-dunkel.png';
@@ -20,7 +20,7 @@ const seiten = menue[sprache].filter(([, ziel]) => oeffentlich(ziel)).map(([tite
 // Der Sprachwechsel führt zum Gegenstück, sonst zur Startseite der anderen Sprache.
 const gegenstueck = fassungen(hier);
 // Ist die andere Sprache auf der richtigen Adresse noch zurückgehalten, fällt der Wechsel weg.
-const andereSprache = oeffentlich('/it/') ? { ...w.andereSprache, ziel: gegenstueck?.[w.andereSprache.lang] ?? pfad(sprache === 'de' ? '/it/' : '/') } : null;
+const andereSprache = oeffentlich('/it/') ? { ...w.andereSprache, ziel: pfad(gegenstueck?.[w.andereSprache.lang] ?? (sprache === 'de' ? '/it/' : '/')) } : null;
 const einfach = w.einfach && oeffentlich('/einfach/');
 const start = pfad(sprache === 'de' ? '/' : '/it/');
 const luana = bild('portraet-fenster');

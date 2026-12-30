@@ -17,6 +17,28 @@ export const projekt = {
   // Vorsatz der Farbtoken in src/stile/tokens.css (--bw-papier).
   tokenVorsatz: 'bw',
 
+  // Der volle Name ist für einen Seitentitel zu lang, die Suche schneidet nach rund 60 Zeichen ab.
+  titelMarke: 'Brückenwerk',
+
+  sprachen: ['de-CH', 'it-CH'],
+
+  // Der Datenschutz behält die Adresse der bisherigen Seite.
+  pflichtseiten: ['/impressum/', '/neue-seite/'],
+
+  // Ladezeit: Startseite und die Seite mit den meisten Bildern.
+  messen: ['/', '/galerie-5/'],
+
+  // Adressen der bisherigen Seite, Quelle: ihre sitemap.xml vom 29. Nov. 26, dazu der Warenkorb aus ihrem Kopf.
+  // Alle Seiten behalten ihre Adresse, damit die Sichtbarkeit bei Google erhalten bleibt (Entscheid 48).
+  umzug: {
+    // Nur die zwei Adressen ohne eigene Seite: /home ist die Startseite doppelt, /cart der leere Warenkorb.
+    weiterleitungen: { '/home': '/', '/cart': '/' },
+    // Übergangsziele. Die Umstellungsprüfung lässt sie auf der richtigen Adresse nicht durch.
+    vorlaeufig: [],
+    // Jede davon muss auf eine bestehende Seite führen.
+    bisherigeAdressen: ['/', '/home', '/about', '/services', '/arbeit-und-vorgehensweise', '/galerie-5', '/contact', '/impressum', '/neue-seite', '/cart'],
+  },
+
   // Schreibweisen, die im sichtbaren Text nicht vorkommen dürfen: [Muster, Hinweis].
   schreibweisen: [
     ['Brueckenwerk|Brücken-Werk|Brückenwerk Kinder und Jugend', 'Marke falsch geschrieben, richtig ist «Brückenwerk Kinder & Jugend»'],

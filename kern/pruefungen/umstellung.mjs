@@ -6,10 +6,10 @@ import { dateien, bericht } from './dateien.mjs';
 import { unterpfad } from './server.mjs';
 import { projekt } from '../projekt.mjs';
 import { domainToUnicode } from 'node:url';
-import { weiterleitungen, bisherigeAdressen, vorlaeufig } from '../src/inhalt/weiterleitungen.js';
-import { zurueckgehalten } from '../src/inhalt/freigabe.js';
+import { zurueckgehalten } from '../freigabe.js';
 
 const b = bericht('Umstellung');
+const { weiterleitungen, bisherigeAdressen, vorlaeufig } = projekt.umzug;
 const live = process.env.SITE_STUFE === 'live';
 const hauptadresse = projekt.hauptadresse;
 // Canonical und og:url stehen in lesbarer Form, mit Umlaut. Sitemap und robots.txt in der technischen.
@@ -29,9 +29,11 @@ for (const alt of bisherigeAdressen) {
   const html = await readFile(datei, 'utf8');
   const ziel = html.match(/http-equiv="refresh" content="0;url=([^"]+)"/)?.[1];
   if (!ziel) continue;
+  // Mit noindex wertet Google die Adresse als ausgeschlossen statt als Weiterleitung, und Rang und Verweise gehen verloren.
+  if (/<meta name="robots" content="[^"]*noindex/.test(html)) b.melde(alt, 'Weiterleitung trägt noindex');
   if (!ziel.startsWith(`${unterpfad}/`)) b.melde(alt, `Weiterleitung zeigt ausserhalb der Seite: ${ziel}`);
   else if (!(await vorhanden(seitenDatei(ziel.slice(unterpfad.length))))) b.melde(alt, `Weiterleitungsziel fehlt: ${ziel}`);
-  if (weiterleitungen[alt] === undefined) b.melde(alt, 'Weiterleitung ohne Eintrag in weiterleitungen.js');
+  if (weiterleitungen[alt] === undefined) b.melde(alt, 'Weiterleitung ohne Eintrag in projekt.mjs');
 }
 
 const sitemap = await readFile('dist/sitemap-0.xml', 'utf8');
@@ -58,6 +60,7 @@ const seiten = await dateien('dist', '.html');
 
 if (live) {
   // Vorläufige Ziele sind nur auf der Testadresse erlaubt: Vor dem Livegang führt jede alte Adresse auf ihre eigene neue Seite.
+  for (const p of projekt.pflichtseiten) if (!projekt.seiten.some((s) => s.pfad === p) || zurueckgehalten.has(p)) b.melde(p, 'Pflichtseite fehlt oder ist nicht freigegeben');
   for (const alt of vorlaeufig) b.melde(alt, 'Weiterleitung hat noch ein vorläufiges Ziel');
   // 3. Auf der richtigen Adresse zeigt jede Angabe auf die Hauptadresse, ohne Unterpfad, ohne Testadresse.
   if (unterpfad !== '') b.melde('SITE_PFAD', `muss auf der richtigen Adresse leer sein, ist «${unterpfad}»`);
@@ -75,12 +78,12 @@ if (live) {
     const umleitung = /http-equiv="refresh"/.test(text);
     const kanon = text.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     if (!kanon) b.melde(ort, 'Canonical fehlt');
-    // Weiterleitungen erzeugt Astro selbst, ihr Canonical darf in technischer Form stehen.
+    // Der Canonical einer Weiterleitung darf in technischer Form stehen.
     else if (!kanon.startsWith(`${umleitung ? hauptadresse : lesbar}/`) && !kanon.startsWith(`${lesbar}/`)) b.melde(ort, `Canonical nicht in lesbarer Form oder falsch: ${kanon}`);
     else if (!kanon.endsWith('/')) b.melde(ort, `Canonical ohne Schrägstrich am Schluss: ${kanon}`);
     const ogurl = text.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
     if (!umleitung && ogurl && !ogurl.startsWith(`${lesbar}/`)) b.melde(ort, `og:url nicht in lesbarer Form: ${ogurl}`);
-    if (!umleitung && ort !== '404.html' && /<meta name="robots" content="[^"]*noindex/.test(text) && !ort.startsWith('grundlagen')) {
+    if (!umleitung && ort !== '404.html' && /<meta name="robots" content="[^"]*noindex/.test(text) && !projekt.interneSeiten.includes(`/${ort.replace(/index\.html$/, '')}`)) {
       b.melde(ort, 'noindex auf einer Seite, die in die Suche soll');
     }
   }

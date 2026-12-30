@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import roh from '../../inhalt/betrieb.json';
-import { istLive } from './stufe.js';
+import { istLive } from '../../kern/stufe.js';
 
 // Eine Quelle für Name, Person, Ort und Kontakt: Kopf, Fuss, llms.txt und strukturierte Daten lesen hier.
 // Was noch nicht bestätigt ist, bleibt null und erscheint nirgends. Erfunden wird nichts.

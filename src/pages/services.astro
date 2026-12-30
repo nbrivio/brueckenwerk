@@ -1,8 +1,8 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
 import { betrieb, franken } from '../inhalt/betrieb.js';
-import { pfad } from '../inhalt/pfad.js';
-import { lesbar } from '../inhalt/adresse.js';
+import { pfad } from '../../kern/pfad.js';
+import { lesbar } from '../../kern/adresse.js';
 
 const p = betrieb.preise;
 const anfang = lesbar(new URL(pfad('/'), Astro.site).href);
