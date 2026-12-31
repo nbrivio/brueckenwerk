@@ -17,8 +17,6 @@ const mitPreis = (text) => text.replace('{kennenlernen}', franken(betrieb.preise
 const boden = bild('portraet-boden');
 const fenster = bild('portraet-fenster');
 const raum = bild('raum-1');
-// Die Zeile unter dem Leitsatz schreibt sich: wo die Brücke gebaut wird.
-const orteDesAlltags = w.orte;
 const farben = ['sonne', 'iris'];
 const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
 ---
@@ -30,8 +28,7 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
       <div class="auftakt__text">
         <h1 id="auftakt-titel">
           {auftakt.titel}
-          <span class="verborgen">{orteDesAlltags.slice(0, -1).join(', ')} {w.und} {orteDesAlltags.at(-1)}</span>
-          {' '}<span class="tippen" aria-hidden="true" data-zeilen={JSON.stringify(orteDesAlltags)}><span class="tippen__text">{orteDesAlltags[0]}</span><span class="tippen__marke"></span></span>
+          {' '}<span class="auftakt__orte">{w.orte.slice(0, -1).join(', ')} {w.und} {w.orte.at(-1)}</span>
         </h1>
         <p class="lead">{auftakt.lead}</p>
         <p class="knoepfe">
@@ -40,8 +37,7 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
         </p>
       </div>
       <div class="auftakt__buehne">
-        <span class="auftakt__sonne" aria-hidden="true"><svg class="auftakt__rahmen" focusable="false"><path pathLength="1" /></svg></span>
-        <span class="auftakt__iris" aria-hidden="true"></span>
+        <span class="auftakt__bruecke" aria-hidden="true"><svg class="auftakt__rahmen" focusable="false"><path class="auftakt__bogen--sonne" pathLength="1" /><path class="auftakt__bogen--iris" pathLength="1" /></svg></span>
         {boden.quelle && (<Image class="bogen auftakt__bild" src={boden.quelle} alt={boden.alt} widths={[420, 640, 900, 1200]} sizes="(min-width: 56rem) 34rem, 90vw" loading="eager" fetchpriority="high" />)}
       </div>
     </div>
@@ -144,70 +140,29 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
 </Seite>
 
 <script>
-  // Der Rahmen in Sonne zeichnet sich beim Laden einmal in einem Zug: von unten links über den Bogen nach unten rechts.
-  // Die Linie folgt der Mitte des Rahmens, darum wird ihr Weg aus der Grösse der Fläche berechnet.
-  const sonne = document.querySelector<HTMLElement>('.auftakt__sonne');
-  const rahmen = sonne?.querySelector('svg');
+  // Die Brücke entsteht beim Laden einmal: ein Bogen in Sonne wächst vom linken Ufer, einer in Iris vom rechten,
+  // im Scheitel über Luana treffen sie sich. Der Weg folgt der Mitte des Rahmens und wird aus seiner Grösse berechnet.
+  const bruecke = document.querySelector<HTMLElement>('.auftakt__bruecke');
+  const rahmen = bruecke?.querySelector('svg');
   const bild = document.querySelector<HTMLElement>('.auftakt .auftakt__bild');
-  if (sonne && rahmen && bild && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (bruecke && rahmen && bild && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const [links, rechts] = rahmen.querySelectorAll('path');
     const zeichne = () => {
-      const b = sonne.offsetWidth;
-      const h = sonne.offsetHeight;
-      const r = bild.offsetLeft - sonne.offsetLeft;
+      const b = bruecke.offsetWidth;
+      const h = bruecke.offsetHeight;
+      const r = bild.offsetLeft - bruecke.offsetLeft;
       if (!b || !h || r <= 0) return false;
       const m = r / 2;
       const radius = (b - r) / 2;
       rahmen.setAttribute('viewBox', `0 0 ${b} ${h}`);
       rahmen.style.strokeWidth = `${r + 1}px`;
-      rahmen.querySelector('path')?.setAttribute('d', `M${m} ${h}V${b / 2}A${radius} ${radius} 0 0 1 ${b - m} ${b / 2}V${h}`);
+      links.setAttribute('d', `M${m} ${h}V${b / 2}A${radius} ${radius} 0 0 1 ${b / 2} ${m}`);
+      rechts.setAttribute('d', `M${b - m} ${h}V${b / 2}A${radius} ${radius} 0 0 0 ${b / 2} ${m}`);
       return true;
     };
     if (zeichne()) {
-      sonne.classList.add('auftakt__sonne--zeichnet');
-      new ResizeObserver(zeichne).observe(sonne);
+      bruecke.classList.add('auftakt__bruecke--waechst');
+      new ResizeObserver(zeichne).observe(bruecke);
     }
-  }
-</script>
-
-<script>
-  // Schreibt die Orte einmal nacheinander und bleibt beim letzten stehen. Das Ganze dauert unter fünf Sekunden,
-  // darum braucht es keinen Knopf zum Anhalten (WCAG 2.2.2). Bei reduzierter Bewegung bleibt der erste Ort stehen.
-  const tippen = document.querySelector<HTMLElement>('.tippen');
-  const feld = tippen?.querySelector('.tippen__text');
-  if (tippen && feld && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const zeilen: string[] = JSON.parse(tippen.dataset.zeilen ?? '[]');
-    let z = 0;
-    let i = zeilen[0].length;
-    let loeschen = true;
-    const takt = () => {
-      let warte;
-      if (loeschen) {
-        i -= 1;
-        warte = 24;
-        if (i <= 0) {
-          i = 0;
-          loeschen = false;
-          z += 1;
-          warte = 220;
-        }
-      } else {
-        i += 1;
-        warte = 42;
-        if (i >= zeilen[z].length) {
-          if (z === zeilen.length - 1) {
-            feld.textContent = zeilen[z];
-            tippen.classList.add('tippen--fertig');
-            return;
-          }
-          loeschen = true;
-          warte = 850;
-        }
-      }
-      feld.textContent = zeilen[z].slice(0, i);
-      window.setTimeout(takt, warte);
-    };
-    // Zeichnet sich der Rahmen, beginnt das Tippen erst danach: eins nach dem anderen.
-    const rahmenZeichnet = !!document.querySelector('.auftakt__sonne--zeichnet');
-    window.setTimeout(takt, rahmenZeichnet ? 2700 : 1100);
   }
 </script>

@@ -22,7 +22,7 @@ Stand 2. Dez. 26 gibt es weder eine Search-Console-Property noch ein Google-Unte
 
 ## Reihenfolge am Tag der Umstellung
 
-1. **Texte freigeben.** In `inhalt/start-it.json`, `inhalt/seiten/it-offerta.md`, `inhalt/seiten/it-contatto.md` und `inhalt/seiten/einfach.md` steht `freigegeben: false`. Solange das so ist, bricht der Bau für die richtige Adresse ab.
+1. **Texte freigeben.** Erledigt am 31. Dez. 26, alle Seiten stehen auf `freigegeben: true`.
 2. **Auf live umstellen.** In GitHub unter Settings, Secrets and variables, Actions, Reiter Variables drei Variablen anlegen: `SITE_STUFE` = `live`, `SITE_ADRESSE` = `https://www.xn--brckenwerk-beb.ch`, `SITE_PFAD` = `/`. Leer lassen geht nicht, dann greift der Unterpfad der Testadresse. Unter Settings, Pages die eigene Domain `www.xn--brckenwerk-beb.ch` eintragen und «Enforce HTTPS» einschalten, sobald GitHub das Zertifikat ausgestellt hat.
 3. **DNS bei Hostpoint.** `www` als CNAME auf `nbrivio.github.io`. Die Adresse ohne www mit den vier A-Einträgen von GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), damit `brückenwerk.ch` auf `www` weiterleitet. Die Einträge für Mail nicht anfassen.
 4. **Prüfen.** `npm run pruefen` läuft im Bau mit. Danach von Hand: die acht alten Adressen im Browser aufrufen, `/robots.txt` und `/sitemap-index.xml` öffnen, eine Seite in WhatsApp teilen und die Vorschau ansehen.

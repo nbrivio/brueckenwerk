@@ -1,5 +1,5 @@
 ---
-// Kopf: nur das Logo. Die Navigation liegt hinter einem runden Knopf, der beim Scrollen mitkommt,
+// Kopf: nur das Logo. Die Navigation liegt hinter einem runden Knopf, der beim Hochscrollen erscheint,
 // auf jeder Bildschirmgrösse gleich. Das Menü ist ein Dialog: Escape schliesst, der Fokus bleibt darin.
 // Ohne Skript steht die Navigation als einfache Zeile unter dem Logo.
 import { betrieb, telefonZiel } from '../inhalt/betrieb.js';
@@ -104,8 +104,10 @@ const tanzknopf = sprache === 'de' && hier === pfad('/') && oeffentlich('/tanz/'
     });
   }
 
-  // Beim Runterscrollen wird der Knopf etwas kleiner, beim Hochscrollen und oben wieder voll.
-  let zuletzt = window.scrollY;
+  // Beim Runterscrollen gehen die runden Knöpfe aus dem Bild, damit nichts den Text verdeckt.
+  // Beim Hochscrollen und ganz oben sind sie wieder da. Das Nachfedern am Seitenende (iPhone) zählt nicht als Hochscrollen.
+  const lage = () => Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+  let zuletzt = lage();
   let geplant = false;
   const wurzel = document.documentElement;
   addEventListener(
@@ -114,12 +116,12 @@ const tanzknopf = sprache === 'de' && hier === pfad('/') && oeffentlich('/tanz/'
       if (geplant) return;
       geplant = true;
       requestAnimationFrame(() => {
-        const jetzt = window.scrollY;
-        if (jetzt < 80) wurzel.classList.remove('knopf-klein');
-        else if (jetzt > zuletzt + 6) wurzel.classList.add('knopf-klein');
-        else if (jetzt < zuletzt - 6) wurzel.classList.remove('knopf-klein');
-        zuletzt = jetzt;
         geplant = false;
+        const jetzt = lage();
+        // Kleine Schritte sammeln sich, bis die Richtung klar ist.
+        if (jetzt >= 80 && Math.abs(jetzt - zuletzt) < 6) return;
+        wurzel.classList.toggle('knopf-weg', jetzt >= 80 && jetzt > zuletzt);
+        zuletzt = jetzt;
       });
     },
     { passive: true },

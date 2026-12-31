@@ -3,7 +3,7 @@ seitentitel: Per bambini e ragazzi, offerta e prezzi
 beschreibung: Accompagnamento individuale per bambini e ragazzi a Bremgarten, anche in italiano. Primo incontro CHF 70, seduta di 60 minuti CHF 125.
 titel: Siamo tutti diversi
 lead: Per questo il mio accompagnamento si adatta a te. Al tuo ritmo, alle tue domande e al luogo in cui ti senti a tuo agio.
-freigegeben: false
+freigegeben: true
 ---
 
 ## Dove ci incontriamo

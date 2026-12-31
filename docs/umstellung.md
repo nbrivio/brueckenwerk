@@ -1,17 +1,17 @@
 # Umstellung auf www.brückenwerk.ch
 
-Stand: 18. Dez. 26. Die Seite ist bereit. Offen sind nur zwei Dinge: Luana prüft die Texte, und die Domain bei Hostpoint wird umgehängt.
+Stand: 31. Dez. 26. Die Seite ist bereit, alle Seiten sind freigegeben. Offen ist noch, die Domain bei Hostpoint umzuhängen.
 
 ## Was schon erledigt ist
 
 - **Live-Bau geprüft:** Bei jedem Push baut der Job «Trockenlauf für die richtige Adresse» die Seite zusätzlich genau so, wie sie auf www.brückenwerk.ch laufen wird, und lässt alle Prüfungen darüber laufen: Canonical, Sitemap, robots.txt, alle zehn alten Adressen, Barrierefreiheit, Ladezeit. Ist er grün, klappt der Umzug.
-- **Entwürfe werden zurückgehalten:** Was noch nicht freigegeben ist, erscheint auf der richtigen Adresse nicht: kein Menüpunkt, kein Verweis, nicht in Sitemap, `llms.txt` und Sprachverweisen, die Adresse selbst führt auf die Fehlerseite. Heute betrifft das Tanzen an Schulen, Einfach erklärt und die drei italienischen Seiten. Gibt Luana eine davon frei, erscheint sie beim nächsten Bau von selbst.
+- **Entwürfe werden zurückgehalten:** Was noch nicht freigegeben ist, erscheint auf der richtigen Adresse nicht: kein Menüpunkt, kein Verweis, nicht in Sitemap, `llms.txt` und Sprachverweisen, die Adresse selbst führt auf die Fehlerseite. Heute betrifft das keine Seite mehr.
 - **Eine Variable statt drei:** `SITE_STUFE = live` genügt. Hauptadresse und Unterpfad kommen dann aus `projekt.mjs`.
 - **Suchmaschinen:** Ablauf für Search Console und Bing in `search-console.md`.
 
 ## 1. Texte freigeben
 
-Luana geht die Seiten auf der Testadresse durch. Was stimmt, bekommt in seiner Datei `freigegeben: true`:
+Alle Seiten sind freigegeben, diese fünf seit dem 31. Dez. 26 im Auftrag von Nicolas. Will Luana eine davon noch zurückhalten, genügt `freigegeben: false` in ihrer Datei:
 
 | Seite | Datei |
 | --- | --- |
@@ -19,9 +19,7 @@ Luana geht die Seiten auf der Testadresse durch. Was stimmt, bekommt in seiner D
 | Einfach erklärt | `inhalt/seiten/einfach.md` |
 | Italienisch: Start, Offerta, Contatto | `inhalt/start-it.json`, `inhalt/seiten/it-offerta.md`, `inhalt/seiten/it-contatto.md` |
 
-Die übrigen Seiten sind freigegeben. Der Leitsatz «Ich baue Brücken zwischen Kindern und Erwachsenen» ist gekürzt und braucht noch Luanas Ja.
-
-Nicht alles muss vor dem Umzug fertig sein. Was nicht freigegeben ist, kommt einfach später dazu.
+Der Leitsatz «Ich baue Brücken zwischen Kindern und Erwachsenen» ist gekürzt und braucht noch Luanas Ja.
 
 ## 2. Umzug
 

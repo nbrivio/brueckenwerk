@@ -31,12 +31,15 @@
   width: 3.5rem; height: 3.5rem; padding: 0; border: 0; border-radius: 50%;
   background: var(--n-muschel);
   box-shadow: 0 0 0 1px color-mix(in oklch, var(--n-tief) 16%, transparent), 0 6px 22px rgb(20 46 51 / 0.1);
-  cursor: pointer; transition: transform 0.25s var(--n-weich), background 0.25s, scale 0.45s var(--n-weich);
+  cursor: pointer; transition: transform 0.25s var(--n-weich), background 0.25s, translate 0.35s var(--n-weich);
   transform-origin: 50% 50%;
 }
-/* Beim Runterscrollen tritt der Knopf leicht zurück, beim Hochscrollen kommt er wieder. */
-html.knopf-klein .rundknopf:not(.rundknopf--zu) { scale: 0.84; }
-@media (prefers-reduced-motion: reduce) { .rundknopf { transition: background 0.25s; } }
+/* Beim Runterscrollen gehen die Knöpfe aus dem Bild, beim Hochscrollen kommen sie wieder.
+   Mit der Tastatur bleiben sie erreichbar: Der Fokus holt sie zurück. */
+html.knopf-weg :is(.rundknopf:not(.rundknopf--zu), .tanzknopf):not(:focus-visible) { translate: 0 calc(-100% - 2.5rem); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .rundknopf { transition: background 0.25s; } .tanzknopf { transition: none; } }
+/* Der Fokus wartet nicht auf die Bewegung: Der Knopf steht sofort da. */
+:is(.rundknopf, .tanzknopf):focus-visible { transition: none; }
 html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
 @media (hover: hover) { .rundknopf:hover { transform: scale(1.05); background: #fff; } }
 .rundknopf:focus-visible { outline: 3px solid var(--bw-tonrot); outline-offset: 4px; }
@@ -54,9 +57,8 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
   position: fixed; z-index: 30; top: clamp(1rem, 2.2vw, 1.6rem); right: calc(var(--rand) + 3.5rem + 0.75rem);
   display: grid; place-content: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
   background: var(--bw-takt); box-shadow: 0 6px 22px rgb(20 46 51 / 0.14);
-  transition: transform 0.25s var(--n-weich), scale 0.45s var(--n-weich); transform-origin: 50% 50%;
+  transition: transform 0.25s var(--n-weich), translate 0.35s var(--n-weich); transform-origin: 50% 50%;
 }
-html.knopf-klein .tanzknopf { scale: 0.84; }
 .tanzknopf:focus-visible { outline: 3px solid var(--bw-tonrot); outline-offset: 4px; }
 @media (hover: hover) { .tanzknopf:hover { transform: scale(1.05); } }
 .tanzfigur { width: 2.3rem; height: 2.3rem; overflow: visible; }
@@ -175,20 +177,13 @@ html.knopf-klein .tanzknopf { scale: 0.84; }
   background: inherit; border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none;
 }
 
-/* Auftakt: plakativ wie ein Plakat. Der Leitsatz gross, rechts eine Brücke aus zwei Bögen,
-   die auf dem Wasser der Fragenpaare steht: ein grosser in Sonne mit Luana darin, ein kleiner in Iris.
-   Beim Laden steigen die Bögen einmal aus dem Wasser auf, bei reduzierter Bewegung stehen sie einfach da. */
+/* Auftakt: plakativ wie ein Plakat. Der Leitsatz gross, rechts die Brücke: links Sonne für die Kinder,
+   rechts Iris für die Erwachsenen, wie bei den Fragenpaaren darunter. Luana steht, wo sich beide treffen. */
 .neu .auftakt { padding-block: clamp(0.75rem, 2.5vw, 2.25rem) 0; overflow: clip; }
 .neu .auftakt__raster { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(3rem, 7vw, 8rem); align-items: stretch; min-height: min(calc(100svh - 6rem), 52rem); }
 .neu .auftakt__text { display: flex; flex-direction: column; justify-content: center; padding-bottom: calc(var(--n-raum) * 0.5 + var(--n-woelbung)); position: relative; z-index: 1; }
 .neu .auftakt h1 { font-size: clamp(2.4rem, 1.3rem + 2.6vw, 4rem); line-height: 1.02; letter-spacing: -0.045em; font-weight: 480; max-width: 16ch; margin-bottom: clamp(2rem, 3.5vw, 2.75rem); }
-.neu .tippen { display: block; min-height: 1lh; white-space: nowrap; font-weight: 300; color: var(--n-seegruen); }
-.neu .tippen__marke { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.04em; border-radius: 2px; background: var(--n-sonne); }
-@media (prefers-reduced-motion: no-preference) {
-  .neu .tippen__marke { animation: n-blinken 1.05s steps(1) infinite; }
-}
-@keyframes n-blinken { 50% { opacity: 0; } }
-.neu .tippen--fertig .tippen__marke { visibility: hidden; }
+.neu .auftakt__orte { display: block; margin-top: 0.7em; font-size: 0.5em; line-height: 1.2; letter-spacing: -0.03em; font-weight: 400; color: var(--n-seegruen); text-wrap: balance; }
 .neu .knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(2.25rem, 3.5vw, 3rem); }
 /* Neben dem Knopf nur noch ein leiser Link zur anderen Sprache: ein Zeichen in Iris, darunter eine Linie. */
 .neu .sprachfrage { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; color: var(--n-tief); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; }
@@ -197,24 +192,22 @@ html.knopf-klein .tanzknopf { scale: 0.84; }
 
 /* Die Bühne rechts: Bögen stehen unten auf, reichen über den rechten Rand hinaus. */
 .neu .auftakt__buehne { position: relative; min-height: 32rem; }
-.neu .auftakt__sonne, .neu .auftakt__iris, .neu .auftakt__bild { position: absolute; bottom: 0; border-radius: var(--n-bogen); }
+.neu .auftakt__bruecke, .neu .auftakt__bild { position: absolute; bottom: 0; border-radius: var(--n-bogen); }
 /* Das Wasser der Fragenpaare liegt vor den Bögen: sie stehen darin. */
 .neu .fragen { z-index: 2; }
-.neu .auftakt__sonne { z-index: 1; left: 0; right: 0; top: clamp(0.5rem, 3vw, 2.5rem); background: var(--n-sonne); }
-.neu .auftakt__iris { left: -24%; width: 40%; height: 46%; background: var(--n-iris); }
+.neu .auftakt__bruecke { z-index: 1; left: 0; right: 0; top: clamp(0.5rem, 3vw, 2.5rem); background: linear-gradient(90deg, var(--n-sonne) 50%, var(--n-iris) 50%); }
 .neu .auftakt .auftakt__bild { --rahmen: clamp(1.25rem, 3vw, 2.75rem); z-index: 1; left: var(--rahmen); top: calc(clamp(0.5rem, 3vw, 2.5rem) + var(--rahmen)); width: calc(100% - 2 * var(--rahmen)); height: calc(100% - clamp(0.5rem, 3vw, 2.5rem) - var(--rahmen)); max-width: none; object-fit: cover; object-position: 50% 35%; }
-.neu .auftakt__rahmen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--n-sonne); stroke-dasharray: 1 1; stroke-dashoffset: 1; visibility: hidden; }
-/* Beim Laden zeichnet sich nur der Rahmen in Sonne, in einem Zug von unten links über den Bogen nach unten rechts.
-   Luana und der Bogen in Iris stehen von Anfang an. Ohne Skript oder bei reduzierter Bewegung steht der Rahmen gleich da.
-   Kommt das Skript nicht, füllt sich der Bogen trotzdem. */
+.neu .auftakt__rahmen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-dasharray: 1 1; stroke-dashoffset: 1; visibility: hidden; }
+.neu .auftakt__bogen--sonne { stroke: var(--n-sonne); }
+.neu .auftakt__bogen--iris { stroke: var(--n-iris); }
+/* Beim Laden wachsen beide Bögen gleichzeitig von ihrem Ufer und treffen sich im Scheitel. Danach bewegt sich nichts.
+   Luana steht von Anfang an. Bei reduzierter Bewegung oder ohne Skript steht die Brücke gleich da. */
 @media (prefers-reduced-motion: no-preference) {
-  .mit-skript .neu .auftakt__sonne { animation: n-fuellen 0.3s 2.6s backwards; }
-  .mit-skript .neu .auftakt__sonne--zeichnet { animation-delay: 2.1s; }
-  .neu .auftakt__sonne--zeichnet .auftakt__rahmen { visibility: visible; animation: n-zeichnen 2.2s var(--n-weich) 0.2s forwards; }
+  .mit-skript .neu .auftakt__bruecke { animation: n-fuellen 0.01s 2.3s backwards; }
+  .neu .auftakt__bruecke--waechst .auftakt__rahmen { visibility: visible; animation: n-zeichnen 1.9s var(--n-weich) 0.3s forwards; }
 }
 @keyframes n-zeichnen { to { stroke-dashoffset: 0; } }
-@keyframes n-fuellen { from { background-color: transparent; } }
-
+@keyframes n-fuellen { from { background-size: 0 0; background-repeat: no-repeat; } }
 
 /* Eine Frage, zwei Antworten */
 .neu .fragen { background: var(--n-tief); color: var(--n-muschel); padding-bottom: var(--n-raum); }
@@ -289,14 +282,12 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 
 @media (max-width: 56rem) {
   .neu :is(.auftakt__raster, .haltung__raster, .person__raster, .anfang__raster) { grid-template-columns: minmax(0, 1fr); }
-  .neu .tippen { white-space: normal; }
   .neu .auftakt__raster { min-height: 0; gap: 0; }
   .neu .auftakt__text { padding-bottom: clamp(2.5rem, 8vw, 4rem); }
   /* Feste Höhe statt Seitenverhältnis: Safari gab der Bühne sonst keine Höhe, und Luana fehlte auf dem iPhone. */
   .neu .auftakt__buehne { min-height: 0; height: min(86vw, 25rem); margin-inline: calc(-1 * var(--rand)); }
-  .neu .auftakt__sonne { left: 14%; right: 4%; top: 0; }
-  .neu .auftakt__iris { left: -6%; width: 26%; height: 38%; }
-  .neu .auftakt .auftakt__bild { --rahmen: 1.1rem; left: calc(14% + var(--rahmen)); top: var(--rahmen); width: calc(82% - 2 * var(--rahmen)); height: calc(100% - var(--rahmen)); }
+  .neu .auftakt__bruecke { left: 9%; right: 9%; top: 0; }
+  .neu .auftakt .auftakt__bild { --rahmen: 1.1rem; left: calc(9% + var(--rahmen)); top: var(--rahmen); width: calc(82% - 2 * var(--rahmen)); height: calc(100% - var(--rahmen)); }
   .neu .fragen__paar { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   /* Auf dem Handy sind die Bögen fast so breit wie der Bildschirm: oben flacher, damit sie nicht zu viel Höhe schlucken. */
   .neu :is(.insel, .ort) { border-radius: 50% 50% 0 0 / 6.5rem 6.5rem 0 0; }
@@ -310,12 +301,11 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 }
 
 /* Handy ruhiger (18. Dez. 26): klare Hierarchie, ein Akzent pro Bildschirm, gleichmässige Abstände.
-   Leitsatz in drei Zeilen, der Ort läuft im Satz weiter und ist nur farbig. Im Kopf zwei gleich helle Knöpfe. */
+   Leitsatz in drei Zeilen, darunter kleiner die Orte. Im Kopf zwei gleich helle Knöpfe. */
 @media (max-width: 56rem) {
   .neu .auftakt { padding-top: 0.5rem; }
   .neu .auftakt h1 { font-size: clamp(1.7rem, 0.85rem + 3.6vw, 2.6rem); line-height: 1.08; letter-spacing: -0.04em; max-width: none; margin-bottom: 1.25rem; }
-  .neu .tippen { display: inline; min-height: 0; white-space: normal; }
-  .neu .auftakt__iris { display: none; }
+  .neu .auftakt__orte { margin-top: 0.5em; font-size: 0.66em; }
   .neu .lead { font-size: 1.0625rem; line-height: 1.55; }
   .neu .knoepfe { gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
   .neu .knopf { min-height: 3rem; padding: 0.7rem 1.5rem; }

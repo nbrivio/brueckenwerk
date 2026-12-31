@@ -3,7 +3,7 @@ seitentitel: Tanz und Bewegung an Heilpädagogischen Schulen
 beschreibung: Hip-Hop für Kinder und Jugendliche an Heilpädagogischen Schulen, mit Luana Keiser. Wöchentlich oder als Projektwoche, für 6 bis 20 Kinder.
 titel: Tanzen, bewegen, Freude erleben
 lead: Ich gebe Tanz- und Bewegungslektionen an Heilpädagogischen Schulen. Im Mittelpunkt stehen die Freude an Bewegung, der eigene Körper und das gemeinsame Tanzen.
-freigegeben: false
+freigegeben: true
 ---
 
 ## Was in einer Lektion passiert
