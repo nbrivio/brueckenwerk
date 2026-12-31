@@ -3,7 +3,7 @@ seitentitel: Einfach erklärt, wer Luana ist
 beschreibung: Luana Keiser hilft Kindern und Jugendlichen in Bremgarten. Hier steht in einfacher Sprache, was sie macht, was es kostet und wie du sie erreichst.
 titel: Einfach erklärt
 lead: Hier steht alles Wichtige in einfacher Sprache. Mit kurzen Sätzen.
-freigegeben: false
+freigegeben: true
 ---
 
 ## Wer ist Luana?
