@@ -2,13 +2,15 @@
 // Eine Seite ist ein Entwurf, solange in einer ihrer Textdateien (projekt.mjs, «quellen») «freigegeben» auf false steht.
 // Auf der Testadresse erscheint alles. Auf der richtigen Adresse wird ein Entwurf zurückgehalten:
 // nicht ausgeliefert, nicht in der Sitemap, nicht in llms.txt. Verweise darauf prüft die Website mit «oeffentlich».
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { projekt } from './projekt.mjs';
 
 const live = process.env.SITE_STUFE === 'live';
 
 function freigegeben(quelle) {
   if (!quelle.startsWith('inhalt/')) return true;
+  // Ein Ordner als Quelle ist freigegeben, wenn es alle Dateien darin sind.
+  if (statSync(quelle).isDirectory()) return readdirSync(quelle).every((name) => freigegeben(`${quelle}/${name}`));
   const text = readFileSync(quelle, 'utf8');
   if (quelle.endsWith('.json')) return JSON.parse(text).freigegeben !== false;
   if (quelle.endsWith('.md')) return !/^freigegeben:\s*false\s*$/m.test(text.split(/^---\s*$/m)[1] ?? '');

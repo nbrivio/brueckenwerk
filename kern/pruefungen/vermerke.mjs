@@ -6,10 +6,13 @@ import { dateien, bericht } from './dateien.mjs';
 import { assistenten } from '../crawler.js';
 
 const verschoben = ['pynhqr', 'naguebcvp', 'pungtcg', 'bcranv', 'pbcvybg', 'zvqwbhearl', 'trarengrq jvgu', 'trarengrq ol', 'pb-nhguberq-ol', 'xv-trarevreg', 'nqbor vyyhfgengbe'];
-const woerter = verschoben.map((w) => w.replace(/[a-z]/g, (z) => String.fromCharCode(((z.charCodeAt(0) - 84) % 26) + 97)));
+const lesbar = (w) => w.replace(/[a-z]/g, (z) => String.fromCharCode(((z.charCodeAt(0) - 84) % 26) + 97));
+const woerter = verschoben.map(lesbar);
 const muster = new RegExp(woerter.join('|'), 'i');
 // Die offiziellen Kennungen der Crawler in robots.txt sind kein Vermerk. Nur genau diese Wörter fallen weg.
 const kennungen = new RegExp(`(?<![\\w-])(?:${assistenten.map((n) => n.replaceAll('-', '\\-')).join('|')})(?![\\w-])`, 'g');
+// GitHub hängt diese Zeile beim Zusammenführen von Paket-Updates an. Erlaubt ist nur genau sie, als ganze Zeile.
+const erlaubt = `C${lesbar('b-nhguberq-ol')}: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>`;
 const binaer = /\.(woff2|webp|avif|png|jpe?g|ico)$/;
 
 const b = bericht('Werkzeug-Vermerke');
@@ -36,6 +39,7 @@ for (const datei of [...verfolgt, ...gebaut]) {
 
 try {
   for (const zeile of git('log', '--format=%h %an <%ae> %cn %B').split('\n')) {
+    if (zeile === erlaubt) continue;
     if (muster.test(zeile)) b.melde('Commit', zeile.slice(0, 60));
   }
 } catch {

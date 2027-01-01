@@ -53,6 +53,8 @@ for (const datei of seiten) {
   for (const pflicht of ['robots', 'theme-color', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:locale', 'twitter:card']) {
     if (!meta(pflicht)) b.melde(ort, `Angabe ${pflicht} fehlt`);
   }
+  const vorschau = meta('og:image');
+  if (vorschau && !(await vorhanden(join('dist', decodeURI(new URL(vorschau).pathname).slice(unterpfad.length))))) b.melde(ort, `Vorschaubild fehlt: ${vorschau}`);
   if (meta('og:image:width') !== '1200' || meta('og:image:height') !== '630') b.melde(ort, 'Vorschaubild ist nicht 1200 auf 630');
   if (!metas.some((m) => attribut(m, 'http-equiv') === 'content-security-policy')) b.melde(ort, 'Content Security Policy fehlt');
   if (/unsafe-inline|unsafe-eval/.test(kopf)) b.melde(ort, 'Content Security Policy ist aufgeweicht');
@@ -152,7 +154,7 @@ for (const datei of seiten) {
   if (!projekt.seiten.some((seite) => `${unterpfad}${seite.pfad}` === adresse)) b.melde(ort, 'fehlt in projekt.mjs unter «seiten»');
 }
 
-for (const datei of ['robots.txt', 'llms.txt', '404.html', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'vorschau.jpg']) {
+for (const datei of ['robots.txt', 'llms.txt', '404.html', 'apple-touch-icon.png', ...projekt.symbole.map(([name]) => name)]) {
   if (!(await vorhanden(join('dist', datei)))) b.melde(datei, 'fehlt');
 }
 

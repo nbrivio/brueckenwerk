@@ -349,6 +349,8 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 .neu .zeilenliste dd { margin: 0; font-family: var(--bw-font-titel); font-weight: 450; font-size: var(--n-fs-h3); letter-spacing: -0.03em; white-space: nowrap; }
 .neu .wege { display: flex; flex-direction: column; gap: 0.25rem; }
 .neu .wege a { width: fit-content; font-family: var(--bw-font-titel); font-weight: 450; font-size: clamp(1.9rem, 1rem + 3.4vw, 3.6rem); line-height: 1.1; letter-spacing: -0.045em; text-decoration: none; overflow-wrap: anywhere; }
+/* Die Mailadresse bleibt auf einer Zeile, auch am schmalsten Telefon. */
+.neu .wege a[href^='mailto:'] { font-size: min(7.2vw, clamp(1.9rem, 1rem + 3.4vw, 3.6rem)); white-space: nowrap; }
 @media (hover: hover) { .neu .wege a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; } }
 .neu .kontakt__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
 .neu .kontakt__raster address { font-style: normal; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.6; margin-bottom: 0.75rem; }
@@ -459,14 +461,16 @@ html:not(.mit-skript) .neu .irrweg__hinweis { visibility: hidden; }
 .mit-skript .neu .irrweg__bogen--mittel:not(.sitzt) { --x: 26cqi; --y: -10cqi; --r: 90deg; }
 .mit-skript .neu .irrweg__bogen--klein:not(.sitzt) { --x: -21cqi; --y: -38cqi; --r: 168deg; }
 @media (prefers-reduced-motion: no-preference) {
-  .mit-skript .neu .irrweg__bogen:not(.sitzt) span { animation: n-wackeln 1.6s ease-in-out infinite alternate; }
-  .mit-skript .neu .irrweg__bogen--mittel:not(.sitzt) span { animation-duration: 1.9s; animation-delay: -0.6s; }
-  .mit-skript .neu .irrweg__bogen--klein:not(.sitzt) span { animation-duration: 1.3s; animation-delay: -0.3s; }
-  @media (hover: hover) { .neu .irrweg__bogen:not(.sitzt):hover span { animation-duration: 0.35s; } }
+  /* Nach knapp fünf Sekunden liegen sie still. Wer darüberfährt, stupst sie nochmals an. */
+  .mit-skript .neu .irrweg__bogen:not(.sitzt) span { animation: n-wackeln 2.4s ease-in-out 2; }
+  .mit-skript .neu .irrweg__bogen--mittel:not(.sitzt) span { animation-delay: -0.6s; }
+  .mit-skript .neu .irrweg__bogen--klein:not(.sitzt) span { animation-duration: 2.1s; animation-delay: -0.3s; }
+  @media (hover: hover) { .mit-skript .neu .irrweg__bogen:not(.sitzt):hover span { animation: n-stupsen 0.5s ease-in-out 3; } }
   .neu .irrweg__stapel.steht { animation: n-hupfen 0.7s cubic-bezier(0.34, 1.45, 0.5, 1) 0.6s; }
 }
 @media (prefers-reduced-motion: reduce) { .neu .irrweg__bogen { transition: none; } }
-@keyframes n-wackeln { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes n-wackeln { 25% { rotate: -3deg; } 75% { rotate: 3deg; } }
+@keyframes n-stupsen { 25% { rotate: -3deg; } 75% { rotate: 3deg; } }
 @keyframes n-hupfen { 40% { translate: 0 -6cqi; scale: 1.03 0.98; } 70% { translate: 0 0; scale: 0.98 1.02; } }
 @media (max-width: 56rem) {
   .neu .irrweg__raster { grid-template-columns: minmax(0, 1fr); min-height: 0; }

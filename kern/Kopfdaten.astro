@@ -9,9 +9,13 @@ import { lesbar } from './adresse.js';
 interface Props {
   /** Titel ohne Markenname, der Kern hängt ihn an. */
   titel: string;
+  /** Der Titel ist fertig, der Kern hängt nichts an. */
+  titelFertig?: boolean;
   beschreibung: string;
-  /** Beschreibt das Vorschaubild /vorschau.jpg (1200 auf 630). */
+  /** Beschreibt das Vorschaubild. */
   vorschauText: string;
+  /** Eigenes Vorschaubild der Seite, 1200 auf 630, als Pfad mit Unterpfad. Ohne Angabe gilt /vorschau.jpg. */
+  vorschaubild?: string;
   /** Farbe der Browserleiste. */
   farbe: string;
   sprache?: string;
@@ -26,19 +30,22 @@ interface Props {
   /** Art des Betriebs nach schema.org und zusätzliche Angaben dazu. */
   art?: string;
   betriebsdaten?: Record<string, unknown>;
+  /** Zusätzliche Angaben zur Seite und zur Website in den strukturierten Daten. */
+  seitendaten?: Record<string, unknown>;
+  websitedaten?: Record<string, unknown>;
   /** Weitere Einträge für die strukturierten Daten. */
   daten?: Record<string, unknown>[];
 }
 
-const { titel, beschreibung, vorschauText, farbe, sprache = projekt.sprachen[0], intern = false, schriften = [], fassungen = {}, brotkrumen = [], art = 'LocalBusiness', betriebsdaten = {}, daten = [] } = Astro.props;
+const { titel, titelFertig = false, beschreibung, vorschauText, vorschaubild = pfad('/vorschau.jpg'), farbe, sprache = projekt.sprachen[0], intern = false, schriften = [], fassungen = {}, brotkrumen = [], art = 'LocalBusiness', betriebsdaten = {}, seitendaten = {}, websitedaten = {}, daten = [] } = Astro.props;
 
 const marke = projekt.titelMarke || betrieb.name;
-const seitentitel = titel.includes(marke) ? titel : `${titel} | ${marke}`;
+const seitentitel = titelFertig || titel.includes(marke) ? titel : `${titel} | ${marke}`;
 const voll = (ziel: string) => lesbar(new URL(pfad(ziel), Astro.site).href);
 const adresse = lesbar(new URL(Astro.url.pathname, Astro.site).href);
 const anfang = voll('/');
 // Vorschau-Dienste rufen das Bild ab, darum bleibt seine Adresse in der technischen Form.
-const vorschau = new URL(pfad('/vorschau.jpg'), Astro.site).href;
+const vorschau = new URL(vorschaubild, Astro.site).href;
 const finden = istLive && !intern;
 const andere = Object.entries(fassungen);
 
@@ -61,7 +68,7 @@ const graph = {
       address: ohneLeere({ '@type': 'PostalAddress', streetAddress: betrieb.strasse, postalCode: betrieb.plz, addressLocality: betrieb.ort, addressCountry: 'CH' }),
       ...betriebsdaten,
     }),
-    { '@type': 'WebSite', '@id': `${anfang}#website`, url: anfang, name: betrieb.name, inLanguage: projekt.sprachen, publisher: { '@id': `${anfang}#betrieb` } },
+    { '@type': 'WebSite', '@id': `${anfang}#website`, url: anfang, name: betrieb.name, inLanguage: projekt.sprachen, publisher: { '@id': `${anfang}#betrieb` }, ...websitedaten },
     ohneLeere({
       '@type': 'WebPage',
       '@id': `${adresse}#seite`,
@@ -72,6 +79,7 @@ const graph = {
       isPartOf: { '@id': `${anfang}#website` },
       about: { '@id': `${anfang}#betrieb` },
       breadcrumb: brotkrumen.length ? { '@id': `${adresse}#pfad` } : null,
+      ...seitendaten,
     }),
     ...(brotkrumen.length
       ? [{ '@type': 'BreadcrumbList', '@id': `${adresse}#pfad`, itemListElement: [['Start', '/'], ...brotkrumen].map(([name, ziel], i) => ({ '@type': 'ListItem', position: i + 1, name, item: voll(ziel) })) }]
@@ -96,8 +104,7 @@ const graphText = JSON.stringify(graph).replaceAll('<', '\\u003c');
 {andere.length > 1 && <link rel="alternate" hreflang="x-default" href={voll(andere[0][1])} />}
 <meta name="theme-color" content={farbe} />
 <meta name="format-detection" content="telephone=no" />
-<link rel="icon" href={pfad('/favicon.ico')} sizes="32x32" />
-<link rel="icon" href={pfad('/favicon.svg')} type="image/svg+xml" />
+{projekt.symbole.map(([datei, sizes, type]) => <link rel="icon" href={pfad(datei)} sizes={sizes || undefined} type={type || undefined} />)}
 <link rel="apple-touch-icon" href={pfad('/apple-touch-icon.png')} />
 {schriften.map((schrift) => <link rel="preload" href={schrift} as="font" type="font/woff2" crossorigin />)}
 <meta property="og:type" content="website" />
