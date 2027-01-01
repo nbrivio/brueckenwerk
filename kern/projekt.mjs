@@ -10,7 +10,10 @@ const vorgabe = {
   // Kurze Marke für den Seitentitel, wenn der volle Name die Titel über 60 Zeichen treibt. Leer heisst: voller Name.
   titelMarke: '',
   sprachen: ['de-CH'],
+  // Zeichen für den Browser-Reiter aus public/: [Datei, Grösse, Typ]. Leere Angaben fallen weg.
+  symbole: [['/favicon.ico', '32x32', ''], ['/favicon.svg', '', 'image/svg+xml']],
   // Wörter der Marke, die gegen eine Textregel verstossen dürfen, etwa ein Name mit langem Strich.
+  // Auch ein einzelner Satzteil, den die Kundschaft so abgenommen hat. Er gilt nur Wort für Wort, mit Begründung daneben.
   erlaubteWoerter: [],
   // Verbotene Schreibweisen: [Muster, Hinweis].
   schreibweisen: [],
