@@ -220,6 +220,11 @@ html:not(.mit-skript) .rundknopf:not(.rundknopf--zu) { display: none; }
 .neu .reiter .wahl { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 999px; appearance: none; cursor: pointer; }
 .neu .reiter span { position: relative; pointer-events: none; }
 .neu .reiter label:has(:checked) { background: var(--n-sonne); color: var(--n-tief); }
+/* Die gelbe Fläche gleitet zum gewählten Wort. Lage und Breite setzt das Skript der Startseite, ohne Skript gibt es keine Umschaltung. */
+.neu .reiter--gleitet { position: relative; }
+.neu .reiter--gleitet::before { content: ''; position: absolute; top: 0.35rem; bottom: 0.35rem; left: 0; width: var(--breite); translate: var(--links) 0; border-radius: 999px; background: var(--n-sonne); }
+.neu .reiter--gleitet label:has(:checked) { background: none; }
+@media (forced-colors: active) { .neu .reiter--gleitet::before { background: Highlight; forced-color-adjust: none; } }
 .neu .reiter .wahl:focus-visible { outline: 3px solid var(--n-sonne); outline-offset: 3px; }
 @media (hover: hover) { .neu .reiter label:not(:has(:checked)):hover { background: color-mix(in oklch, var(--n-muschel) 20%, transparent); } }
 .neu .fragen__paar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2.25rem); }
@@ -240,6 +245,17 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 .neu .fragen:has(.reiter label:nth-of-type(3) :checked) .antwort:nth-child(3),
 .neu .fragen:has(.reiter label:nth-of-type(4) :checked) .antwort:nth-child(4) { visibility: visible; }
 .neu .fragen :focus-visible { outline-color: var(--n-sonne); }
+
+/* Die Antworten wechseln weich, zuerst die für das Kind, kurz danach die für die Erwachsenen. */
+@media (prefers-reduced-motion: no-preference) {
+  .neu .reiter--bereit::before { transition: translate 0.45s var(--n-weich), width 0.45s var(--n-weich); }
+  .neu .reiter label { transition: color 0.25s, background 0.25s; }
+  .mit-skript .neu .antwort { opacity: 0; translate: 0 0.6rem; transition: opacity 0.15s, translate 0s 0.15s, visibility 0s 0.15s; }
+  .mit-skript .neu .fragen:has(.reiter label:nth-of-type(1) :checked) .antwort:nth-child(1),
+  .mit-skript .neu .fragen:has(.reiter label:nth-of-type(2) :checked) .antwort:nth-child(2),
+  .mit-skript .neu .fragen:has(.reiter label:nth-of-type(3) :checked) .antwort:nth-child(3) { opacity: 1; translate: 0 0; transition: opacity 0.4s var(--wart, 0.15s), translate 0.55s var(--n-weich) var(--wart, 0.15s), visibility 0s var(--wart, 0.15s); }
+  .neu .insel--iris { --wart: 0.3s; }
+}
 
 /* Haltung */
 .neu .haltung { background: var(--n-iris); padding-bottom: var(--n-raum); }
