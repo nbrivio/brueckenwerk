@@ -140,6 +140,22 @@ const kontakt = pfad(sprache === 'it' ? '/it/contatto/' : '/contact/');
 </Seite>
 
 <script>
+  // Umschalter: Die gelbe Fläche folgt dem gewählten Wort. Beim Laden steht sie ohne Bewegung am richtigen Ort.
+  const reiter = document.querySelector<HTMLElement>('.reiter');
+  if (reiter) {
+    const folge = () => {
+      const wort = reiter.querySelector(':checked')?.closest('label');
+      if (!wort) return;
+      reiter.style.setProperty('--links', `${wort.offsetLeft}px`);
+      reiter.style.setProperty('--breite', `${wort.offsetWidth}px`);
+    };
+    reiter.classList.add('reiter--gleitet');
+    folge();
+    requestAnimationFrame(() => requestAnimationFrame(() => reiter.classList.add('reiter--bereit')));
+    reiter.addEventListener('change', folge);
+    new ResizeObserver(folge).observe(reiter);
+  }
+
   // Die Brücke entsteht beim Laden einmal: ein Bogen in Sonne wächst vom linken Ufer, einer in Iris vom rechten,
   // im Scheitel über Luana treffen sie sich. Der Weg folgt der Mitte des Rahmens und wird aus seiner Grösse berechnet.
   const bruecke = document.querySelector<HTMLElement>('.auftakt__bruecke');
