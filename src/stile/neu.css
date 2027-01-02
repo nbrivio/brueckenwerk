@@ -366,6 +366,7 @@ html:not(.mit-skript) .neu .reiter { display: none; }
 .neu .zeilenliste dt { font-family: var(--bw-font-titel); font-weight: 450; font-size: var(--n-fs-h3); letter-spacing: -0.03em; line-height: 1.15; }
 .neu .zeilenliste dt small { display: block; margin-top: 0.35rem; font-family: var(--bw-font-text); font-size: 1rem; letter-spacing: 0; color: color-mix(in oklch, var(--n-tief) 78%, var(--n-muschel)); }
 .neu .zeilenliste dd { margin: 0; font-family: var(--bw-font-titel); font-weight: 450; font-size: var(--n-fs-h3); letter-spacing: -0.03em; white-space: nowrap; }
+.neu .werdegang > p { max-width: 42rem; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.65; margin-block: 1rem 2rem; }
 .neu .wege { display: flex; flex-direction: column; gap: 0.25rem; }
 .neu .wege a { width: fit-content; font-family: var(--bw-font-titel); font-weight: 450; font-size: clamp(1.9rem, 1rem + 3.4vw, 3.6rem); line-height: 1.1; letter-spacing: -0.045em; text-decoration: none; overflow-wrap: anywhere; }
 /* Die Mailadresse bleibt auf einer Zeile, auch am schmalsten Telefon. */

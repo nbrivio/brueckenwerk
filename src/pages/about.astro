@@ -1,5 +1,14 @@
 ---
 import Unterseite from '../components/Unterseite.astro';
+import { werdegang } from '../inhalt/werdegang.js';
 ---
 
-<Unterseite id="ueber-mich" adresse="/about/" ton="iris" bild="portraet-fenster" bogen="sonne" />
+<Unterseite id="ueber-mich" adresse="/about/" ton="iris" bild="portraet-fenster" bogen="sonne">
+  <section class="werdegang" aria-labelledby="werdegang-titel">
+    <h2 id="werdegang-titel">Mein Weg bis hierher</h2>
+    <p>Angefangen habe ich im Büro, mit einer Lehre als Kauffrau. Über ein Praktikum in Hohenrain bin ich zur Sozialpädagogik gekommen.</p>
+    <dl class="zeilenliste">
+      {werdegang.stationen.map((s) => (<div><dt>{s.was}<small>{s.wo}</small></dt><dd>{s.jahre}</dd></div>))}
+    </dl>
+  </section>
+</Unterseite>

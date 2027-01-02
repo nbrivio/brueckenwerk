@@ -11,6 +11,7 @@ import Kopf from '../components/Kopf.astro';
 import Hinweisband from '../components/Hinweisband.astro';
 import Fuss from '../components/Fuss.astro';
 import { betrieb, zeitenDaten } from '../inhalt/betrieb.js';
+import { werdegang } from '../inhalt/werdegang.js';
 import { farbtoken } from '../../kern/kontrast.js';
 import { istLive } from '../../kern/stufe.js';
 import { pfad } from '../../kern/pfad.js';
@@ -44,7 +45,7 @@ const betriebsdaten = {
   founder: { '@id': `${kennung}person` },
   ...(betrieb.instagram && { sameAs: [betrieb.instagram] }),
 };
-const person = { '@type': 'Person', '@id': `${kennung}person`, name: betrieb.person, jobTitle: betrieb.beruf, knowsLanguage: ['de-CH', 'it'], worksFor: { '@id': `${kennung}betrieb` } };
+const person = { '@type': 'Person', '@id': `${kennung}person`, name: betrieb.person, jobTitle: betrieb.beruf, alumniOf: { '@type': 'EducationalOrganization', name: werdegang.abschluss }, knowsLanguage: ['de-CH', 'it'], worksFor: { '@id': `${kennung}betrieb` } };
 ---
 
 <!doctype html>
