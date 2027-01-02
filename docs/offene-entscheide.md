@@ -11,7 +11,7 @@
 | 17 | Räume mieten: Die neue Seite übernimmt das Angebot aus dem Titel der bisherigen in einem kurzen Abschnitt. | Mit Luana bestätigen und Bedingungen ergänzen | Luana |
 | 18 | Gibt es WhatsApp, Threema und eine Online-Terminbuchung wirklich? Die bisherige Datenschutzerklärung nennt sie. | Die neue Erklärung nennt nur Telefon und E-Mail. Kommt ein Weg dazu, gehört er in die Erklärung. Threema wäre für diese Zielgruppe der passendere Weg als WhatsApp | Luana |
 | 20 | Arbeitsfelder: Die bisherige Seite nennt Beratungsstellen und Menschen mit Beeinträchtigung, die Mastergrundlage nur Kinder und Jugendliche. | Auf das eingrenzen, was Luana heute anbietet | Luana |
-| 21 | Ausbildung und Berufserfahrung fehlen auf «Über mich». | Abschluss, Schule und Jahre nennen. Das ist für Eltern und Zuweisende der wichtigste Vertrauensbeleg und fehlt auch in den strukturierten Daten | Luana |
+| 21 | Ausbildung und Berufserfahrung stehen seit 2. Jan. 27 auf «Über mich», übernommen aus Luanas LinkedIn-Profil. | Stationen und Jahre bestätigen, dazu die genaue Bezeichnung des Diploms. Sie steht dort nicht | Luana |
 | 22 | Zugang zum Raum im ersten Untergeschoss: Stufen, Lift, Klingel? | Ein Satz und ein Foto des Eingangs | Luana |
 | 23 | Verweis auf gemeinschaftswerk.ch behalten? | Entscheid von Luana, je nach Beziehung zu diesem Angebot | Luana |
 | 24 | Umlaut-Domain auf Drucksachen und im QR-Code. | Lesbar als brückenwerk.ch drucken, den QR-Code auf die technische Schreibweise legen und auf dem Papier testen | Nicolas |

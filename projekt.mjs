@@ -49,7 +49,7 @@ export const projekt = {
   // Eine Seite, die hier fehlt, lässt das Seiten-Gate nicht durch.
   seiten: [
     { pfad: '/', name: 'Startseite', kurz: 'Wer Luana Keiser ist, wo sie begleitet und wie das Kennenlernen abläuft.', quellen: ['inhalt/start.json', 'inhalt/betrieb.json', 'src/components/Startseite.astro'] },
-    { pfad: '/about/', name: 'Über mich', kurz: 'Luana Keiser als Person und Sozialpädagogin.', quellen: ['inhalt/seiten/ueber-mich.md'] },
+    { pfad: '/about/', name: 'Über mich', kurz: 'Luana Keiser als Person und Sozialpädagogin.', quellen: ['inhalt/seiten/ueber-mich.md', 'inhalt/werdegang.json'] },
     { pfad: '/services/', name: 'Angebot', kurz: 'Kennenlerngespräch, Sitzungen, Treffpunkte, Preise und Fahrkosten.', quellen: ['inhalt/seiten/angebot.md', 'inhalt/betrieb.json'] },
     { pfad: '/arbeit-und-vorgehensweise/', name: 'Arbeit und Vorgehensweise', kurz: 'Rolle, Arbeitsfelder, Zusammenarbeit mit Fachpersonen und Berufskodex.', quellen: ['inhalt/seiten/arbeitsweise.md'] },
     { pfad: '/tanz/', name: 'Tanzen an Schulen', kurz: 'Hip-Hop und Bewegung für Kinder und Jugendliche an Heilpädagogischen Schulen: Buchungsarten, Preis und Rahmen.', quellen: ['inhalt/seiten/tanz.md', 'inhalt/betrieb.json', 'src/pages/tanz.astro'] },
